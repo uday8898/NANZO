@@ -447,7 +447,7 @@ let occ = 1
 let look = {} // slot -> item ("dress" fills top + bottom)
 let styled = parseInt(store.get('nzl_styled') || '0', 10) || 0
 let wasComplete = false
-const hotBtns = new Map(), wornImgs = new Map(), patches = new Map()
+const hotBtns = new Map(), wornImgs = new Map(), cuts = new Map()
 const thumb = (it) => GM[it.id]
 
 /* ---- UI scaffolding ---- */
@@ -515,7 +515,7 @@ function render() {
     el.innerHTML = `${it ? `<img alt="${esc(it.name)}" src="${thumb(it)}"${placed === it ? ' class="pop"' : ''}>` : ''}<small>${dressBottom ? 'Dress' : label}</small>`
   })
   hotBtns.forEach((b, it) => b.classList.toggle('is-worn', worn().includes(it)))
-  patches.forEach((im, it) => im.classList.toggle('on', worn().includes(it)))
+  cuts.forEach((im, it) => im.classList.toggle('gone', worn().includes(it)))
   paintGirl()
 
   const s = score()
@@ -583,6 +583,15 @@ function pick(it, btn, delay = 0) {
   sparkle(7, 50, 46)
 }
 
+const HANG = { hangL: [120, 226, 610, 308], hangR: [1075, 226, 1595, 308] }
+Object.entries(HANG).forEach(([key, [x1, y1, x2, y2]]) => {
+  if (!GM[key]) return
+  const hi = document.createElement('img')
+  hi.src = GM[key]; hi.alt = ''; hi.className = 'gw-hang'; hi.draggable = false
+  hi.style.cssText = `left:${x1 / (SW / 100)}%;top:${y1 / (SH / 100)}%;width:${(x2 - x1) / (SW / 100)}%;height:${(y2 - y1) / (SH / 100)}%`
+  scene.appendChild(hi)
+})
+
 ITEMS.forEach((it) => {
   const [x1, y1, x2, y2] = it.hang
   const b = document.createElement('button')
@@ -593,12 +602,12 @@ ITEMS.forEach((it) => {
   b.innerHTML = `<span class="p">${esc(it.name)}</span>`
   b.addEventListener('click', () => pick(it, b))
   hotBtns.set(it, b)
-  if (GM[it.id + '_p']) {
-    const pi = document.createElement('img')
-    pi.src = GM[it.id + '_p']; pi.alt = ''; pi.className = 'gw-patch'; pi.draggable = false
-    pi.style.cssText = `left:${x1 / (SW / 100)}%;top:${y1 / (SH / 100)}%;width:${(x2 - x1) / (SW / 100)}%;height:${(y2 - y1) / (SH / 100)}%`
-    scene.appendChild(pi)
-    patches.set(it, pi)
+  if (GM[it.id + '_c']) {
+    const ci = document.createElement('img')
+    ci.src = GM[it.id + '_c']; ci.alt = ''; ci.className = 'gw-cut'; ci.draggable = false
+    ci.style.cssText = `left:${x1 / (SW / 100)}%;top:${y1 / (SH / 100)}%;width:${(x2 - x1) / (SW / 100)}%;height:${(y2 - y1) / (SH / 100)}%`
+    scene.appendChild(ci)
+    cuts.set(it, ci)
   }
   scene.appendChild(b)
 })
