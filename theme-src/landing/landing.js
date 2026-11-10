@@ -417,77 +417,43 @@ layDrop(); measureDoc(); requestFrame()
 if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureDoc).observe(document.body)
 
 /* ---------- get ready: the styling game ----------
-   Pick an occasion, then pick pieces from the two wardrobes. Each one flies into your look; the match bar
-   scores the look for the occasion; finish an outfit + shoes + bag to complete it. Then add the look to the bag. */
-const scene = $('#sc'), wardrobe = $('img', scene)
+   Pixel outfits hang in the two wardrobes. Tap one and it goes on her (and into your look below); tap it again to
+   take it off. The match bar scores the look for the occasion; a dress, or a top and a bottom, completes it.
+   The previous game (hotspots over a painted wardrobe, with shoes + bag) is kept in game-original.js, unused. */
+const scene = $('#sc')
 const OCC = ['Birthday', 'Bachelorette', 'Vacation', 'Date night']
-// [name, x1, y1, x2, y2 (px on the 1338x753 artwork), slot, match with each occasion (0..1)]
-const HOT = [
-  ['Sage ruffle romper', 72, 262, 215, 448, 'dress', [0.6, 0.4, 1, 0.5]],
-  ['Lace camisole', 200, 262, 292, 402, 'top', [0.5, 0.5, 0.7, 0.7]],
-  ['Rose tiered dress', 265, 262, 398, 497, 'dress', [1, 0.6, 0.7, 0.8]],
-  ['Denim jacket', 376, 247, 455, 470, 'outer', [0.4, 0.4, 0.8, 0.5]],
-  ['Ivory mary janes', 95, 483, 172, 556, 'shoes', [0.6, 0.3, 0.8, 0.7]],
-  ['Sage block heels', 176, 488, 268, 553, 'shoes', [0.7, 0.6, 0.6, 0.7]],
-  ['Quilted rose bag', 340, 500, 438, 555, 'bag', [0.8, 0.6, 0.7, 0.8]],
-  ['Ivory halter', 872, 245, 968, 430, 'top', [0.7, 0.8, 0.8, 0.8]],
-  ['Crimson corset dress', 950, 292, 1065, 484, 'dress', [0.8, 1, 0.3, 1]],
-  ['Cherub top', 1060, 255, 1135, 350, 'top', [0.7, 0.7, 0.6, 0.7]],
-  ['Cherub maxi skirt', 1037, 358, 1150, 636, 'bottom', [0.8, 0.6, 0.9, 0.8]],
-  ['Sequin wrap', 1110, 262, 1275, 472, 'top', [0.9, 1, 0.4, 0.8]],
-  ['Crimson heels', 1150, 520, 1250, 583, 'shoes', [0.8, 1, 0.2, 0.9]],
-].map(([name, x1, y1, x2, y2, slot, s]) => ({ name, x1, y1, x2, y2, slot, s }))
-const CELLS = [['top', 'Top / dress'], ['bottom', 'Bottom'], ['outer', 'Jacket'], ['shoes', 'Shoes'], ['bag', 'Bag']]
+let GM = {}
+try { GM = JSON.parse($('#nzl-garments')?.textContent || '{}') } catch { /* no art: nothing to hang */ }
+// slot, how well it suits each occasion (0..1), where it hangs [x1,y1,x2,y2 on the 1685x934 scene],
+// and where it sits on her: { top, h } in scene px (it is centred on her at x 850; width follows the artwork)
+const ITEMS = [
+  { id: 'burgundy',   name: 'Burgundy sequin dress',    slot: 'dress',  s: [0.7, 1, 0.3, 1],   hang: [125, 290, 268, 542],   on: { top: 340, h: 232 } },
+  { id: 'cherubtop',  name: 'Cherub top',               slot: 'top',    s: [0.8, 0.6, 1, 0.7], hang: [262, 292, 358, 425],   on: { top: 338, h: 150 } },
+  { id: 'cherubskirt',name: 'Cherub maxi skirt',        slot: 'bottom', s: [0.8, 0.5, 1, 0.7], hang: [262, 428, 384, 680],   on: { top: 452, h: 300 } },
+  { id: 'silver',     name: 'Silver off-shoulder dress',slot: 'dress',  s: [0.8, 1, 0.2, 0.9], hang: [352, 330, 504, 522],   on: { top: 340, h: 215 } },
+  { id: 'softpink',   name: 'Soft pink sequin dress',   slot: 'dress',  s: [1, 0.8, 0.6, 0.8], hang: [484, 305, 600, 568],   on: { top: 340, h: 228 } },
+  { id: 'cape',       name: 'Sheer cape wrap',          slot: 'outer',  s: [0.7, 0.8, 0.5, 0.9], hang: [1088, 298, 1262, 600], on: { top: 334, h: 190 } },
+  { id: 'embtop',     name: 'Embroidered crop top',     slot: 'top',    s: [0.7, 0.5, 1, 0.7], hang: [1148, 355, 1238, 428], on: { top: 338, h: 125 } },
+  { id: 'embskirt',   name: 'Embroidered patchwork skirt', slot: 'bottom', s: [0.7, 0.5, 1, 0.7], hang: [1150, 430, 1245, 526], on: { top: 452, h: 112 } },
+  { id: 'pearltop',   name: 'Pearl quilted crop top',   slot: 'top',    s: [0.9, 0.8, 0.6, 0.9], hang: [1308, 285, 1415, 425], on: { top: 338, h: 130 } },
+  { id: 'pearlskirt', name: 'Pearl quilted mini skirt', slot: 'bottom', s: [0.9, 0.8, 0.5, 0.9], hang: [1296, 432, 1428, 556], on: { top: 452, h: 108 } },
+  { id: 'lace',       name: 'Pink lace slip dress',     slot: 'dress',  s: [0.6, 0.9, 0.4, 1], hang: [1440, 290, 1584, 562], on: { top: 340, h: 236 } },
+].filter((it) => GM[it.id])
+const CELLS = [['top', 'Top / dress'], ['bottom', 'Bottom'], ['outer', 'Cape']]
+const SW = 1685, SH = 934, GIRL_X = 850
 const DEMO_PRICE = 4200
 
 let occ = 1
-let look = {} // slot -> piece ("dress" fills top + bottom)
+let look = {} // slot -> item ("dress" fills top + bottom)
 let styled = parseInt(store.get('nzl_styled') || '0', 10) || 0
 let wasComplete = false
-const hotBtns = new Map()
-
-/* a small cut-out of each piece from the artwork, used in the tray and as the flying thumbnail */
-const thumbs = new Map()
-function thumb(it) {
-  if (thumbs.has(it)) return thumbs.get(it)
-  const w = it.x2 - it.x1, h = it.y2 - it.y1
-  // 1) copy the piece out of the artwork at its native size
-  const raw = document.createElement('canvas'); raw.width = w; raw.height = h
-  const rg = raw.getContext('2d', { willReadFrequently: true })
-  try { rg.drawImage(wardrobe, it.x1, it.y1, w, h, 0, 0, w, h) } catch { return '' }
-  // 2) knock out the wardrobe back: flood-fill from the border through pixels close to the border colour
-  try {
-    const px = rg.getImageData(0, 0, w, h), d = px.data
-    let r = 0, gg = 0, b = 0, n = 0
-    const edge = (x, y) => { const i = (y * w + x) * 4; r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++ }
-    for (let x = 0; x < w; x++) { edge(x, 0); edge(x, h - 1) }
-    for (let y = 0; y < h; y++) { edge(0, y); edge(w - 1, y) }
-    r /= n; gg /= n; b /= n
-    const TOL = 34 * 34, seen = new Uint8Array(w * h), q = []
-    const near = (p) => { const i = p * 4; return (d[i] - r) ** 2 + (d[i + 1] - gg) ** 2 + (d[i + 2] - b) ** 2 < TOL }
-    const seed = (x, y) => { const p = y * w + x; if (!seen[p] && near(p)) { seen[p] = 1; q.push(p) } }
-    for (let x = 0; x < w; x++) { seed(x, 0); seed(x, h - 1) }
-    for (let y = 0; y < h; y++) { seed(0, y); seed(w - 1, y) }
-    while (q.length) {
-      const p = q.pop(), x = p % w, y = (p / w) | 0
-      if (x > 0) seed(x - 1, y); if (x < w - 1) seed(x + 1, y); if (y > 0) seed(x, y - 1); if (y < h - 1) seed(x, y + 1)
-    }
-    for (let p = 0; p < w * h; p++) if (seen[p]) d[p * 4 + 3] = 0
-    rg.putImageData(px, 0, 0)
-  } catch { /* keep the plain crop */ }
-  // 3) centre it on a transparent tile, pixel-crisp
-  const c = document.createElement('canvas'); c.width = c.height = 120
-  const g = c.getContext('2d')
-  g.imageSmoothingEnabled = false
-  const s = Math.min(112 / w, 112 / h)
-  g.drawImage(raw, 0, 0, w, h, 60 - (w * s) / 2, 60 - (h * s) / 2, w * s, h * s)
-  const url = c.toDataURL('image/png')
-  thumbs.set(it, url)
-  return url
-}
+const hotBtns = new Map(), wornImgs = new Map()
+const thumb = (it) => GM[it.id]
 
 /* ---- UI scaffolding ---- */
 const gocc = $('#gocc'), tray = $('#tray')
+tray.style.gridTemplateColumns = `repeat(${CELLS.length}, minmax(0, 1fr))`
+tray.style.maxWidth = '560px'; tray.style.margin = '0 auto'
 OCC.forEach((name, i) => {
   const b = document.createElement('button')
   b.type = 'button'; b.className = 'gm-chip'; b.textContent = name
@@ -507,14 +473,38 @@ function score() {
   const items = worn()
   const outfit = !!look.dress || !!(look.top && look.bottom)
   const missing = []
-  if (!outfit) missing.push(look.top ? 'a bottom' : look.bottom ? 'a top' : 'an outfit')
-  if (!look.shoes) missing.push('shoes')
-  if (!look.bag) missing.push('a bag')
+  if (!outfit) missing.push(look.top ? 'a bottom' : look.bottom ? 'a top' : 'a dress or a top and bottom')
   const pct = items.length ? Math.round((items.reduce((n, i) => n + i.s[occ], 0) / items.length) * 100) : 0
-  return { items, pct, missing, complete: outfit && !!look.shoes && !!look.bag }
+  return { items, pct, missing, complete: outfit }
 }
 
+/* ---- the girl: worn pieces are layered over her, hung pieces fade to a ghost while worn ---- */
+const Z = { dress: 11, bottom: 11, top: 12, outer: 13 }
 let placed = null
+function paintGirl() {
+  const on = new Set(worn())
+  ITEMS.forEach((it) => {
+    let im = wornImgs.get(it)
+    if (on.has(it)) {
+      if (!im) {
+        im = document.createElement('img')
+        im.src = GM[it.id]; im.alt = ''; im.className = 'gw-on'; im.draggable = false
+        im.style.cssText = `top:${it.on.top / (SH / 100)}%;height:${it.on.h / (SH / 100)}%;left:${GIRL_X / (SW / 100)}%;z-index:${Z[it.slot]}`
+        im.addEventListener('click', () => pick(it, hotBtns.get(it)))
+        scene.appendChild(im)
+        wornImgs.set(it, im)
+      }
+      im.classList.toggle('pop', placed === it)
+    } else if (im) {
+      im.classList.add('off')
+      const gone = im
+      wornImgs.delete(it)
+      setTimeout(() => gone.remove(), 260)
+    }
+  })
+  scene.classList.toggle('is-dressed', on.size > 0)
+}
+
 function render() {
   $$('.gm-chip', gocc).forEach((b, i) => { b.classList.toggle('on', i === occ); b.setAttribute('aria-pressed', String(i === occ)) })
   cells.forEach(({ slot, label, el }) => {
@@ -524,13 +514,14 @@ function render() {
     el.classList.toggle('off', !!dressBottom)
     el.innerHTML = `${it ? `<img alt="${esc(it.name)}" src="${thumb(it)}"${placed === it ? ' class="pop"' : ''}>` : ''}<small>${dressBottom ? 'Dress' : label}</small>`
   })
-  hotBtns.forEach((b, it) => b.classList.toggle('worn', worn().includes(it)))
+  hotBtns.forEach((b, it) => b.classList.toggle('is-worn', worn().includes(it)))
+  paintGirl()
 
   const s = score()
   $('#gbar').style.width = `${s.pct}%`
   $('#gpct').textContent = s.items.length ? `${s.pct}%` : ''
   let msg
-  if (!s.items.length) msg = 'Pick pieces from the wardrobes.'
+  if (!s.items.length) msg = 'Pick outfits from the wardrobes.'
   else if (!s.complete) msg = `Still missing: ${s.missing.join(', ')}.`
   else if (s.pct >= 90) msg = 'Main character. Screenshot this look.'
   else if (s.pct >= 75) msg = 'So cute. Swap one piece to hit 100%.'
@@ -551,7 +542,7 @@ function say(text) {
   bub.classList.add('on')
   clearTimeout(bub.t); bub.t = setTimeout(() => bub.classList.remove('on'), 2600)
 }
-function sparkle(n, x = 50, y = 42) {
+function sparkle(n, x = 50, y = 46) {
   if (reduce) return
   for (let i = 0; i < n; i++) {
     const sp = document.createElement('span')
@@ -585,20 +576,20 @@ function pick(it, btn, delay = 0) {
   if (!added) { render(); return say(`${it.name} goes back in the wardrobe.`) }
   placed = it
   const target = cellFor(it)
-  const done = flyToBag({ fromRect: btn.getBoundingClientRect(), to: target, image: thumb(it), radius: '10px', size: 54, delay })
-  // show the piece in its slot as it lands
-  done.then(render)
+  flyToBag({ fromRect: btn.getBoundingClientRect(), to: target, image: thumb(it), radius: '10px', size: 54, delay }).then(render)
+  render() // she puts it on straight away; the tray fills as the piece lands
   say(`Ooh. The ${it.name.toLowerCase()}.`)
-  sparkle(6, (((it.x1 + it.x2) / 2) / 1338) * 100, (((it.y1 + it.y2) / 2) / 753) * 100)
+  sparkle(7, 50, 46)
 }
 
-HOT.forEach((it) => {
+ITEMS.forEach((it) => {
+  const [x1, y1, x2, y2] = it.hang
   const b = document.createElement('button')
   b.type = 'button'
-  b.className = 'hs'
-  b.style.cssText = `left:${it.x1 / 13.38}%;top:${it.y1 / 7.53}%;width:${(it.x2 - it.x1) / 13.38}%;height:${(it.y2 - it.y1) / 7.53}%`
+  b.className = 'gw'
+  b.style.cssText = `left:${x1 / (SW / 100)}%;top:${y1 / (SH / 100)}%;width:${(x2 - x1) / (SW / 100)}%;height:${(y2 - y1) / (SH / 100)}%`
   b.setAttribute('aria-label', `${it.name}, ${it.slot === 'dress' ? 'dress' : it.slot}`)
-  b.innerHTML = `<span class="p">${it.name}</span>`
+  b.innerHTML = `<img src="${GM[it.id]}" alt="" loading="lazy" draggable="false"><span class="p">${esc(it.name)}</span>`
   b.addEventListener('click', () => pick(it, b))
   hotBtns.set(it, b)
   scene.appendChild(b)
@@ -606,14 +597,13 @@ HOT.forEach((it) => {
 
 /* ---- actions ---- */
 const rnd = (a) => a[(Math.random() * a.length) | 0]
-const bySlot = (s) => HOT.filter((h) => h.slot === s)
+const bySlot = (s) => ITEMS.filter((h) => h.slot === s)
 $('#gshuf').addEventListener('click', () => {
   look = {}; wasComplete = false
   const next = []
-  if (Math.random() < 0.5) next.push(rnd(bySlot('dress')))
-  else next.push(rnd(bySlot('top')), rnd(bySlot('bottom')))
-  if (Math.random() < 0.5) next.push(rnd(bySlot('outer')))
-  next.push(rnd(bySlot('shoes')), rnd(bySlot('bag')))
+  if (Math.random() < 0.45 && bySlot('dress').length) next.push(rnd(bySlot('dress')))
+  else if (bySlot('top').length && bySlot('bottom').length) next.push(rnd(bySlot('top')), rnd(bySlot('bottom')))
+  if (Math.random() < 0.4 && bySlot('outer').length) next.push(rnd(bySlot('outer')))
   next.forEach((it, i) => {
     if (it.slot === 'dress') { delete look.top; delete look.bottom; look.dress = it }
     else { if (it.slot === 'top' || it.slot === 'bottom') delete look.dress; look[it.slot] = it }
@@ -626,12 +616,12 @@ $('#grst').addEventListener('click', () => { look = {}; wasComplete = false; ren
 
 $('#atc').addEventListener('click', () => {
   const items = worn()
-  if (!items.length) return toast('Pick a piece from the wardrobes first')
+  if (!items.length) return toast('Pick an outfit from the wardrobes first')
   const lines = [], missing = []
   items.forEach((it) => {
     const cell = cellFor(it)
     const rect = cell.getBoundingClientRect()
-    // match each piece to a real product by name (e.g. a product titled "Rose tiered dress")
+    // match each piece to a real product by name (e.g. a product titled "Cherub maxi skirt")
     const hit = pieces.find((p) => p.variants && (p.title.toLowerCase().includes(it.name.toLowerCase()) || it.name.toLowerCase().includes(p.title.toLowerCase())))
     if (hit) {
       const l = lineFor(hit, hit.sizes.includes('M') ? 'M' : hit.sizes[0], rect, 58)

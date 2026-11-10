@@ -305,3 +305,19 @@ body.theme-landing nav{background:rgba(255,250,240,.78);-webkit-backdrop-filter:
 .ow__col{gap:clamp(70px,11vw,180px)}
 .ow__col--b{margin-top:clamp(120px,22vw,340px)}
 .ow__end{padding:clamp(100px,14vw,200px) 8vw clamp(90px,10vw,150px)}
+
+/* ================= styling game: new pixel scene, hung outfits, outfits on the girl ================= */
+.scene{aspect-ratio:1685/934;max-width:1240px}
+.scene .gw{position:absolute;z-index:3;border:0;background:none;padding:0;cursor:pointer}
+.scene .gw img{width:100%;height:100%;object-fit:contain;object-position:50% 0;image-rendering:auto;display:block;transition:filter .3s,opacity .35s,transform .3s;transform-origin:50% 0}
+.scene .gw:hover img,.scene .gw:focus-visible img{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(244,168,191,.95));transform:rotate(-2.5deg) scale(1.04)}
+.scene .gw.is-worn img{opacity:.18;filter:grayscale(.7)}
+.scene .gw span{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);background:var(--ink);color:#fff;font-size:13px;padding:2px 10px;border-radius:99px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.scene .gw:hover span{opacity:1}
+.scene .gw-on{position:absolute;width:auto!important;transform:translateX(-50%);transform-origin:50% 0;cursor:pointer;image-rendering:auto;filter:drop-shadow(0 3px 0 rgba(75,46,27,.18));transition:opacity .25s}
+.scene .gw-on.pop{animation:gwon .55s cubic-bezier(.3,1.4,.5,1)}
+.scene .gw-on.off{opacity:0}
+@keyframes gwon{from{opacity:0;transform:translate(-50%,-28px) scale(.82)}}
+.scene.is-dressed #bub{top:4%}
+@media (max-width:760px){.scene .gw span{display:none}}
+@media (prefers-reduced-motion:reduce){.scene .gw-on.pop{animation:none}}
