@@ -427,17 +427,17 @@ try { GM = JSON.parse($('#nzl-garments')?.textContent || '{}') } catch { /* no a
 // slot, how well it suits each occasion (0..1), where it hangs [x1,y1,x2,y2 on the 1685x934 scene],
 // and where it sits on her: { top, h } in scene px (it is centred on her at x 850; width follows the artwork)
 const ITEMS = [
-  { id: 'burgundy',   name: 'Burgundy sequin dress',    slot: 'dress',  s: [0.7, 1, 0.3, 1],   hang: [122, 286, 266, 568],   on: { top: 340, h: 232 } },
-  { id: 'cherubtop',  name: 'Cherub top',               slot: 'top',    s: [0.8, 0.6, 1, 0.7], hang: [260, 288, 360, 426],   on: { top: 338, h: 150 } },
-  { id: 'cherubskirt',name: 'Cherub maxi skirt',        slot: 'bottom', s: [0.8, 0.5, 1, 0.7], hang: [260, 424, 388, 682],   on: { top: 452, h: 300 } },
-  { id: 'silver',     name: 'Silver off-shoulder dress',slot: 'dress',  s: [0.8, 1, 0.2, 0.9], hang: [353, 326, 503, 524],   on: { top: 340, h: 215 } },
-  { id: 'softpink',   name: 'Soft pink sequin dress',   slot: 'dress',  s: [1, 0.8, 0.6, 0.8], hang: [481, 288, 602, 572],   on: { top: 340, h: 228 } },
-  { id: 'cape',       name: 'Sheer cape wrap',          slot: 'outer',  s: [0.7, 0.8, 0.5, 0.9], hang: [1086, 296, 1292, 602], on: { top: 334, h: 190 } },
-  { id: 'embtop',     name: 'Embroidered crop top',     slot: 'top',    s: [0.7, 0.5, 1, 0.7], hang: [1146, 353, 1240, 430], on: { top: 338, h: 125 } },
-  { id: 'embskirt',   name: 'Embroidered patchwork skirt', slot: 'bottom', s: [0.7, 0.5, 1, 0.7], hang: [1148, 428, 1247, 528], on: { top: 452, h: 112 } },
-  { id: 'pearltop',   name: 'Pearl quilted crop top',   slot: 'top',    s: [0.9, 0.8, 0.6, 0.9], hang: [1306, 283, 1420, 427], on: { top: 338, h: 130 } },
-  { id: 'pearlskirt', name: 'Pearl quilted mini skirt', slot: 'bottom', s: [0.9, 0.8, 0.5, 0.9], hang: [1293, 430, 1432, 559], on: { top: 452, h: 108 } },
-  { id: 'lace',       name: 'Pink lace slip dress',     slot: 'dress',  s: [0.6, 0.9, 0.4, 1], hang: [1438, 288, 1588, 564], on: { top: 340, h: 236 } },
+  { id: 'burgundy',   name: 'Burgundy sequin dress',    slot: 'dress',  s: [0.7, 1, 0.3, 1],   hang: [118, 284, 270, 574],   on: { top: 340, h: 232 } },
+  { id: 'cherubtop',  name: 'Cherub top',               slot: 'top',    s: [0.8, 0.6, 1, 0.7], hang: [257, 286, 362, 429],   on: { top: 338, h: 150 } },
+  { id: 'cherubskirt',name: 'Cherub maxi skirt',        slot: 'bottom', s: [0.8, 0.5, 1, 0.7], hang: [250, 422, 394, 690],   on: { top: 452, h: 300 } },
+  { id: 'silver',     name: 'Silver off-shoulder dress',slot: 'dress',  s: [0.8, 1, 0.2, 0.9], hang: [349, 322, 507, 528],   on: { top: 340, h: 215 } },
+  { id: 'softpink',   name: 'Soft pink sequin dress',   slot: 'dress',  s: [1, 0.8, 0.6, 0.8], hang: [477, 284, 606, 578],   on: { top: 340, h: 228 } },
+  { id: 'cape',       name: 'Sheer cape wrap',          slot: 'outer',  s: [0.7, 0.8, 0.5, 0.9], hang: [1082, 294, 1296, 606], on: { top: 334, h: 190 } },
+  { id: 'embtop',     name: 'Embroidered crop top',     slot: 'top',    s: [0.7, 0.5, 1, 0.7], hang: [1144, 351, 1242, 432], on: { top: 338, h: 125 } },
+  { id: 'embskirt',   name: 'Embroidered patchwork skirt', slot: 'bottom', s: [0.7, 0.5, 1, 0.7], hang: [1146, 426, 1249, 530], on: { top: 452, h: 112 } },
+  { id: 'pearltop',   name: 'Pearl quilted crop top',   slot: 'top',    s: [0.9, 0.8, 0.6, 0.9], hang: [1302, 281, 1424, 429], on: { top: 338, h: 130 } },
+  { id: 'pearlskirt', name: 'Pearl quilted mini skirt', slot: 'bottom', s: [0.9, 0.8, 0.5, 0.9], hang: [1289, 428, 1436, 562], on: { top: 452, h: 108 } },
+  { id: 'lace',       name: 'Pink lace slip dress',     slot: 'dress',  s: [0.6, 0.9, 0.4, 1], hang: [1434, 286, 1592, 568], on: { top: 340, h: 236 } },
 ].filter((it) => GM[it.id])
 const CELLS = [['top', 'Top / dress'], ['bottom', 'Bottom'], ['outer', 'Cape']]
 const SW = 1685, SH = 934, GIRL_X = 850
