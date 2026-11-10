@@ -324,3 +324,6 @@ body.theme-landing nav{background:rgba(255,250,240,.78);-webkit-backdrop-filter:
 .scene.is-dressed #bub{top:4%}
 @media (max-width:760px){.scene .gw span{display:none}}
 @media (prefers-reduced-motion:reduce){.scene .gw-on.pop{animation:none}}
+
+/* the styling game sits above the floating pearls so they never drift over the wardrobes or the girl */
+.gr{position:relative;z-index:7}
