@@ -519,3 +519,12 @@ body.theme-landing nav:not(.solid),body.theme-landing nav:not(.solid) a,body.the
 .bp{grid-template-rows:minmax(0,1fr)}
 .bp__cols{min-height:0;overflow:hidden}
 @media(max-width:760px){.bp{grid-template-rows:auto 70vh}}
+
+/* hero: no NANZO wordmark, "After Hours" carries it */
+.hero h1.sub{margin:0;font-size:clamp(84px,17vw,300px);line-height:.95;transform:none}
+.hero__txt{padding-bottom:clamp(60px,13vh,150px)}
+/* quote: thin art-deco capitals like the reference ("I HAVE NOTHING TO WEAR") */
+.nq__txt{width:min(900px,84vw)}
+.nq__a{font:400 clamp(40px,6.6vw,112px)/1.02 'Poiret One',var(--sans);text-transform:uppercase;letter-spacing:.01em}
+.nq__b{margin-top:.9em;font:400 clamp(19px,2vw,30px)/1.45 'Poiret One',var(--sans);letter-spacing:.02em;max-width:30ch;margin-inline:auto}
+.nq__m{font-family:'Poiret One',var(--sans);font-weight:400;line-height:.7}
