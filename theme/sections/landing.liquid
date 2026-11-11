@@ -12,6 +12,7 @@
     --m:url('{{ 'landing-logo.png' | asset_url }}');
     --s:url('{{ 'landing-shell.png' | asset_url }}');
     --img-sky:url('{{ 'landing-sky.webp' | asset_url }}');
+    --img-hero:url('{% if section.settings.hero_photo != blank %}{{ section.settings.hero_photo | image_url: width: 2400 }}{% else %}{{ 'hero-bg.webp' | asset_url }}{% endif %}');
     --img-fresco:url('{{ 'landing-fresco.webp' | asset_url }}');
     --img-i0:url('{% if section.settings.photo_0 != blank %}{{ section.settings.photo_0 | image_url: width: 1400 }}{% else %}{{ 'landing-i0.webp' | asset_url }}{% endif %}');
     --img-i1:url('{% if section.settings.photo_1 != blank %}{{ section.settings.photo_1 | image_url: width: 2000 }}{% else %}{{ 'landing-i1.webp' | asset_url }}{% endif %}');
@@ -55,11 +56,10 @@
     </div>
   </div>
   <div class="hero__txt">
-    <h1 class="lg" role="img" aria-label="Nanzo"></h1>
-    <div class="sub p">After Hours</div>
-    <p class="ln">The first drop. Clothes for the part of the day that starts when everything else stops.</p>
-    <a class="hero-cta" href="{{ coll.url | default: routes.all_products_collection_url }}">Shop After Hours</a>
-    <a class="hero-cta hero-cta--alt" href="{{ routes.all_products_collection_url }}">Shop all</a>
+    <h1 class="hero__word p" aria-label="Nanzo">NANZO</h1>
+    <div class="sub w">After Hours</div>
+    <p class="hero__drop">DROP 001</p>
+    <a class="hero-cta" href="{{ coll.url | default: routes.all_products_collection_url }}">Shop the drop</a>
   </div>
 </header>
 <div class="mq p legacy" aria-hidden="true"><div id="mq"></div></div>
@@ -262,6 +262,7 @@
     { "type": "header", "content": "Links" },
     { "type": "url", "id": "instagram_url", "label": "Instagram (falls back to theme settings)" },
     { "type": "header", "content": "Photos (optional, defaults are bundled)" },
+    { "type": "image_picker", "id": "hero_photo", "label": "Hero background photo" },
     { "type": "image_picker", "id": "photo_0", "label": "Sequins / heart section / raw shoot" },
     { "type": "image_picker", "id": "photo_1", "label": "Wide mood image (full-bleed)" },
     { "type": "image_picker", "id": "photo_2", "label": "Raw shoot 3" },

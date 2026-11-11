@@ -182,12 +182,38 @@ function homeSections() {
     const imgs = (() => { try { return JSON.parse(document.getElementById('nzl-products')?.textContent || '[]').map((p) => p.image).filter(Boolean) } catch { return [] } })()
     qt.querySelectorAll('.qt__c').forEach((c, i) => { if (imgs[i]) c.style.background = `url(${imgs[i]}) center/cover` })
   }
-  // 3. After Hours: every piece starts as a shell and turns into its block
+  // 3. After Hours: the pieces live inside one nanzo shell. It bursts open into the cards when the grid is in view,
+  //    and they collapse back into the shell when you scroll away.
   const pg = document.getElementById('pg')
   if (pg) {
     const cells = [...pg.querySelectorAll('.pz')]
-    cells.forEach((c, i) => { c.classList.add('js-shell'); c.style.setProperty('--dl', (i * 0.1).toFixed(2) + 's'); const sh = document.createElement('i'); sh.className = 'shl'; sh.setAttribute('aria-hidden', 'true'); c.prepend(sh) })
-    onView(pg, () => requestAnimationFrame(() => cells.forEach((c) => c.classList.add('is-block'))), 0.2)
+    const big = document.createElement('i'); big.className = 'pg-shell'; big.setAttribute('aria-hidden', 'true'); pg.appendChild(big)
+    const measure = () => {
+      const g = pg.getBoundingClientRect(), gx = g.left + g.width / 2, gy = g.top + g.height / 2
+      cells.forEach((c, i) => {
+        const open = c.classList.contains('is-block')
+        if (!open) return // measured only while laid out flat
+        const r = c.getBoundingClientRect()
+        c.style.setProperty('--cx', (gx - (r.left + r.width / 2)).toFixed(0) + 'px')
+        c.style.setProperty('--cy', (gy - (r.top + r.height / 2)).toFixed(0) + 'px')
+      })
+    }
+    cells.forEach((c, i) => {
+      c.classList.add('js-shell', 'is-block')
+      c.style.setProperty('--dl', (0.12 + i * 0.07).toFixed(2) + 's')
+      c.style.setProperty('--dlc', ((cells.length - 1 - i) * 0.04).toFixed(2) + 's')
+      c.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (40 + i * 12)) + 'deg')
+    })
+    measure()
+    cells.forEach((c) => c.classList.remove('is-block')) // start collapsed inside the shell
+    const set = (open) => {
+      pg.classList.toggle('is-open', open)
+      cells.forEach((c) => c.classList.toggle('is-block', open))
+    }
+    // a 1px marker at the middle of the grid (where the shell sits): the shell is on screen before it opens, and still on screen when it closes
+    const mid = document.createElement('i'); mid.className = 'pg-mid'; mid.setAttribute('aria-hidden', 'true'); pg.appendChild(mid)
+    new IntersectionObserver(([e]) => set(e.isIntersecting), { rootMargin: '-24% 0px -34% 0px', threshold: 0 }).observe(mid)
+    addEventListener('resize', () => { if (pg.classList.contains('is-open')) measure() })
   }
   // 8. USP: the three blocks build up
   const pl = document.querySelector('.pl')
@@ -231,6 +257,8 @@ export function initLandingCrazy() {
   }
   pearls(true)
   homeSections()
+  const heroEl = document.querySelector('.hero'), pl = document.querySelector('.pearls')
+  if (heroEl && pl) new IntersectionObserver(([e]) => pl.classList.toggle('is-off', e.intersectionRatio > 0.3), { threshold: [0, 0.3, 1] }).observe(heroEl)
   // hero cards + shell follow the pointer
   const hero = document.querySelector('.hero'), rig = document.querySelector('.h3d__rig')
   if (hero && rig && fine) hero.addEventListener('pointermove', (e) => {
