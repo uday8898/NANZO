@@ -246,17 +246,68 @@ function ourWorld() {
   tick()
 }
 
+/* ---------- home v3: the sections from the PDF, animated like the recording ---------- */
+function v3Sections() {
+  // generic reveal
+  const rv = [...document.querySelectorAll('.rv')]
+  if (rv.length) {
+    const io = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' })
+    rv.forEach((el) => io.observe(el))
+  }
+  // 2. quote: first line + four pictures, then the second line + the other four; pictures drift as you scroll
+  const nq = document.querySelector('.nq')
+  if (nq) {
+    try {
+      const imgs = JSON.parse(document.getElementById('nzl-products')?.textContent || '[]').map((p) => p.image).filter(Boolean)
+      nq.querySelectorAll('.nq__t').forEach((el, i) => { if (imgs[i]) el.style.backgroundImage = `url(${imgs[i]})` })
+    } catch { /* keep the bundled pictures */ }
+    let raf = 0
+    const paint = () => {
+      raf = 0
+      const r = nq.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight)
+      const p = Math.min(1, Math.max(0, -r.top / span))
+      nq.style.setProperty('--p', ((p - 0.5) * 2).toFixed(3))
+      nq.classList.toggle('p1', r.top < innerHeight * 0.55 && r.bottom > innerHeight * 0.2)
+      nq.classList.toggle('p2', p > 0.4 && r.bottom > innerHeight * 0.2)
+    }
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint) }, { passive: true })
+    paint()
+  }
+  // 8 + 9: play once when they come into view
+  document.querySelectorAll('.yp, .mo').forEach((el) => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect() } }, { threshold: 0.3 })
+    io.observe(el)
+  })
+  // 10. reviews: arrows
+  const track = document.getElementById('gst')
+  if (track) {
+    const step = (dir) => {
+      const item = track.querySelector('.gs__i'); if (!item) return
+      const w = item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0)
+      const max = track.scrollWidth - track.clientWidth
+      let next = track.scrollLeft + dir * w
+      if (next > max + 4) next = 0; else if (next < -4) next = max
+      track.scrollTo({ left: next, behavior: 'smooth' })
+    }
+    document.querySelector('.gs__nav--p')?.addEventListener('click', () => step(-1))
+    document.querySelector('.gs__nav--n')?.addEventListener('click', () => step(1))
+    if (fine) track.querySelectorAll('.gs__ph').forEach((t) => tiltEl(t, { max: 6, scale: 1.02, glare: false }))
+  }
+  if (fine) document.querySelectorAll('.fd__ph').forEach((t) => tiltEl(t, { max: 5, scale: 1.01, glare: false }))
+}
+
 /* the landing page gets the same layer (its own palette, its own sections) */
 export function initLandingCrazy() {
   if (reduceMotion) return
   splitTitles('.dh2 h2, .ht h2, .pl > h2, .ch h2, .cu h2, .pk h2, .gr > h2', true)
   if (fine) {
     document.querySelectorAll('#pg .pz').forEach((c) => tiltEl(c, { max: 12, scale: 1.04, host: c.querySelector('.arch') }))
-    magnetic('.hero-cta, .atc, .gb, .all-link, .bagl')
+    magnetic('.hero-cta, .atc, .gb, .all-link, .bagl, .bp__cta, .cu__btn')
     trail()
   }
-  pearls(true)
+  // pearls are off on the home page: the v3 design is clean (pearls(true) brings them back)
   homeSections()
+  v3Sections()
   const heroEl = document.querySelector('.hero'), pl = document.querySelector('.pearls')
   if (heroEl && pl) new IntersectionObserver(([e]) => pl.classList.toggle('is-off', e.intersectionRatio > 0.3), { threshold: [0, 0.3, 1] }).observe(heroEl)
   // hero cards + shell follow the pointer

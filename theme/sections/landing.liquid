@@ -62,14 +62,20 @@
     <a class="hero-cta" href="{{ coll.url | default: routes.all_products_collection_url }}">Shop the drop</a>
   </div>
 </header>
+<div class="mq2" aria-hidden="true"><div>{% for i in (1..14) %}<span>After Hours</span><b>✦</b><span>Drop 001</span><b>✦</b>{% endfor %}</div></div>
+
 <div class="mq p legacy" aria-hidden="true"><div id="mq"></div></div>
 
-{%- comment -%} 2. quote + a small deck of pieces (compact on purpose) {%- endcomment -%}
-<section class="qt" id="quote">
-  <div class="qt__in">
-    <p class="qt__q p" id="qtq">all that you deserve. and some more.</p>
-    <div class="qt__deck" aria-hidden="true">
-      <i class="qt__c qc1"><b></b></i><i class="qt__c qc2"><b></b></i><i class="qt__c qc3"><b></b></i>
+{%- comment -%} 2. "nothing to wear" quote: the first line arrives with four pictures, the second with the other four {%- endcomment -%}
+<section class="nq" id="quote">
+  <div class="nq__stick">
+    <i class="nq__t nt1" style="--sp:-70"></i><i class="nq__t nt2" style="--sp:60"></i><i class="nq__t nt3" style="--sp:110"></i><i class="nq__t nt4" style="--sp:-120"></i>
+    <i class="nq__t nt5" style="--sp:90"></i><i class="nq__t nt6" style="--sp:-80"></i><i class="nq__t nt7" style="--sp:-140"></i><i class="nq__t nt8" style="--sp:130"></i>
+    <div class="nq__txt">
+      <span class="nq__m" aria-hidden="true">“</span>
+      <p class="nq__a">Nothing to wear? Yeah, we’ve been there.</p>
+      <p class="nq__b">Meet Nanzo. Your answer to last-minute plans, big nights, birthdays, and every excuse to dress up.</p>
+      <span class="nq__m nq__m--end" aria-hidden="true">”</span>
     </div>
   </div>
 </section>
@@ -104,42 +110,50 @@
 </section>
 
 {%- comment -%} 5. founder {%- endcomment -%}
-<section class="ab" id="about">
-  {%- if section.settings.founder_photo != blank -%}
-    <div class="arch" style="background:url('{{ section.settings.founder_photo | image_url: width: 1000 }}') center/cover"></div>
-  {%- else -%}
-    <div class="arch" data-t="founder portrait"></div>
-  {%- endif -%}
-  <div>
-    <p class="w ab__kick">the girl behind nanzo</p>
-    <h2 class="p">{% if section.settings.founder_name != blank %}Hello, I’m {{ section.settings.founder_name }}.{% else %}Meet the founder.{% endif %}</h2>
-    <p>Nanzo is a small label making clothes that feel like an occasion. Every collection arrives with its own world, its own packaging and a little collectible to keep, because getting dressed should feel like opening a gift.</p>
-    <div class="rte">{{ section.settings.founder_story }}</div>
-    <a class="hero-cta hero-cta--alt" href="{{ routes.root_url }}pages/our-world">Read our story</a>
+<section class="fd" id="about">
+  <h2 class="fd__h rv">Meet the founder</h2>
+  <div class="fd__in">
+    <div class="fd__ph rv"{% if section.settings.founder_photo != blank %} style="background-image:url('{{ section.settings.founder_photo | image_url: width: 1200 }}')"{% endif %}></div>
+    <div class="fd__txt">
+      <p class="fd__hi w rv">Hi, I’m {{ section.settings.founder_name | default: 'Nandini' }}.</p>
+      {%- if section.settings.founder_story != blank -%}
+        <div class="rte rv">{{ section.settings.founder_story }}</div>
+      {%- else -%}
+        <p class="rv">I’ve wanted to build a fashion brand for as long as I can remember.</p>
+        <p class="rv">Not just clothes. A whole world around them. One with its own personality, its own little traditions, and pieces you’d genuinely look forward to wearing.</p>
+        <p class="rv">Nanzo is my take on occasion wear. For birthdays, cocktail dates, girls’ nights, holidays, and every occasion that deserves a really good outfit.</p>
+        <p class="rv">We’re not here to make more of the same. We’re here to make things we love, experiment a little, and bring the girls we’re designing for into the process.</p>
+        <p class="rv">This is just the beginning.</p>
+      {%- endif -%}
+    </div>
   </div>
 </section>
 
 <section class="cu" id="currency">
-  <div><div class="nt i6" role="img" aria-label="A Nanzo currency note"></div></div>
+  <div class="rv"><div class="nt i6" role="img" aria-label="A Nanzo currency note"></div></div>
   <div>
-    <h2 class="p">Nanzo currency</h2>
-    <p>Every order comes with Nanzo currency. Collect 5 and your next piece is 50% off. Collect 7 and one piece is on us. Whichever you choose.</p>
-    <div class="sl" id="sl"><i></i><i></i><i></i><i></i><i data-r="50% off"></i><i></i><i data-r="1 piece free"></i></div>
-    <p id="cm" class="p"></p>
-    <div class="cb"><button class="atc" id="o" type="button">Place an order</button><button class="atc" id="r5" type="button" hidden>Use 50% off</button><button class="atc" id="r7" type="button" hidden>Claim free piece</button></div>
+    <h2 class="cu__h rv">Nanzo Currency</h2>
+    <p class="rv">Every order comes with Nanzo currency. Collect 5 and your next piece is 50% off.</p>
+    <div class="sl rv" id="sl"><i></i><i></i><i></i><i></i><i data-r="50% off"></i></div>
+    <p id="cm" class="cu__m rv"></p>
+    <div class="cb rv"><button class="cu__btn" id="o" type="button">Place an order</button><button class="cu__btn" id="r5" type="button" hidden>Use 50% off</button><button id="r7" type="button" hidden>-</button></div>
   </div>
 </section>
 
-{%- comment -%} 7. nanzo world: a small teaser on desktop, the full page lives at /pages/our-world {%- endcomment -%}
-<section class="wt" id="world-teaser">
-  <div class="wt__in">
-    <div class="wt__txt">
-      <p class="w">step inside</p>
-      <h2 class="p">Nanzo world</h2>
-      <p>Raw shoots, packaging and the little things behind every drop.</p>
-      <a class="hero-cta" href="{{ routes.root_url }}pages/our-world">Enter our world</a>
-    </div>
-    <div class="wt__tiles" aria-hidden="true"><i class="wt1"></i><i class="wt2"></i><i class="wt3"></i></div>
+{%- comment -%} 7. nanzo world: text on the left, three columns of pictures drifting on the right {%- endcomment -%}
+<section class="bp" id="world-teaser">
+  <div class="bp__txt">
+    <h2 class="rv">Consider this your backstage pass.</h2>
+    <p class="rv">The making, the moments, and the girls who bring it all to life.</p>
+    <a class="bp__cta rv" href="{{ routes.root_url }}pages/our-world">Enter Nanzo World</a>
+  </div>
+  <div class="bp__cols" aria-hidden="true">
+    {%- assign cols = 'b1 b4 b7 b2,b5 b3 b8 b6,b2 b7 b1 b5' | split: ',' -%}
+    {%- for col in cols -%}
+      <div class="bp__col{% if forloop.index == 2 %} bp__col--rev{% endif %}">
+        {%- for rep in (1..2) -%}{%- assign tiles = col | split: ' ' -%}{%- for k in tiles -%}<i class="bp__t {{ k }}"></i>{%- endfor -%}{%- endfor -%}
+      </div>
+    {%- endfor -%}
   </div>
 </section>
 
@@ -157,21 +171,40 @@
   <small>Updated every month with raw images from the collection, the brand and the packaging.</small>
 </section>
 
-<section class="pl"><h2 class="p">Three pillars</h2><div class="pls"><div style="--c:var(--powder)"><h3 class="p">Love over trend</h3><p>We only make what we’re in love with.</p></div><div style="--c:var(--rose)"><h3 class="p">Made for occasions</h3><p>Birthdays, bachelorettes, vacations, big nights. Not everyday wear.</p></div><div style="--c:var(--matcha)"><h3 class="p">Co-created</h3><p>Every piece is tried on, discussed and reworked with our community.</p></div></div></section>
-{%- comment -%} 9. what nanzo girls say (edit in the theme editor: add "Review" blocks; these are the defaults) {%- endcomment -%}
-<section class="say" id="say">
-  <h2 class="p">What nanzo girls say</h2>
-  <div class="say__row">
+<section class="pl legacy"><h2 class="p">Three pillars</h2><div class="pls"><div style="--c:var(--powder)"><h3 class="p">Love over trend</h3><p>We only make what we’re in love with.</p></div><div style="--c:var(--rose)"><h3 class="p">Made for occasions</h3><p>Birthdays, bachelorettes, vacations, big nights. Not everyday wear.</p></div><div style="--c:var(--matcha)"><h3 class="p">Co-created</h3><p>Every piece is tried on, discussed and reworked with our community.</p></div></div></section>
+{%- comment -%} 8. your plans / your style / your nanzo: three panels drop in, one after the other {%- endcomment -%}
+<section class="yp" id="usp">
+  <h2 class="rv">Your plans. Your style.<br>Your Nanzo.</h2>
+  <p class="yp__s rv">Occasion wear made with girls by girls who love to dress up.</p>
+  <div class="yp__row">
+    <figure class="yp__p yp__p--l"><i></i><figcaption class="w">Tried on</figcaption></figure>
+    <figure class="yp__p yp__p--c"><i></i><figcaption class="w">Talked about</figcaption></figure>
+    <figure class="yp__p yp__p--r"><i></i><figcaption class="w">Reworked</figcaption></figure>
+  </div>
+</section>
+
+{%- comment -%} 9. made for occasion {%- endcomment -%}
+<section class="mo" id="occasion">
+  <i class="mo__panel" aria-hidden="true"></i>
+  <h2 aria-label="Made for occasion"><span class="mo__l"><span class="mo__a">Made for</span></span><span class="mo__l"><span class="mo__b">Occasion</span></span></h2>
+  <p class="mo__s">Because some plans deserve a little more effort.</p>
+</section>
+
+{%- comment -%} 10. what the nanzo girlies have to say (add "Review" blocks in the theme editor; these are the defaults) {%- endcomment -%}
+<section class="gs" id="say">
+  <h2 class="w rv">What the Nanzo girlies<br>have to say</h2>
+  <button class="gs__nav gs__nav--p" type="button" aria-label="Previous review">‹</button>
+  <button class="gs__nav gs__nav--n" type="button" aria-label="Next review">›</button>
+  <div class="gs__track" id="gst">
     {%- if section.blocks.size > 0 -%}
       {%- for b in section.blocks -%}
-        <figure class="say__c" {{ b.shopify_attributes }}><span class="say__s" aria-label="{{ b.settings.stars }} out of 5">{% for i in (1..b.settings.stars) %}★{% endfor %}</span><blockquote>{{ b.settings.text }}</blockquote><figcaption><b>{{ b.settings.name }}</b>{% if b.settings.city != blank %}<small>{{ b.settings.city }}</small>{% endif %}</figcaption></figure>
+        <figure class="gs__i" {{ b.shopify_attributes }}><div class="gs__ph g{{ forloop.index0 | modulo: 4 }}"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>{{ b.settings.text }}</blockquote><figcaption>{{ b.settings.name }}{% if b.settings.city != blank %}, {{ b.settings.city }}{% endif %}</figcaption></div></figure>
       {%- endfor -%}
     {%- else -%}
-      <figure class="say__c"><span class="say__s" aria-label="5 out of 5">★★★★★</span><blockquote>Wore it to my best friend’s birthday and got asked where it was from all night. The fit is unreal.</blockquote><figcaption><b>Aanya</b><small>Mumbai</small></figcaption></figure>
-      <figure class="say__c"><span class="say__s" aria-label="5 out of 5">★★★★★</span><blockquote>The packaging made me squeal. The little collectible inside? I’m keeping it forever.</blockquote><figcaption><b>Riya</b><small>Bengaluru</small></figcaption></figure>
-      <figure class="say__c"><span class="say__s" aria-label="5 out of 5">★★★★★</span><blockquote>Finally a brand that gets the “nothing to wear” panic. Found my bachelorette outfit in one scroll.</blockquote><figcaption><b>Simran</b><small>Delhi</small></figcaption></figure>
-      <figure class="say__c"><span class="say__s" aria-label="4 out of 5">★★★★☆</span><blockquote>Soft, dreamy and actually comfortable for a full night out. Already eyeing the next drop.</blockquote><figcaption><b>Meher</b><small>Pune</small></figcaption></figure>
-      <figure class="say__c"><span class="say__s" aria-label="5 out of 5">★★★★★</span><blockquote>The currency idea is so cute. Two orders in and I’m chasing the free piece.</blockquote><figcaption><b>Tara</b><small>Hyderabad</small></figcaption></figure>
+      <figure class="gs__i"><div class="gs__ph g0"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>Wore it to my best friend’s birthday and got asked where it was from all night.</blockquote><figcaption>Aanya, Mumbai</figcaption></div></figure>
+      <figure class="gs__i"><div class="gs__ph g1"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>The packaging made me squeal. The little collectible inside? Keeping it forever.</blockquote><figcaption>Riya, Bengaluru</figcaption></div></figure>
+      <figure class="gs__i"><div class="gs__ph g2"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>Finally a brand that gets the “nothing to wear” panic. Found my bachelorette outfit in one scroll.</blockquote><figcaption>Simran, Delhi</figcaption></div></figure>
+      <figure class="gs__i"><div class="gs__ph g3"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>Soft, dreamy and actually comfortable for a full night out.</blockquote><figcaption>Meher, Pune</figcaption></div></figure>
     {%- endif -%}
   </div>
 </section>

@@ -249,20 +249,18 @@ drawer.addEventListener('click', async (e) => {
 refreshCart()
 
 /* ---------- Nanzo currency (UI only: no loyalty backend yet) ---------- */
-let wallet = Math.min(7, parseInt(store.get('nzl_wallet') || '0', 10) || 0)
+let wallet = Math.min(5, parseInt(store.get('nzl_wallet') || '0', 10) || 0)
 const coins = $$('#sl i')
 function paintWallet() {
   coins.forEach((x, i) => x.classList.toggle('on', i < wallet))
   $('#cm').textContent = wallet < 5
-    ? `Collect ${5 - wallet} more for 50% off your next piece, or ${7 - wallet} for a free one.`
-    : wallet < 7
-      ? `50% off your next piece is yours. Redeem it now, or keep going: ${7 - wallet} more for a free piece.`
-      : 'A free piece is yours. Choose anything from After Hours.'
+    ? `Collect ${5 - wallet} more for 50% off your next piece.`
+    : '50% off your next piece is yours.'
   $('#r5').hidden = wallet < 5
-  $('#r7').hidden = wallet < 7
+  $('#r7').hidden = true
   store.set('nzl_wallet', String(wallet))
 }
-const earn = () => { if (wallet < 7) { wallet++; paintWallet() } }
+const earn = () => { if (wallet < 5) { wallet++; paintWallet() } }
 $('#o').addEventListener('click', async () => {
   const c = await cart.get().catch(() => null)
   if (c?.item_count) openDrawer(true)
