@@ -528,3 +528,9 @@ body.theme-landing nav:not(.solid),body.theme-landing nav:not(.solid) a,body.the
 .nq__a{font:400 clamp(40px,6.6vw,112px)/1.02 'Poiret One',var(--sans);text-transform:uppercase;letter-spacing:.01em}
 .nq__b{margin-top:.9em;font:400 clamp(19px,2vw,30px)/1.45 'Poiret One',var(--sans);letter-spacing:.02em;max-width:30ch;margin-inline:auto}
 .nq__m{font-family:'Poiret One',var(--sans);font-weight:400;line-height:.7}
+
+/* ===== game v4: whole-scene looks ===== */
+.scene .gw-cut,.scene .gw-hang,.scene .gw-on,.scene .gw-patch{display:none}
+.scene .gs-layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .55s ease;z-index:1;pointer-events:none;image-rendering:auto}
+.scene .gs-layer.on{opacity:1}
+.scene .gw{z-index:4}
