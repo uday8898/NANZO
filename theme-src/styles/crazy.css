@@ -534,3 +534,5 @@ body.theme-landing nav:not(.solid),body.theme-landing nav:not(.solid) a,body.the
 .scene .gs-layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .55s ease;z-index:1;pointer-events:none;image-rendering:auto}
 .scene .gs-layer.on{opacity:1}
 .scene .gw{z-index:4}
+
+.gm-cell img{color:transparent;font-size:0;min-width:1px}

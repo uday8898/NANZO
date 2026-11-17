@@ -476,7 +476,7 @@ Object.keys(LOOKS).forEach((k) => {
   layers.set(k, im)
 })
 // load the looks shortly before the game scrolls into view
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { layers.forEach((im) => { im.src = im.dataset.src }); o.disconnect() } }, { rootMargin: '700px 0px' }).observe(scene)
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { layers.forEach((im) => { im.src = im.dataset.src }); Object.entries(GM).forEach(([k, u]) => { if (!k.endsWith('_c') && !k.startsWith('hang')) { const pre = new Image(); pre.src = u } }); o.disconnect() } }, { rootMargin: '700px 0px' }).observe(scene)
 
 /* ---- UI scaffolding ---- */
 const gocc = $('#gocc'), tray = $('#tray')
