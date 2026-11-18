@@ -601,7 +601,6 @@ h1,h2,h3,.p{font-synthesis:none}
 
 /* ---- 10. footer: a picture drifts behind the white headline ---- */
 #ft .ft-img{position:absolute;inset:-12% 0;z-index:0;background:linear-gradient(rgba(36,22,14,.62),rgba(36,22,14,.78)),var(--img-i1) center/cover;transform:translate3d(0,var(--fy,0%),0) scale(1.08);will-change:transform;pointer-events:none}
-#ft>*:not(.ft-img):not(canvas){position:relative;z-index:2}
 #ft #fc{z-index:3}
 @media (prefers-reduced-motion:reduce){.pz.pzs .arch,.pz.pzs .t,.pz.pzs small{scale:1!important;opacity:1!important;transform:none!important;transition:none!important}.pz .snl{display:none}.yp__p i{animation:none!important;opacity:1!important;transform:none!important}}
 
@@ -647,3 +646,19 @@ body.template-product .pearls{display:none}
 .nq__a{line-height:1.18!important}
 #ft h2,#ft .p{line-height:1.3!important;font-size:clamp(40px,6.6vw,104px)!important}
 .fd__h,.cu__h,.mo__a,.mo__b{padding-bottom:.08em}
+
+/* ---- fixes from review ---- */
+/* footer: only the text block is lifted above the picture; the logo ({.fo}) and the ticket keep their own absolute positions */
+#ft>div:not(.ft-img):not(.fo){position:relative;z-index:2}
+#ft .fo{position:absolute;z-index:2}
+#ft #tk{position:absolute;z-index:3}
+#ft h2{margin-bottom:.5em!important}
+/* made for occasion: the reveal mask must be tall enough for Blore's tall capitals */
+.mo__l{padding:.22em 0 .16em!important;margin:-.12em 0}
+.mo__a,.mo__b{line-height:1.12!important}
+.mo h2{line-height:1!important}
+.mo__l{overflow:visible!important;padding:0!important;margin:0!important}
+.mo__a,.mo__b{transform:translateY(60%)!important;opacity:0;transition:transform 1.4s cubic-bezier(.2,.9,.2,1) .35s,opacity 1.2s .35s!important}
+.mo__b{transition-delay:.75s!important}
+.mo.is-in .mo__a,.mo.is-in .mo__b{transform:none!important;opacity:1}
+.mo h2{display:flex;flex-direction:column;gap:.04em}
