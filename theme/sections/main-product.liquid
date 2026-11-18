@@ -93,12 +93,10 @@
             <fieldset class="opt opt--size">
               <div class="opt__head">
                 <legend>SIZE</legend>
-                {%- if section.settings.size_chart_page != blank -%}
-                  <button type="button" class="sizechart" data-size-chart>
+                                  <button type="button" class="sizechart" data-size-chart>
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg>
                     <span>size chart</span>
                   </button>
-                {%- endif -%}
               </div>
               <div class="sizes">
                 {%- for value in option.values -%}
@@ -161,25 +159,23 @@
           </div>
         </details>
 
-        {%- if mf.styling.value != blank -%}
+        {%- assign styling_txt = mf.styling.value | default: 'Style it your way: heels and a clutch for a night out, or flats and a denim jacket for a daytime plan.' -%}
           <details class="acc" name="pdp-acc">
             <summary>
               <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/></svg></span>
               <span class="acc__label">Styling</span><span class="acc__chev" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
             </summary>
-            <div class="acc__body"><div class="rte">{{ mf.styling.value | newline_to_br }}</div></div>
+            <div class="acc__body"><div class="rte">{{ styling_txt | newline_to_br }}</div></div>
           </details>
-        {%- endif -%}
 
-        {%- if mf.care.value != blank -%}
+        {%- assign care_txt = mf.care.value | default: 'Hand wash cold with a mild detergent. Do not wring or bleach. Dry flat in the shade. Steam or iron on low from the reverse.' -%}
           <details class="acc" name="pdp-acc">
             <summary>
               <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-2 3-2-1v10H8V10l-2 1z"/></svg></span>
               <span class="acc__label">Care guide</span><span class="acc__chev" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
             </summary>
-            <div class="acc__body"><div class="rte">{{ mf.care.value | newline_to_br }}</div></div>
+            <div class="acc__body"><div class="rte">{{ care_txt | newline_to_br }}</div></div>
           </details>
-        {%- endif -%}
 
         <details class="acc" name="pdp-acc">
           <summary>
@@ -189,15 +185,14 @@
           <div class="acc__body"><div class="rte">{{ section.settings.shipping_text }}</div></div>
         </details>
 
-        {%- if mf.manufacturing.value != blank -%}
+        {%- assign manufacturing_txt = mf.manufacturing.value | default: 'Designed in India with the girls we dress. Made in small batches by our partner ateliers and quality checked before it ships.' -%}
           <details class="acc" name="pdp-acc">
             <summary>
               <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
               <span class="acc__label">Manufacturing details</span><span class="acc__chev" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
             </summary>
-            <div class="acc__body"><div class="rte">{{ mf.manufacturing.value | newline_to_br }}</div></div>
+            <div class="acc__body"><div class="rte">{{ manufacturing_txt | newline_to_br }}</div></div>
           </details>
-        {%- endif -%}
       </div>
 
       <form class="pin" data-pin-form novalidate>
@@ -234,13 +229,26 @@
     </div>
   </div>
 
-  {%- if section.settings.size_chart_page != blank -%}
-    <dialog class="modal" data-size-modal aria-label="Size chart">
-      <button type="button" class="modal__close" data-modal-close aria-label="Close">✕</button>
+  <dialog class="modal" data-size-modal aria-label="Size chart">
+    <button type="button" class="modal__close" data-modal-close aria-label="Close">✕</button>
+    {%- if section.settings.size_chart_page != blank -%}
       <h2>{{ section.settings.size_chart_page.title }}</h2>
       <div class="rte">{{ section.settings.size_chart_page.content }}</div>
-    </dialog>
-  {%- endif -%}
+    {%- else -%}
+      <h2>Size chart</h2>
+      <table>
+        <thead><tr><th>Size</th><th>Bust (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr></thead>
+        <tbody>
+          <tr><td>XS</td><td>32</td><td>26</td><td>35</td></tr>
+          <tr><td>S</td><td>34</td><td>28</td><td>37</td></tr>
+          <tr><td>M</td><td>36</td><td>30</td><td>39</td></tr>
+          <tr><td>L</td><td>38</td><td>32</td><td>41</td></tr>
+          <tr><td>XL</td><td>40</td><td>34</td><td>43</td></tr>
+        </tbody>
+      </table>
+      <p class="modal__note">Measurements are body measurements. Between sizes? Go one size up for a relaxed fit.</p>
+    {%- endif -%}
+  </dialog>
 
   <script type="application/json" data-product-json>{{ product | json }}</script>
 </section>

@@ -145,6 +145,8 @@ function cardsDepth() {
 }
 
 export function initCrazy() {
+  const hdr = document.getElementById('shopify-section-header')
+  if (hdr) { const setH = () => document.documentElement.style.setProperty('--hh', hdr.getBoundingClientRect().height + 'px'); setH(); addEventListener('resize', setH) }
   const w404 = document.querySelector('[data-ow-404]')
   if (w404 && /\/pages\/our-world\/?$/.test(location.pathname)) {
     w404.hidden = false
@@ -182,38 +184,12 @@ function homeSections() {
     const imgs = (() => { try { return JSON.parse(document.getElementById('nzl-products')?.textContent || '[]').map((p) => p.image).filter(Boolean) } catch { return [] } })()
     qt.querySelectorAll('.qt__c').forEach((c, i) => { if (imgs[i]) c.style.background = `url(${imgs[i]}) center/cover` })
   }
-  // 3. After Hours: the pieces live inside one nanzo shell. It bursts open into the cards when the grid is in view,
-  //    and they collapse back into the shell when you scroll away.
+  // 3. After Hours: every card starts as its own nanzo shell and opens into the card, one after another, slowly
   const pg = document.getElementById('pg')
   if (pg) {
     const cells = [...pg.querySelectorAll('.pz')]
-    const big = document.createElement('i'); big.className = 'pg-shell'; big.setAttribute('aria-hidden', 'true'); pg.appendChild(big)
-    const measure = () => {
-      const g = pg.getBoundingClientRect(), gx = g.left + g.width / 2, gy = g.top + g.height / 2
-      cells.forEach((c, i) => {
-        const open = c.classList.contains('is-block')
-        if (!open) return // measured only while laid out flat
-        const r = c.getBoundingClientRect()
-        c.style.setProperty('--cx', (gx - (r.left + r.width / 2)).toFixed(0) + 'px')
-        c.style.setProperty('--cy', (gy - (r.top + r.height / 2)).toFixed(0) + 'px')
-      })
-    }
-    cells.forEach((c, i) => {
-      c.classList.add('js-shell', 'is-block')
-      c.style.setProperty('--dl', (0.12 + i * 0.07).toFixed(2) + 's')
-      c.style.setProperty('--dlc', ((cells.length - 1 - i) * 0.04).toFixed(2) + 's')
-      c.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (40 + i * 12)) + 'deg')
-    })
-    measure()
-    cells.forEach((c) => c.classList.remove('is-block')) // start collapsed inside the shell
-    const set = (open) => {
-      pg.classList.toggle('is-open', open)
-      cells.forEach((c) => c.classList.toggle('is-block', open))
-    }
-    // a 1px marker at the middle of the grid (where the shell sits): the shell is on screen before it opens, and still on screen when it closes
-    const mid = document.createElement('i'); mid.className = 'pg-mid'; mid.setAttribute('aria-hidden', 'true'); pg.appendChild(mid)
-    new IntersectionObserver(([e]) => set(e.isIntersecting), { rootMargin: '-24% 0px -34% 0px', threshold: 0 }).observe(mid)
-    addEventListener('resize', () => { if (pg.classList.contains('is-open')) measure() })
+    cells.forEach((c) => { c.classList.add('pzs'); const sh = document.createElement('i'); sh.className = 'snl'; sh.setAttribute('aria-hidden', 'true'); c.prepend(sh) })
+    onView(pg, () => cells.forEach((c, i) => setTimeout(() => c.classList.add('pzo'), 600 + i * 700)), 0.2)
   }
   // 8. USP: the three blocks build up
   const pl = document.querySelector('.pl')
@@ -293,6 +269,13 @@ function v3Sections() {
     document.querySelector('.gs__nav--n')?.addEventListener('click', () => step(1))
     if (fine) track.querySelectorAll('.gs__ph').forEach((t) => tiltEl(t, { max: 6, scale: 1.02, glare: false }))
   }
+  const ft = document.getElementById('ft'), fti = ft?.querySelector('.ft-img')
+  if (ft && fti) {
+    let fr = 0
+    const paintFt = () => { fr = 0; const r = ft.getBoundingClientRect(); const p = Math.min(1, Math.max(0, 1 - (r.bottom) / (innerHeight + r.height))); fti.style.setProperty('--fy', ((p - 0.5) * 22).toFixed(2) + '%') }
+    addEventListener('scroll', () => { if (!fr) fr = requestAnimationFrame(paintFt) }, { passive: true }); paintFt()
+  }
+  document.querySelector('.nt-stack')?.addEventListener('click', (e) => e.currentTarget.classList.toggle('is-fan'))
   if (fine) document.querySelectorAll('.fd__ph').forEach((t) => tiltEl(t, { max: 5, scale: 1.01, glare: false }))
 }
 

@@ -536,3 +536,114 @@ body.theme-landing nav:not(.solid),body.theme-landing nav:not(.solid) a,body.the
 .scene .gw{z-index:4}
 
 .gm-cell img{color:transparent;font-size:0;min-width:1px}
+
+/* =====================================================================
+   v4 fixes: brand fonts everywhere, slower animations, per-card shells, currency fan, looping panels, footer image
+   ===================================================================== */
+h1,h2,h3,.p{font-synthesis:none}
+
+/* ---- brand font on every header ---- */
+.nq__a,.nq__m{font-family:var(--display)!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.02em}
+.nq__a{font-size:clamp(34px,5.6vw,96px)!important;line-height:1.08!important}
+.nq__b{font-family:var(--sans)!important;font-weight:300!important;font-size:clamp(18px,1.9vw,28px)!important;letter-spacing:.01em}
+.dh2 h2{font:400 clamp(48px,6.4vw,108px)/1.02 var(--display)!important;letter-spacing:.01em}
+.fd__h{font-weight:400}
+.cu__h{font-weight:400!important;max-width:7ch}
+.bp h2{font:400 clamp(34px,4.6vw,78px)/1.1 var(--display)!important;max-width:10ch}
+.yp h2{font:400 clamp(28px,4.2vw,72px)/1.15 var(--display)!important}
+.mo__a{font:400 clamp(40px,7.6vw,132px)/.98 var(--display)!important;letter-spacing:.01em}
+.mo__b{font:400 clamp(52px,10.4vw,184px)/.92 var(--display)!important;letter-spacing:0}
+.gs h2,.yp__p figcaption,.fd__hi{font-family:var(--script)!important;font-weight:400}
+.pdp__title,.coll__title,.modal h2{font-weight:400!important}
+.pdp__tagline,.coll__tag{font-family:var(--script)!important}
+#ft h2,#ft .p{font-family:var(--display)!important;font-weight:400}
+
+/* ---- 2. quote: slower ---- */
+.nq__m{transition:opacity 1.8s .2s!important}
+.nq__a{transition:opacity 2s .3s,transform 2.2s cubic-bezier(.2,.9,.2,1) .3s!important}
+.nq__b{transition:opacity 2s .3s,transform 2.2s cubic-bezier(.2,.9,.2,1) .3s!important}
+.nq__t{transition:opacity 1.6s var(--dl,0s),scale 2.4s cubic-bezier(.3,1.2,.4,1) var(--dl,0s)!important}
+.nt1{--dl:.2s}.nt2{--dl:.8s}.nt3{--dl:1.4s}.nt4{--dl:2s}.nt5{--dl:.2s}.nt6{--dl:.8s}.nt7{--dl:1.4s}.nt8{--dl:2s}
+.nq{height:230vh}
+
+/* ---- 3. After Hours: every card starts as its own nanzo shell, then opens into the card, one by one, slowly ---- */
+.pz .snl{position:absolute;left:50%;top:40%;width:46%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:3;
+  background:linear-gradient(135deg,#ffd9e5,#f9a8c0 55%,#ef86a9);-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat;
+  filter:drop-shadow(0 10px 8px rgba(75,46,27,.25));transition:scale 1.4s cubic-bezier(.5,0,.2,1),opacity .9s .3s,rotate 1.5s cubic-bezier(.5,0,.2,1)}
+.pz.pzo .snl{scale:2.1;opacity:0;rotate:80deg}
+.pz.pzs .arch{scale:.12;opacity:0;transition:scale 1.7s cubic-bezier(.2,1.15,.4,1) .45s,opacity 1s .45s,transform .45s cubic-bezier(.2,.8,.2,1),border-radius .5s,box-shadow .5s!important}
+.pz.pzs.pzo .arch{scale:1;opacity:1}
+.pz.pzs .t,.pz.pzs small{opacity:0;transform:translateY(14px);transition:opacity 1s 1.5s,transform 1s 1.5s}
+.pz.pzs.pzo .t,.pz.pzs.pzo small{opacity:1;transform:none}
+.pz.pzs .q{opacity:0}.pz.pzs.pzo .q{opacity:1}
+.pg-shell,.pg-mid{display:none!important}
+
+/* ---- 6. currency: the other four notes fan out from behind the front one on hover ---- */
+.nt-stack{position:relative;max-width:640px;margin-inline:auto}
+.nt-stack .nt{position:relative;z-index:6;transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+.nt-stack .nt--b{position:absolute;left:0;top:0;width:100%;box-shadow:0 14px 30px rgba(78,51,27,.22);filter:brightness(.97);transform:rotate(-4deg);pointer-events:none}
+.nt-stack .nt--b:nth-child(2){z-index:5}.nt-stack .nt--b:nth-child(3){z-index:4}.nt-stack .nt--b:nth-child(4){z-index:3}.nt-stack .nt--b:nth-child(5){z-index:2}
+.nt-stack:hover .nt:not(.nt--b),.nt-stack.is-fan .nt:not(.nt--b){transform:rotate(-4deg) translate(-4%,2%)}
+.nt-stack:hover .nt--b:nth-child(2),.nt-stack.is-fan .nt--b:nth-child(2){transform:rotate(-7deg) translate(4%,-14%)}
+.nt-stack:hover .nt--b:nth-child(3),.nt-stack.is-fan .nt--b:nth-child(3){transform:rotate(1deg) translate(10%,-26%)}
+.nt-stack:hover .nt--b:nth-child(4),.nt-stack.is-fan .nt--b:nth-child(4){transform:rotate(6deg) translate(16%,-38%)}
+.nt-stack:hover .nt--b:nth-child(5),.nt-stack.is-fan .nt--b:nth-child(5){transform:rotate(11deg) translate(22%,-50%)}
+.cu>div:first-child{padding-top:clamp(40px,6vw,90px)}
+
+/* ---- 8. the three panels: one smooth loop that runs on its own (no hover or mouse needed) ---- */
+.yp__p i{transition:none!important;transform:translateY(-70%) rotate(var(--tr,0deg));opacity:0}
+.yp.is-in .yp__p i{opacity:1;transform:none;animation:ypDrop 1.6s cubic-bezier(.25,1.2,.4,1) var(--dl,0s) both,ypBob 7s ease-in-out calc(var(--dl,0s) + 1.8s) infinite}
+.yp.is-in .yp__p:hover i{transform:none}
+.yp__p--c{--dl:.7s}.yp__p--r{--dl:1.3s}.yp__p--l{--dl:.1s}
+@keyframes ypDrop{from{transform:translateY(-80%) rotate(var(--tr,0deg));opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+@keyframes ypBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(calc(var(--tr,0deg)*-.18))}}
+.yp.is-in .yp__p figcaption{transition:opacity 1.2s calc(var(--dl,0s) + 1.1s),transform 1.2s calc(var(--dl,0s) + 1.1s)}
+
+/* ---- 10. footer: a picture drifts behind the white headline ---- */
+#ft .ft-img{position:absolute;inset:-12% 0;z-index:0;background:linear-gradient(rgba(36,22,14,.62),rgba(36,22,14,.78)),var(--img-i1) center/cover;transform:translate3d(0,var(--fy,0%),0) scale(1.08);will-change:transform;pointer-events:none}
+#ft>*:not(.ft-img):not(canvas){position:relative;z-index:2}
+#ft #fc{z-index:3}
+@media (prefers-reduced-motion:reduce){.pz.pzs .arch,.pz.pzs .t,.pz.pzs small{scale:1!important;opacity:1!important;transform:none!important;transition:none!important}.pz .snl{display:none}.yp__p i{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* ===== PDP fixes: gallery never clipped, glossy 3D shells like the reference, size chart link, accordions ===== */
+.pdp__gallery{top:calc(var(--hh,74px) + 18px);align-items:start}
+.pdp__thumbs{height:auto;min-height:0;max-height:calc(100svh - var(--hh,74px) - 150px);padding:6px 4px 6px 0}
+.pdp__tiltwrap{width:100%}
+.pdp__stage{aspect-ratio:4/5;max-height:calc(100svh - var(--hh,74px) - 150px);width:100%;max-width:calc((100svh - var(--hh,74px) - 150px) * .8);margin-inline:auto}
+.pdp__slide{overflow:hidden}
+.pdp__slide img,.pdp__slide video{transform:none!important;object-fit:cover;width:100%;height:100%}
+.pdp__thumb{overflow:hidden}
+.pdp__thumb:hover,.pdp__thumb.is-active{transform:none;box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--pink)}
+.pdp__thumb.is-active{border-color:var(--brown)}
+.pdp__wrap{align-items:start}
+.pdp{padding-bottom:190px}
+@media (max-width:900px){.pdp__stage{max-height:none;max-width:none}.pdp__thumbs{max-height:none}}
+
+/* size shells: glossy and 3D, italic letters */
+.size__shell{background:linear-gradient(145deg,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 44%),linear-gradient(180deg,#d8efe7,#a7d2c4)!important;filter:drop-shadow(0 4px 0 rgba(75,46,27,.2)) drop-shadow(0 8px 8px rgba(75,46,27,.18))}
+.size input:checked~.size__shell{background:linear-gradient(145deg,rgba(255,255,255,.8) 0,rgba(255,255,255,0) 44%),linear-gradient(180deg,#fbc4d6,#f27ea5)!important;filter:drop-shadow(0 5px 0 #d8608c) drop-shadow(0 10px 10px rgba(216,96,140,.3))}
+.size__text{font-style:italic;font-weight:500;color:var(--brown)}
+.size.is-out .size__shell{background:linear-gradient(180deg,#eef5f2,#e2ece8)!important;filter:none}
+
+/* size chart link, in the corner next to SIZE */
+.sizechart{font:italic 400 17px var(--sans);display:inline-flex;align-items:center;gap:6px;color:var(--brown)}
+.sizechart svg{color:var(--olive)}
+.modal table th{font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.modal__note{margin:14px 0 0;font-size:14px;opacity:.7}
+
+/* drop-downs: shell chevrons like the reference */
+.acc summary{cursor:pointer}
+.acc[open] .acc__chev::before{background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,255,255,0) 50%),var(--pink)}
+body.template-product .pearls{display:none}
+.nt-stack:hover .nt:not(.nt--b),.nt-stack.is-fan .nt:not(.nt--b){transform:rotate(-4deg) translate(-3%,3%)}
+.nt-stack:hover .nt--b:nth-child(2),.nt-stack.is-fan .nt--b:nth-child(2){transform:rotate(-6deg) translate(1%,-17%)}
+.nt-stack:hover .nt--b:nth-child(3),.nt-stack.is-fan .nt--b:nth-child(3){transform:rotate(-2deg) translate(3%,-34%)}
+.nt-stack:hover .nt--b:nth-child(4),.nt-stack.is-fan .nt--b:nth-child(4){transform:rotate(2deg) translate(5%,-51%)}
+.nt-stack:hover .nt--b:nth-child(5),.nt-stack.is-fan .nt--b:nth-child(5){transform:rotate(6deg) translate(7%,-68%)}
+.cu>div:first-child{padding-top:clamp(80px,13vw,210px)}
+.nt-stack{max-width:560px;margin-left:0}
+.yp h2{line-height:1.32!important}
+.bp h2{line-height:1.22!important}
+.nq__a{line-height:1.18!important}
+#ft h2,#ft .p{line-height:1.3!important;font-size:clamp(40px,6.6vw,104px)!important}
+.fd__h,.cu__h,.mo__a,.mo__b{padding-bottom:.08em}

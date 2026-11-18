@@ -131,7 +131,7 @@
 </section>
 
 <section class="cu" id="currency">
-  <div class="rv"><div class="nt i6" role="img" aria-label="A Nanzo currency note"></div></div>
+  <div class="rv"><div class="nt-stack" tabindex="0" aria-label="Five Nanzo currency notes"><div class="nt i6" role="img" aria-label="A Nanzo currency note"></div><div class="nt nt--b i6" aria-hidden="true"></div><div class="nt nt--b i6" aria-hidden="true"></div><div class="nt nt--b i6" aria-hidden="true"></div><div class="nt nt--b i6" aria-hidden="true"></div></div></div>
   <div>
     <h2 class="cu__h rv">Nanzo Currency</h2>
     <p class="rv">Every order comes with Nanzo currency. Collect 5 and your next piece is 50% off.</p>
@@ -230,6 +230,7 @@
 </section>
 
 <footer id="ft">
+  <div class="ft-img" aria-hidden="true"></div>
   <div style="position:relative">
     <h2 class="p">Nothing to wear? Not tonight.</h2>
     <div class="fl"><a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="#currency">Currency</a><a href="#ready">Get ready</a><a href="{{ routes.root_url }}pages/our-world">Our world</a><a href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a>{% if shop.shipping_policy.body != blank %}<a href="/policies/shipping-policy">Shipping and returns</a>{% endif %}</div>

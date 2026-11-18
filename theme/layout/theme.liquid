@@ -19,6 +19,13 @@
 
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     {{ 'crazy.css' | asset_url | stylesheet_tag }}
+    <style>
+      /* brand fonts (from the shared fonts folder): Blore for headers, Altesse for script accents */
+      @font-face{font-family:'Blore';src:url('{{ 'brand-display.woff' | asset_url }}') format('woff');font-weight:400;font-style:normal;font-display:swap}
+      @font-face{font-family:'Altesse';src:url('{{ 'brand-script.woff' | asset_url }}') format('woff');font-weight:400;font-style:normal;font-display:swap}
+      html:root{--display:'Blore','Cormorant Garamond',serif;--serif:'Blore','Cormorant Garamond',serif;--script:'Altesse','Pinyon Script',cursive}
+      html body.theme-store{--serif:'Blore','Cormorant Garamond',serif;--script:'Altesse','Pinyon Script',cursive}
+    </style>
     <script>
       window.nz = {
         launch: {{ settings.launch_date | json }},
