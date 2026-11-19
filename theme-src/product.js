@@ -23,7 +23,7 @@ export function initProduct() {
   const slides = [...root.querySelectorAll('[data-slide]')]
   const mark = (i) => thumbs.forEach((t, k) => t.classList.toggle('is-active', k === i))
   const goTo = (i) => stage && stage.scrollTo({ left: i * stage.clientWidth, behavior: 'smooth' })
-  thumbs.forEach((t, i) => t.addEventListener('click', () => goTo(i)))
+  thumbs.forEach((t, i) => t.addEventListener('click', () => { mark(i); goTo(i) }))
   let raf
   stage?.addEventListener('scroll', () => {
     cancelAnimationFrame(raf)

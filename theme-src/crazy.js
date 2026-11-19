@@ -184,12 +184,33 @@ function homeSections() {
     const imgs = (() => { try { return JSON.parse(document.getElementById('nzl-products')?.textContent || '[]').map((p) => p.image).filter(Boolean) } catch { return [] } })()
     qt.querySelectorAll('.qt__c').forEach((c, i) => { if (imgs[i]) c.style.background = `url(${imgs[i]}) center/cover` })
   }
-  // 3. After Hours: every card starts as its own nanzo shell and opens into the card, one after another, slowly
+  // 3. After Hours: one big nanzo shell sits in the middle; the cards come out from behind it one after another, slowly
   const pg = document.getElementById('pg')
   if (pg) {
     const cells = [...pg.querySelectorAll('.pz')]
-    cells.forEach((c) => { c.classList.add('pzs'); const sh = document.createElement('i'); sh.className = 'snl'; sh.setAttribute('aria-hidden', 'true'); c.prepend(sh) })
-    onView(pg, () => cells.forEach((c, i) => setTimeout(() => c.classList.add('pzo'), 600 + i * 700)), 0.2)
+    const big = document.createElement('i'); big.className = 'pg-shell'; big.setAttribute('aria-hidden', 'true'); pg.appendChild(big)
+    const measure = () => {
+      const was = cells.map((c) => c.classList.contains('pzs'))
+      cells.forEach((c) => { c.style.transition = 'none'; c.classList.remove('pzs') })
+      const g = pg.getBoundingClientRect(), gx = g.left + g.width / 2, gy = g.top + g.height / 2
+      cells.forEach((c, i) => {
+        const r = c.getBoundingClientRect()
+        c.style.setProperty('--cx', (gx - (r.left + r.width / 2)).toFixed(0) + 'px')
+        c.style.setProperty('--cy', (gy - (r.top + r.height / 2)).toFixed(0) + 'px')
+        c.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (14 + i * 6)) + 'deg')
+      })
+      void pg.offsetWidth
+      cells.forEach((c, i) => { c.style.transition = ''; if (was[i]) c.classList.add('pzs') })
+    }
+    measure()
+    cells.forEach((c) => c.classList.add('pzs'))
+    let started = false
+    addEventListener('resize', () => { if (!started) measure() })
+    onView(pg, () => {
+      started = true
+      cells.forEach((c, i) => setTimeout(() => c.classList.add('pzo'), 1100 + i * 900))
+      setTimeout(() => pg.classList.add('is-open'), 1100 + Math.min(3, cells.length - 1) * 900)
+    }, 0.25)
   }
   // 8. USP: the three blocks build up
   const pl = document.querySelector('.pl')

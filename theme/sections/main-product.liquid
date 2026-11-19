@@ -100,7 +100,7 @@
               </div>
               <div class="sizes">
                 {%- for value in option.values -%}
-                  <label class="size">
+                  <label class="size{% if value.size > 3 %} size--wide{% endif %}">
                     <input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" data-option-index="{{ oidx }}" data-kind="size" {% if option.selected_value == value %}checked{% endif %}>
                     <span class="size__shell" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
                     <span class="size__text">{{ value }}</span>

@@ -452,7 +452,6 @@ body.theme-landing nav:not(.solid),body.theme-landing nav:not(.solid) a,body.the
 .bp__col{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,26px);animation:bpUp 34s linear infinite;will-change:transform}
 .bp__col--rev{animation-direction:reverse;animation-duration:42s}
 .bp__col:nth-child(3){animation-duration:38s}
-.bp:hover .bp__col{animation-play-state:paused}
 @keyframes bpUp{from{transform:translateY(0)}to{transform:translateY(calc(-50% - clamp(6px,.8vw,13px)))}}
 .bp__t{flex:none;display:block;aspect-ratio:3/4;border-radius:clamp(18px,2.4vw,38px);background:#dfdcd7 center/cover}
 .b1{background-image:var(--img-i0)}.b2{background-image:var(--img-i4)}.b3{background-image:var(--img-i5)}.b4{background-image:linear-gradient(#fcb1c5,#ffe9ef);border-radius:999px 999px 30px 30px}
@@ -576,7 +575,6 @@ h1,h2,h3,.p{font-synthesis:none}
 .pz.pzs .t,.pz.pzs small{opacity:0;transform:translateY(14px);transition:opacity 1s 1.5s,transform 1s 1.5s}
 .pz.pzs.pzo .t,.pz.pzs.pzo small{opacity:1;transform:none}
 .pz.pzs .q{opacity:0}.pz.pzs.pzo .q{opacity:1}
-.pg-shell,.pg-mid{display:none!important}
 
 /* ---- 6. currency: the other four notes fan out from behind the front one on hover ---- */
 .nt-stack{position:relative;max-width:640px;margin-inline:auto}
@@ -662,3 +660,40 @@ body.template-product .pearls{display:none}
 .mo__b{transition-delay:.75s!important}
 .mo.is-in .mo__a,.mo.is-in .mo__b{transform:none!important;opacity:1}
 .mo h2{display:flex;flex-direction:column;gap:.04em}
+
+/* ===== v5: After Hours = one shell in the middle, the cards come out from behind it, slowly ===== */
+.pz .snl{display:none!important}
+.pz.pzs .arch{scale:1!important;opacity:1!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-radius .5s,box-shadow .5s!important}
+.pz.pzs .t,.pz.pzs small,.pz.pzs .q{opacity:1;transform:none;transition:none}
+.pz.pzs{transition:transform 2.1s cubic-bezier(.22,1.1,.3,1),opacity 1s;will-change:transform}
+.pz.pzs:not(.pzo){transform:translate(var(--cx,0px),var(--cy,0px)) scale(.12) rotate(var(--rot,0deg))!important;opacity:0;pointer-events:none}
+.pz.pzs.pzo{transform:none;opacity:1}
+.pg-shell{display:block!important;z-index:30;width:clamp(150px,22vw,300px);margin:calc(clamp(150px,22vw,300px)/-2) 0 0 calc(clamp(150px,22vw,300px)/-2)}
+.pg.is-open .pg-shell{transform:scale(2.6) rotate(40deg);opacity:0;transition:transform 1.4s cubic-bezier(.4,0,.2,1),opacity 1s .2s}
+
+/* ===== line spacing for the Blore headings (Blore has tall capitals and long descenders) ===== */
+.fd__h,.pdp__title,.coll__title,#ft h2,.cu__h,.bp h2,.yp h2,.nq__a,.mo h2,.dh2 h2{line-height:1.3!important}
+.pdp__title{line-height:1.22!important;padding-top:.05em}
+.fd__h{line-height:1.25!important;padding:.1em 0}
+@media (max-width:760px){
+  .fd__h{font-size:clamp(40px,11.5vw,76px)}
+  .pdp__title{font-size:clamp(42px,12vw,64px)!important;line-height:1.28!important}
+  #ft h2{font-size:clamp(34px,10.5vw,60px)!important;line-height:1.38!important}
+  .cu__h{line-height:1.3!important}
+  .bp h2,.yp h2,.nq__a,.mo__a,.mo__b{line-height:1.3!important}
+}
+
+/* ===== currency note never lands on the heading ===== */
+.nt-stack{margin-bottom:clamp(36px,9vw,70px)}
+@media (max-width:760px){
+  .cu{gap:clamp(40px,12vw,80px)!important}
+  .cu>div:first-child{padding-top:clamp(40px,12vw,90px)}
+  .nt-stack{max-width:92%;margin-inline:auto}
+}
+
+/* ===== PDP: thumbnails (ring never clipped) and long size labels (no shell behind the text) ===== */
+.pdp__thumbs{padding:8px!important}
+@media (max-width:900px){.pdp__thumbs{padding:8px 8px 10px!important;scroll-padding:8px}}
+.size--wide{width:auto!important;aspect-ratio:auto!important;min-height:54px;padding:0 26px}
+.size--wide .size__shell{-webkit-mask:none!important;mask:none!important;border-radius:99px;filter:drop-shadow(0 4px 0 rgba(75,46,27,.18))!important}
+.size--wide .size__text{white-space:nowrap;margin-top:0}
