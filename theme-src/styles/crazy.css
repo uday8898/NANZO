@@ -697,3 +697,10 @@ body.template-product .pearls{display:none}
 .size--wide{width:auto!important;aspect-ratio:auto!important;min-height:54px;padding:0 26px}
 .size--wide .size__shell{-webkit-mask:none!important;mask:none!important;border-radius:99px;filter:drop-shadow(0 4px 0 rgba(75,46,27,.18))!important}
 .size--wide .size__text{white-space:nowrap;margin-top:0}
+
+/* cursor: a see-through ring over buttons (it used to be a solid pink disc that hid the text underneath) */
+#cur.big span{width:44px!important;height:44px!important;margin:-22px!important;background:rgba(244,168,191,.22)!important;box-shadow:0 0 0 1.5px rgba(232,112,143,.85);mix-blend-mode:multiply}
+/* Blore's question mark has a wide swash: give the next word room so it never touches */
+h1,h2,h3,.nq__a,.p{word-spacing:.16em}
+#ft h2{word-spacing:.24em;letter-spacing:.015em}
+.nq__a{word-spacing:.22em}
