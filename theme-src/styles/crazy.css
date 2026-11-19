@@ -710,3 +710,10 @@ h1,h2,h3,.nq__a,.p{word-spacing:.16em}
 .gc p{line-height:1.4;font-size:clamp(17px,4.6vw,22px)}
 .gc .p,.gc p.p{margin-top:.2em}
 .gm-row p,#gmsg,.qp h3,#cd .p,.wl{line-height:1.35}
+
+/* Blore's lowercase g/y descend about half an em: headings that wrap need real room (this was the footer "Nothing" g hitting "Not") */
+#ft h2{line-height:1.7!important}
+.nq__a{line-height:1.5!important}
+@media (max-width:760px){#ft h2{line-height:1.75!important}}
+#ft h2.p{line-height:1.7!important;word-spacing:.24em}
+@media (max-width:760px){#ft h2.p{line-height:1.75!important}}
