@@ -366,7 +366,7 @@ body.theme-landing nav:not(.solid),body.theme-landing nav:not(.solid) a,body.the
 .pg.is-open .pg-shell{transform:scale(2.4) rotate(50deg);opacity:0;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .45s}
 .pg:not(.is-open) .pg-shell{animation:shellBreath 2.6s ease-in-out 1.3s infinite}
 @keyframes shellBreath{50%{scale:1.06;rotate:-4deg}}
-@media (prefers-reduced-motion:reduce){.pg-shell{display:none}.pz.js-shell:not(.is-block){transform:none!important;opacity:1!important;pointer-events:auto}}
+
 
 .pg-mid{position:absolute;left:50%;top:50%;width:1px;height:1px;pointer-events:none}
 
@@ -508,11 +508,7 @@ body.theme-landing nav:not(.solid),body.theme-landing nav:not(.solid) a,body.the
 .gs__nav--p{left:2vw}.gs__nav--n{right:2vw}
 @media(max-width:760px){.gs__i{grid-template-columns:1fr}.gs__i::before{left:60%;top:-10%}}
 
-@media (prefers-reduced-motion:reduce){
-  .rv,.nq__a,.nq__b,.nq__m,.nq__t,.yp__p i,.yp__p figcaption,.mo__a,.mo__b,.mo__s{opacity:1!important;transform:none!important;scale:1!important;translate:none!important;transition:none!important}
-  .mo__panel{transform:none!important}.bp__col,.mq2 div,.gs__i::before,.gs__i::after{animation:none!important}
-  .nq{height:auto}.nq__stick{position:static;height:auto;padding:22vh 0}
-}
+
 .fd__ph{width:100%}
 .nt1{left:10%}.nt5{left:18%}
 .bp{grid-template-rows:minmax(0,1fr)}
@@ -600,7 +596,7 @@ h1,h2,h3,.p{font-synthesis:none}
 /* ---- 10. footer: a picture drifts behind the white headline ---- */
 #ft .ft-img{position:absolute;inset:-12% 0;z-index:0;background:linear-gradient(rgba(36,22,14,.62),rgba(36,22,14,.78)),var(--img-i1) center/cover;transform:translate3d(0,var(--fy,0%),0) scale(1.08);will-change:transform;pointer-events:none}
 #ft #fc{z-index:3}
-@media (prefers-reduced-motion:reduce){.pz.pzs .arch,.pz.pzs .t,.pz.pzs small{scale:1!important;opacity:1!important;transform:none!important;transition:none!important}.pz .snl{display:none}.yp__p i{animation:none!important;opacity:1!important;transform:none!important}}
+
 
 /* ===== PDP fixes: gallery never clipped, glossy 3D shells like the reference, size chart link, accordions ===== */
 .pdp__gallery{top:calc(var(--hh,74px) + 18px);align-items:start}

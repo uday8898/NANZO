@@ -206,11 +206,13 @@ function homeSections() {
     cells.forEach((c) => c.classList.add('pzs'))
     let started = false
     addEventListener('resize', () => { if (!started) measure() })
-    onView(pg, () => {
+    addEventListener('load', () => { if (!started) measure() })
+    document.fonts?.ready.then(() => { if (!started) measure() })
+    onView(big, () => {
       started = true
       cells.forEach((c, i) => setTimeout(() => c.classList.add('pzo'), 1100 + i * 900))
       setTimeout(() => pg.classList.add('is-open'), 1100 + Math.min(3, cells.length - 1) * 900)
-    }, 0.25)
+    }, 0.6)
   }
   // 8. USP: the three blocks build up
   const pl = document.querySelector('.pl')
@@ -272,7 +274,7 @@ function v3Sections() {
   }
   // 8 + 9: play once when they come into view
   document.querySelectorAll('.yp, .mo').forEach((el) => {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect() } }, { threshold: 0.3 })
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect() } }, { threshold: 0.12 })
     io.observe(el)
   })
   // 10. reviews: arrows
@@ -302,9 +304,9 @@ function v3Sections() {
 
 /* the landing page gets the same layer (its own palette, its own sections) */
 export function initLandingCrazy() {
-  if (reduceMotion) return
+  // the home page animations are the design: they run even when the device asks for less motion
   splitTitles('.dh2 h2, .ht h2, .pl > h2, .ch h2, .cu h2, .pk h2', true) // the game heading holds the nanzo logo, so it is left whole
-  if (fine) {
+  if (fine && !reduceMotion) {
     document.querySelectorAll('#pg .pz').forEach((c) => tiltEl(c, { max: 12, scale: 1.04, host: c.querySelector('.arch') }))
     magnetic('.hero-cta, .atc, .gb, .all-link, .bagl, .bp__cta, .cu__btn')
     trail()
