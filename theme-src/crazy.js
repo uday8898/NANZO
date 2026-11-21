@@ -272,9 +272,14 @@ function v3Sections() {
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint) }, { passive: true })
     paint()
   }
-  // 8 + 9: play once when they come into view
+  // 8 + 9: the panels and "Made for occasion" start when the section is properly on screen (not when its edge first peeks in),
+  // and "Made for occasion" plays again every time you scroll back to it
   document.querySelectorAll('.yp, .mo').forEach((el) => {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect() } }, { threshold: 0.12 })
+    const replay = el.classList.contains('mo')
+    const io = new IntersectionObserver(([e]) => {
+      if (e.intersectionRatio >= 0.5) { setTimeout(() => { if (el.dataset.vis === '1') el.classList.add('is-in') }, 250); el.dataset.vis = '1'; if (!replay) io.disconnect() }
+      else if (e.intersectionRatio === 0) { el.dataset.vis = '0'; if (replay) el.classList.remove('is-in') }
+    }, { threshold: [0, 0.5] })
     io.observe(el)
   })
   // 10. reviews: arrows
