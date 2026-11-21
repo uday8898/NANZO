@@ -192,7 +192,7 @@ function homeSections() {
     const measure = () => {
       const was = cells.map((c) => c.classList.contains('pzs'))
       cells.forEach((c) => { c.style.transition = 'none'; c.classList.remove('pzs') })
-      const g = pg.getBoundingClientRect(), gx = g.left + g.width / 2, gy = g.top + g.height / 2
+      const g = big.getBoundingClientRect(), gx = g.left + g.width / 2, gy = g.top + g.height / 2 // the cards fly out of wherever the shell sits (middle on desktop, top on a phone)
       cells.forEach((c, i) => {
         const r = c.getBoundingClientRect()
         c.style.setProperty('--cx', (gx - (r.left + r.width / 2)).toFixed(0) + 'px')
