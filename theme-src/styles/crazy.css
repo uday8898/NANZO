@@ -717,3 +717,33 @@ h1,h2,h3,.nq__a,.p{word-spacing:.16em}
 @media (max-width:760px){#ft h2{line-height:1.75!important}}
 #ft h2.p{line-height:1.7!important;word-spacing:.24em}
 @media (max-width:760px){#ft h2.p{line-height:1.75!important}}
+
+/* ===== client review (mobile + game) ===== */
+/* never scroll sideways: the founder screen "danced" because something was wider than the phone */
+html{overflow-x:hidden;max-width:100%}
+body.theme-landing{overflow-x:clip;max-width:100vw}
+.fd,.fd__in,.fd__txt{min-width:0;max-width:100%}
+.fd__h{font-size:clamp(34px,8.6vw,124px);overflow-wrap:anywhere;text-align:center}
+@media (max-width:760px){.fd{padding-inline:5vw}.fd__h{font-size:clamp(30px,9vw,60px);line-height:1.3!important}}
+
+/* game: smaller type, nanzo as the logo, centred "wear the whole night" */
+.gr h2{font-size:clamp(30px,4.6vw,64px)!important;line-height:1.35!important}
+.gr__logo{display:inline-block!important;width:3.9em;height:auto;vertical-align:-.16em;color:var(--rose);margin-left:.05em}
+.gm-occ>.p{font-size:clamp(18px,2vw,26px)!important}
+.fb2{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center;gap:16px!important}
+.fb2 span{font-size:clamp(22px,2.4vw,32px)!important;line-height:1.35}
+.fb2 .atc{margin-inline:auto}
+
+/* reviews: smaller cards so about 1.5-2 are visible on a phone */
+@media (max-width:760px){
+  .gs__track{gap:14px;padding:34px 4vw 30px}
+  .gs__i{flex:0 0 54vw!important;grid-template-columns:1fr!important;gap:10px}
+  .gs__ph{aspect-ratio:1/1!important;border-radius:20px}
+  .gs__q span{font-size:30px;margin-bottom:.3em}
+  .gs__q blockquote{font-size:13px;line-height:1.5}
+  .gs__q figcaption{font-size:11px;margin-top:.6em}
+  .gs__i::before,.gs__i::after{width:90px}
+  .gs h2{font-size:clamp(30px,9vw,48px)}
+}
+.gm-row p,#gmsg{font-size:clamp(17px,4.4vw,24px)!important;line-height:1.4!important}
+.gm-row b{font-size:clamp(20px,5vw,32px)!important}

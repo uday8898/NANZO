@@ -303,7 +303,7 @@ function v3Sections() {
 /* the landing page gets the same layer (its own palette, its own sections) */
 export function initLandingCrazy() {
   if (reduceMotion) return
-  splitTitles('.dh2 h2, .ht h2, .pl > h2, .ch h2, .cu h2, .pk h2, .gr > h2', true)
+  splitTitles('.dh2 h2, .ht h2, .pl > h2, .ch h2, .cu h2, .pk h2', true) // the game heading holds the nanzo logo, so it is left whole
   if (fine) {
     document.querySelectorAll('#pg .pz').forEach((c) => tiltEl(c, { max: 12, scale: 1.04, host: c.querySelector('.arch') }))
     magnetic('.hero-cta, .atc, .gb, .all-link, .bagl, .bp__cta, .cu__btn')
