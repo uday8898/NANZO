@@ -6,6 +6,10 @@
   assign occasions = mf.occasions.value
   assign details = mf.details.value
   assign off = 0
+  assign demo = false
+  if product.handle contains 'celeste'
+    assign demo = true
+  endif
   if current.compare_at_price > current.price
     assign off = current.compare_at_price | minus: current.price | times: 100 | divided_by: current.compare_at_price | floor
   endif
@@ -51,8 +55,17 @@
       {%- endif -%}
 
       <h1 class="pdp__title">{{ product.title }}</h1>
-      {%- if mf.tagline.value != blank -%}<p class="pdp__tagline">{{ mf.tagline.value }}</p>{%- endif -%}
+      {%- assign tagline = mf.tagline.value -%}
+      {%- assign about = product.description -%}
+      {%- if tagline == blank and product.handle == 'disco-scale-dress' -%}
+        {%- assign tagline = 'for the nights you’ll want photos of' -%}
+        {%- comment -%} the same line closes the stock description, so don't show it twice {%- endcomment -%}
+        {%- assign about = about | remove: ' For the nights you will want photos of.' -%}
+      {%- endif -%}
+      {%- if tagline == blank and demo -%}{%- assign tagline = 'A little dreamy, a little daring, and effortlessly you.' -%}{%- endif -%}
+      {%- if tagline != blank -%}<p class="pdp__tagline">{{ tagline }}</p>{%- endif -%}
 
+      {%- comment -%} reviews are switched off for now: remove the comment tags to bring them back
       {%- if rating_count != blank and rating != blank -%}
         <div class="pdp__rating" aria-label="Rated {{ rating.rating }} out of {{ rating.scale_max }}">
           <span class="stars" aria-hidden="true">
@@ -65,8 +78,11 @@
           <span class="pdp__reviews">({{ rating_count }} reviews)</span>
         </div>
       {%- endif -%}
+      {%- endcomment -%}
 
-      <div class="pdp__desc rte">{{ product.description }}</div>
+      <div class="pdp__desc rte">
+        {%- if about != blank -%}{{ about }}{%- elsif demo -%}<p>A dreamy printed two-piece set featuring a strappy tie-back top and a flowing maxi skirt, made for your next standout moment.</p>{%- endif -%}
+      </div>
 
       {%- form 'product', product, id: 'pdp-form', class: 'pdp__form' -%}
         <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
@@ -147,34 +163,47 @@
       <div class="accs">
         <details class="acc" name="pdp-acc">
           <summary>
-            <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 9h6M9 13h6"/></svg></span>
+            <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="1"/><path d="M8.5 10h7M8.5 14h7"/></svg></span>
             <span class="acc__label">Details</span><span class="acc__chev" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
           </summary>
           <div class="acc__body">
             {%- if details != blank -%}
-              <dl class="specs">{%- for pair in details -%}<dt>{{ pair[0] }}</dt><dd>{{ pair[1] }}</dd>{%- endfor -%}</dl>
+              <ul class="dots">{%- for pair in details -%}<li><b>{{ pair[0] }}:</b> {{ pair[1] }}</li>{%- endfor -%}</ul>
+            {%- elsif demo -%}
+              <ul class="dots">
+                <li><b>Colour:</b> Dusty blue with warm peach, beige and ivory Renaissance-inspired cherub prints.</li>
+                <li><b>Material:</b> Signature printed georgette mesh and American crepe lining.</li>
+                <li><b>Fit:</b> A fitted, panelled bust with adjustable back tie-up for a flattering, personalised fit. The skirt features an elasticated waistband for added comfort and a softly flared silhouette.</li>
+                <li><b>Neckline:</b> Plunging V-neckline with delicate spaghetti straps.</li>
+                <li><b>Sleeves:</b> Sleeveless.</li>
+                <li><b>Length:</b> Below knee length, maxi style skirt.</li>
+              </ul>
             {%- else -%}
               <div class="rte">{{ product.description }}</div>
             {%- endif -%}
           </div>
         </details>
 
-        {%- assign styling_txt = mf.styling.value | default: 'Style it your way: heels and a clutch for a night out, or flats and a denim jacket for a daytime plan.' -%}
+        {%- assign styling_def = 'Style it your way: heels and a clutch for a night out, or flats and a denim jacket for a daytime plan.' -%}
+        {%- if demo -%}{%- assign styling_def = 'Let Celeste do the talking. Pair it with delicate gold jewellery, strappy heels and a mini shoulder bag for a dreamy evening look. Wear the pieces together for a statement outfit or style them separately for a more relaxed occasion.' -%}{%- endif -%}
+        {%- assign styling_txt = mf.styling.value | default: styling_def -%}
           <details class="acc" name="pdp-acc">
             <summary>
-              <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/></svg></span>
+              <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4L12 21.5l-2.4-7.1L2.500 12l7.100-2.4z"/></svg></span>
               <span class="acc__label">Styling</span><span class="acc__chev" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
             </summary>
             <div class="acc__body"><div class="rte">{{ styling_txt | newline_to_br }}</div></div>
           </details>
 
-        {%- assign care_txt = mf.care.value | default: 'Hand wash cold with a mild detergent. Do not wring or bleach. Dry flat in the shade. Steam or iron on low from the reverse.' -%}
+        {%- assign care_def = 'Hand wash cold with a mild detergent.|Do not wring or bleach.|Dry flat in the shade.|Steam or iron on low from the reverse.' -%}
+        {%- if demo -%}{%- assign care_def = 'Gentle hand wash in cold water with mild detergent.|Do not bleach, soak or wring.|Avoid rubbing or scrubbing the printed mesh.|Dry flat in shade.|Steam on low heat if required, avoiding direct heat on the mesh.|Store carefully to prevent snagging.' -%}{%- endif -%}
+        {%- if mf.care.value != blank -%}{%- assign care_lines = mf.care.value | newline_to_br | split: '<br />' -%}{%- else -%}{%- assign care_lines = care_def | split: '|' -%}{%- endif -%}
           <details class="acc" name="pdp-acc">
             <summary>
-              <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-2 3-2-1v10H8V10l-2 1z"/></svg></span>
+              <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14l-2 13H6zM11 6l5.600 5.500M17 7.500c5 .500 5 6.500-.800 6.500"/></svg></span>
               <span class="acc__label">Care guide</span><span class="acc__chev" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
             </summary>
-            <div class="acc__body"><div class="rte">{{ care_txt | newline_to_br }}</div></div>
+            <div class="acc__body"><ul class="dots">{%- for line in care_lines -%}{%- assign l = line | strip -%}{%- if l != blank -%}<li>{{ l }}</li>{%- endif -%}{%- endfor -%}</ul></div>
           </details>
 
         <details class="acc" name="pdp-acc">
@@ -182,7 +211,7 @@
             <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v9H2zM14 9h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/></svg></span>
             <span class="acc__label">Shipping &amp; delivery</span><span class="acc__chev" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
           </summary>
-          <div class="acc__body"><div class="rte">{{ section.settings.shipping_text }}</div></div>
+          <div class="acc__body"><div class="rte">{%- if demo -%}<p>Each Nanzo piece is prepared with care. Orders are processed and dispatched according to the timelines mentioned at checkout. Delivery times may vary depending on your location.</p>{%- else -%}{{ section.settings.shipping_text }}{%- endif -%}</div></div>
         </details>
 
         {%- assign manufacturing_txt = mf.manufacturing.value | default: 'Designed in India with the girls we dress. Made in small batches by our partner ateliers and quality checked before it ships.' -%}
@@ -229,24 +258,40 @@
     </div>
   </div>
 
-  <dialog class="modal" data-size-modal aria-label="Size chart">
+  <dialog class="modal" data-size-modal aria-label="Size guide">
     <button type="button" class="modal__close" data-modal-close aria-label="Close">✕</button>
     {%- if section.settings.size_chart_page != blank -%}
       <h2>{{ section.settings.size_chart_page.title }}</h2>
       <div class="rte">{{ section.settings.size_chart_page.content }}</div>
     {%- else -%}
-      <h2>Size chart</h2>
-      <table>
-        <thead><tr><th>Size</th><th>Bust (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr></thead>
-        <tbody>
-          <tr><td>XS</td><td>32</td><td>26</td><td>35</td></tr>
-          <tr><td>S</td><td>34</td><td>28</td><td>37</td></tr>
-          <tr><td>M</td><td>36</td><td>30</td><td>39</td></tr>
-          <tr><td>L</td><td>38</td><td>32</td><td>41</td></tr>
-          <tr><td>XL</td><td>40</td><td>34</td><td>43</td></tr>
-        </tbody>
-      </table>
-      <p class="modal__note">Measurements are body measurements. Between sizes? Go one size up for a relaxed fit.</p>
+      <div class="sg">
+        <i class="lg sg__logo" style="--src:url('{{ 'logo-horizontal.png' | asset_url }}');--c:var(--pink)" role="img" aria-label="nanzo"></i>
+        <h2>Size guide</h2>
+        <p class="sg__sub">Find your perfect fit &#9825;</p>
+        <table>
+          <thead><tr><th><span class="sr">Measurement (inches)</span></th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bust</th><td>32&ndash;34</td><td>35&ndash;37</td><td>38&ndash;40</td></tr>
+            <tr><th scope="row">Waist</th><td>26&ndash;28</td><td>29&ndash;31</td><td>32&ndash;34</td></tr>
+            <tr><th scope="row">Hip</th><td>36&ndash;38</td><td>39&ndash;41</td><td>42&ndash;44</td></tr>
+          </tbody>
+        </table>
+        <p class="sg__unit">All measurements are in inches.</p>
+        <h3>How to measure</h3>
+        <div class="sg__how">
+          <svg viewBox="0 0 120 190" width="120" height="190" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M48 6c0 12-1 16-8 20-9 4-17 5-19 14-2 8-3 22-6 36M72 6c0 12 1 16 8 20 9 4 17 5 19 14 2 8 3 22 6 36"/>
+            <path d="M33 44c-1 12-4 17-2 26 3 10 9 18 9 30 0 13-12 22-13 40-1 14 1 30 5 46M87 44c1 12 4 17 2 26-3 10-9 18-9 30 0 13 12 22 13 40 1 14-1 30-5 46"/>
+            <path d="M40 72q10 9 20-1 10 10 20 1M60 150v34"/>
+            <g stroke="#f26b97" stroke-dasharray="3 4"><path d="M22 66h76M30 100h60M18 136h84"/></g>
+          </svg>
+          <ul>
+            <li><b>Bust</b>Measure around the fullest part of your bust.</li>
+            <li><b>Waist</b>Measure around the narrowest part of your waist.</li>
+            <li><b>Hip</b>Measure around the fullest part of your hips.</li>
+          </ul>
+        </div>
+      </div>
     {%- endif -%}
   </dialog>
 

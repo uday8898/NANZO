@@ -8,7 +8,7 @@
       {%- comment -%} fixed nanzo links (the Shopify default menu was Home / Catalog / Contact). To use a menu again, switch this back to: for link in linklists[section.settings.menu].links {%- endcomment -%}
       <a href="{{ routes.root_url }}">Home</a>
       <a href="{{ routes.all_products_collection_url }}">Shop all</a>
-      <a href="{{ routes.collections_url }}after-hours">After Hours</a>
+      <a href="{{ routes.collections_url }}/after-hours">After Hours</a>
       <a href="{{ routes.root_url }}pages/our-world">Our world</a>
     </nav>
 
@@ -21,12 +21,7 @@
       </button>
 
       <button class="bagbtn" type="button" data-cart-open aria-label="Open cart">
-        <svg viewBox="0 0 64 58" width="54" height="49" aria-hidden="true">
-          <path d="M19 25C19 6 45 6 45 25" fill="none" stroke="#ee86ab" stroke-width="5" stroke-linecap="round"/>
-          <path d="M5 25h54l-6 28a4 4 0 0 1-4 3H15a4 4 0 0 1-4-3z" fill="#f9a9c5" stroke="#ee86ab" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M20 31v19M32 31v19M44 31v19M10 38h44M12 46h40" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
-          <ellipse cx="24" cy="30" rx="9" ry="3" fill="#fff" fill-opacity=".35"/>
-        </svg>
+        <svg viewBox="0 0 66 60" width="56" height="51" aria-hidden="true"><defs><linearGradient id="bkF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc3d8"/><stop offset="1" stop-color="#ee7ea6"/></linearGradient><linearGradient id="bkS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f594b8"/><stop offset="1" stop-color="#d95e8c"/></linearGradient></defs><path d="M10 22l9-8h39l-6 8z" fill="#c95580"/><path d="M52 22l9-8-5 35-8 7z" fill="url(#bkS)"/><path d="M6 22h48l-5 31q-.6 4-5 4H17q-4.4 0-5-4z" fill="url(#bkF)"/><g fill="#fff6f9"><rect x="13" y="33" width="4.6" height="14" rx="2.3" transform="rotate(-9 15.3 40)"/><rect x="22.5" y="33" width="4.6" height="14" rx="2.3" transform="rotate(-5 24.8 40)"/><rect x="32" y="33" width="4.6" height="14" rx="2.3" transform="rotate(0 34.3 40)"/><rect x="41.5" y="33" width="4.6" height="14" rx="2.3" transform="rotate(5 43.8 40)"/></g><rect x="3" y="19" width="54" height="8" rx="4" fill="#ffb3cd"/><path d="M7 21.5h44" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M17 22C13 7 17 4 25 4h13c9 0 14 4 13 14" fill="none" stroke="#d9cfd3" stroke-width="5.4" stroke-linecap="round"/><path d="M17 22C13 7 17 4 25 4h13c9 0 14 4 13 14" fill="none" stroke="#fdfbfc" stroke-width="3.4" stroke-linecap="round"/><circle cx="17" cy="22" r="3" fill="#fff"/><circle cx="51" cy="19" r="3" fill="#fff"/></svg>
         <b data-cart-count>{{ cart.item_count }}</b>
       </button>
     </div>

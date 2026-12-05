@@ -198,7 +198,9 @@ export function createRenderer({ assetUrl, store = false }) {
       const tplFile = useStore && suffix && exists('templates', `${name}.${suffix}.store.json`) ? `${name}.${suffix}.store.json` : useStore && exists('templates', `${name}.store.json`) ? `${name}.store.json` : `${name}.json`
       const tpl = JSON.parse(read('templates', tplFile))
       const handle = pathname.split('/').pop()
-      const product = PRODUCTS.find((p) => p.handle === handle) || PRODUCTS[0]
+      const found = PRODUCTS.find((p) => p.handle === handle) || PRODUCTS[0]
+          // preview of the client's demo listing (its text comes from the theme's Celeste fallback)
+          const product = handle === 'celeste-set' ? { ...found, handle, title: 'Celeste Set', description: '', metafields: {} } : found
       const scope = {
         template: { name, suffix: '' }, product, collection: globals().collections.all,
         page: { title: handle, content: '<p>Hello from nanzo ♡</p>' }, page_title: name === 'index' ? 'nanzo' : `${name} – nanzo`,

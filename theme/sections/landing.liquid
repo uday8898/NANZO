@@ -93,8 +93,8 @@
     <div id="bub" class="p" aria-live="polite"></div>
   </div>
   {% comment %} Dress-up version kept in snippets/landing-dressup-scene.liquid (not active). {% endcomment %}
-  <script type="application/json" id="nzl-garments">{ {%- assign gm = 'burgundy,softpink,silver,lace,cherubtop,embtop,pearltop,cherubskirt,embskirt,pearlskirt,cape' | split: ',' -%}{%- for g in gm -%}{%- assign fn = 'gm-' | append: g | append: '.webp' -%}"{{ g }}":{{ fn | asset_url | json }},"{{ g }}_c":{{ 'gc-' | append: g | append: '.webp' | asset_url | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }</script>
-  <script type="application/json" id="nzl-scenes">{ {%- assign looks = 'burgundy,softpink,silver,lace,emb,embcape,pearl,cherub' | split: ',' -%}{%- for k in looks -%}"{{ k }}":{{ 'gsc-' | append: k | append: '.webp' | asset_url | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }</script>
+  <script type="application/json" id="nzl-garments">{ {%- assign gm = 'burgundy,pinkscale,silver,blackcape,cherubtop,embtop,pearltop,cherubskirt,embskirt,pearlskirt,cape,cherubmini' | split: ',' -%}{%- for g in gm -%}{%- assign fn = 'gm-' | append: g | append: '.webp' -%}"{{ g }}":{{ fn | asset_url | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }</script>
+  <script type="application/json" id="nzl-scenes">{ {%- assign looks = 'burgundy,pinkscale,silver,blackcape,emb,embcape,pearl,cherub,cherubmini' | split: ',' -%}{%- for k in looks -%}"{{ k }}":{{ 'gsc-' | append: k | append: '.webp' | asset_url | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }</script>
   <div class="game" id="game">
     {% comment %}<div class="gm-pick" id="gpick" role="group" aria-label="Wardrobe"></div>{% endcomment %}
     <div class="gm-occ"><span class="p">Tonight's occasion</span><div id="gocc" role="group" aria-label="Occasion"></div></div>

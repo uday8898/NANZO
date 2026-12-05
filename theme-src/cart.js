@@ -1,7 +1,7 @@
 import { sfx } from './sound.js'
 import { flyToBag } from './fly.js'
 
-const FREE_SHIP = 199900 // paise: free-shipping threshold shown in the drawer progress bar
+const FREE_SHIP = 300000 // paise: keep equal to the announcement bar ("Free shipping over ₹3000") and the Shopify shipping rate
 
 let drawer
 const $ = (s, r = document) => r.querySelector(s)

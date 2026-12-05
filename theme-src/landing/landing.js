@@ -427,32 +427,34 @@ try { SC = JSON.parse($('#nzl-scenes')?.textContent || '{}') } catch { /* no loo
 // the pieces (for the tray, scoring and the shop): slot + how well each suits Birthday / Bachelorette / Vacation / Date night
 const ITEMS = {
   burgundy:    { name: 'Burgundy sequin dress',       slot: 'dress',  s: [0.7, 1, 0.3, 1] },
-  softpink:    { name: 'Soft pink sequin dress',      slot: 'dress',  s: [1, 0.8, 0.6, 0.8] },
-  silver:      { name: 'Silver off-shoulder dress',   slot: 'dress',  s: [0.8, 1, 0.2, 0.9] },
-  lace:        { name: 'Pink lace slip dress',        slot: 'dress',  s: [0.6, 0.9, 0.4, 1] },
+  pinkscale:   { name: 'Pink scallop set',            slot: 'dress',  s: [1, 0.8, 0.7, 0.8] },
+  silver:      { name: 'Pearl halter top',            slot: 'top',    s: [0.8, 1, 0.8, 0.8] },
+  blackcape:   { name: 'Black sheer wrap',            slot: 'outer',  s: [0.5, 0.8, 0.7, 0.9] },
   embtop:      { name: 'Embroidered crop top',        slot: 'top',    s: [0.7, 0.5, 1, 0.7] },
   embskirt:    { name: 'Embroidered patchwork skirt', slot: 'bottom', s: [0.7, 0.5, 1, 0.7] },
-  cape:        { name: 'Sheer cape wrap',             slot: 'outer',  s: [0.7, 0.8, 0.5, 0.9] },
+  cape:        { name: 'Pink sheer cape',             slot: 'outer',  s: [0.7, 0.8, 0.5, 0.9] },
   pearltop:    { name: 'Pearl quilted crop top',      slot: 'top',    s: [0.9, 0.8, 0.6, 0.9] },
   pearlskirt:  { name: 'Pearl quilted mini skirt',    slot: 'bottom', s: [0.9, 0.8, 0.5, 0.9] },
   cherubtop:   { name: 'Cherub top',                  slot: 'top',    s: [0.8, 0.6, 1, 0.7] },
   cherubskirt: { name: 'Cherub maxi skirt',           slot: 'bottom', s: [0.8, 0.5, 1, 0.7] },
+  cherubmini:  { name: 'Cherub scarf mini dress',     slot: 'dress',  s: [0.9, 0.8, 1, 0.9] },
 }
 Object.entries(ITEMS).forEach(([id, it]) => { it.id = id })
 const LOOKS = {
-  burgundy: ['burgundy'], softpink: ['softpink'], silver: ['silver'], lace: ['lace'],
-  emb: ['embtop', 'embskirt'], embcape: ['cape', 'embtop', 'embskirt'], pearl: ['pearltop', 'pearlskirt'], cherub: ['cherubtop', 'cherubskirt'],
+  blackcape: ['blackcape'], silver: ['silver'], pinkscale: ['pinkscale'], burgundy: ['burgundy'],
+  emb: ['embtop', 'embskirt'], embcape: ['cape', 'embtop', 'embskirt'], pearl: ['pearltop', 'pearlskirt'], cherub: ['cherubtop', 'cherubskirt'], cherubmini: ['cherubmini'],
 }
 // where each look hangs in the wardrobes of the default scene [x1,y1,x2,y2 on the 1685x934 picture]
 const HOT = [
-  ['lace', 'Pink lace slip dress', [130, 290, 257, 517]],
-  ['silver', 'Silver off-shoulder dress', [223, 318, 383, 500]],
-  ['softpink', 'Soft pink sequin dress', [360, 293, 480, 497]],
-  ['burgundy', 'Burgundy sequin dress', [470, 287, 607, 497]],
-  ['emb', 'Embroidered top and skirt', [1090, 293, 1190, 523]],
-  ['embcape', 'Sheer cape wrap', [1190, 290, 1347, 497]],
-  ['pearl', 'Pearl top and skirt', [1347, 287, 1443, 520]],
-  ['cherub', 'Cherub top and maxi skirt', [1450, 280, 1570, 646]],
+  ['blackcape', 'Black sheer wrap', [112, 282, 256, 550]],
+  ['silver', 'Pearl halter top', [256, 270, 368, 470]],
+  ['pinkscale', 'Pink scallop set', [368, 278, 472, 510]],
+  ['burgundy', 'Burgundy sequin dress', [472, 285, 608, 500]],
+  ['emb', 'Embroidered top and skirt', [1083, 290, 1176, 522]],
+  ['embcape', 'Pink sheer cape', [1176, 285, 1288, 575]],
+  ['pearl', 'Pearl top and skirt', [1288, 285, 1390, 524]],
+  ['cherub', 'Cherub top and maxi skirt', [1390, 285, 1480, 658]],
+  ['cherubmini', 'Cherub scarf mini dress', [1480, 275, 1592, 502]],
 ].filter(([k]) => SC[k])
 const CELLS = [['top', 'Top / dress'], ['bottom', 'Bottom'], ['outer', 'Cape']]
 const SW = 1685, SH = 934

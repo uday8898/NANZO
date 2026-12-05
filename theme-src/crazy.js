@@ -32,6 +32,7 @@ export function tiltEl(el, { max = 12, scale = 1.025, glare = true, host = el } 
 
 function tilts() {
   document.querySelectorAll('.card__media').forEach((m) => tiltEl(m, { max: 11, scale: 1.03 }))
+  /* product gallery tilt switched off (client review: shadow glitch at the corners)
   // product gallery: wrap the scroller so we can tilt it and lay a glare over it
   const stage = document.querySelector('.pdp__stage')
   if (stage && !stage.parentElement.classList.contains('pdp__tiltwrap')) {
@@ -41,10 +42,12 @@ function tilts() {
     wrap.appendChild(stage)
     tiltEl(wrap, { max: 9, scale: 1.02 })
   }
+  */
 }
 
 /* titles: every letter flips up in 3D, and lifts when you hover it */
-export function splitTitles(sel = '.pdp__title, .coll__title, .pdp__tagline, .coll__tag', lazy = false) {
+// the product name and subline stay plain (client review), so .pdp__title / .pdp__tagline are not split
+export function splitTitles(sel = '.coll__title, .coll__tag', lazy = false) {
   const io = lazy ? new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.replace('split-wait', 'is-split'); io.unobserve(e.target) } }), { threshold: 0.35 }) : null
   document.querySelectorAll(sel).forEach((el) => {
     if (el.dataset.split) return
