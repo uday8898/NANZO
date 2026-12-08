@@ -12,6 +12,9 @@
     --m:url('{{ 'landing-logo.png' | asset_url }}');
     --s:url('{{ 'landing-shell.png' | asset_url }}');
     --img-sky:url('{{ 'landing-sky.webp' | asset_url }}');
+    --img-gate1:url('{{ 'landing-gate1.webp' | asset_url }}');
+    --img-gate2:url('{{ 'landing-gate2.webp' | asset_url }}');
+    --img-gate3:url('{{ 'landing-gate3.webp' | asset_url }}');
     --img-hero:url('{% if section.settings.hero_photo != blank %}{{ section.settings.hero_photo | image_url: width: 2400 }}{% else %}{{ 'hero-bg.webp' | asset_url }}{% endif %}');
     --img-fresco:url('{{ 'landing-fresco.webp' | asset_url }}');
     --img-i0:url('{% if section.settings.photo_0 != blank %}{{ section.settings.photo_0 | image_url: width: 1400 }}{% else %}{{ 'landing-i0.webp' | asset_url }}{% endif %}');
@@ -27,7 +30,7 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <div id="gate">
-  <div class="gh gl"><i></i></div><div class="gh gr2"><i></i></div>
+  <div class="gh gl"><i><b></b><b></b><b></b></i></div><div class="gh gr2"><i><b></b><b></b><b></b></i></div>
   <div class="gc">
     <div class="lg" role="img" aria-label="Nanzo"></div>
     <p class="p">After Hours, the first drop</p>

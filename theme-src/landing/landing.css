@@ -11,13 +11,39 @@ a{color:inherit}
 /* gate */
 #gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;transition:visibility 0s 1.9s}
 #gate.out{visibility:hidden;pointer-events:none}
-.gh{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#b9c4d8;transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
-.gh i{position:absolute;top:0;bottom:0;width:100vw;background:var(--img-sky) center/cover;animation:dr 26s ease-in-out infinite alternate}
+.gh{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;isolation:isolate;background:#25140a;transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
+/* three campaign photos take turns behind the card; both halves run the same timing so the seam lines up */
+.gh i{position:absolute;top:0;bottom:0;width:100vw}
+.gh b{position:absolute;inset:0;opacity:0;background:var(--img-gate1) 50% 30%/cover;animation:gshow 12s linear -1.2s infinite}
+.gh b:nth-child(2){background-image:var(--img-gate2);animation-delay:2.8s}
+.gh b:nth-child(3){background-image:var(--img-gate3);animation-delay:6.8s}
+@keyframes gshow{0%{opacity:0;z-index:2;transform:scale(1.14)}8%{opacity:1}33.33%{opacity:1;z-index:2}33.34%{z-index:1}41.33%{opacity:1;transform:scale(1)}41.34%,100%{opacity:0;z-index:1;transform:scale(1)}}
 .gl{left:0}.gr2{right:0}.gr2 i{left:-50vw}
 #gate.out .gl{transform:translateX(-101%)}#gate.out .gr2{transform:translateX(101%)}
 @keyframes dr{to{transform:scale(1.12) translateY(-2%)}}
 .gc{position:relative;z-index:2;width:min(86vw,400px);padding:64px 28px 48px;border-radius:999px 999px 26px 26px;background:rgba(251,244,239,.8);backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;box-shadow:0 30px 80px rgba(36,8,18,.3);transition:opacity .6s,transform 1s}
 #gate.out .gc{opacity:0;transform:translateY(-30px) scale(.96)}
+/* logo and buttons wander around the whole screen; they hold still while hovered or focused so they are easy to click */
+.gc{animation:gcin 1.1s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes gcin{from{opacity:0;transform:translateY(40px)}}
+/* no arch or panel: the logo and buttons float straight over the photos */
+#gate .gc{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-radius:0;color:#fbf4ef;text-shadow:0 2px 14px rgba(20,8,4,.7);animation:gcin 1.1s cubic-bezier(.2,.7,.2,1) backwards,gcfloat 24s ease-in-out 1.1s infinite}
+#gate .gc:hover,#gate .gc:focus-within{animation-play-state:paused}
+@keyframes gcfloat{
+0%,100%{translate:0 0}
+14%{translate:calc(50% - 50vw) calc(50% - 50vh)}
+30%{translate:calc(50vw - 50%) -8vh}
+46%{translate:8vw calc(50vh - 50%)}
+62%{translate:calc(50% - 50vw) 10vh}
+78%{translate:6vw calc(50% - 50vh)}
+90%{translate:calc(50vw - 50%) calc(50vh - 50%)}}
+#gate .gc p{color:#fbf4ef}
+#gate .gc .lg{color:#fbf4ef;filter:drop-shadow(0 3px 12px rgba(20,8,4,.6))}
+#gate .gb{background:rgba(251,244,239,.14);border:1px solid #fbf4ef;color:#fbf4ef;box-shadow:0 10px 30px rgba(20,8,4,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#gate .gb:hover{background:#fbf4ef;color:#25140a;text-shadow:none}
+#gate .gq{color:#fbf4ef}
+@media (min-width:761px){.gh b:nth-child(2){background-position:12% 30%}}
+@media (max-width:760px){#gate .gc{padding:20px;gap:10px;width:min(76vw,320px)}#gate .gc .lg{width:180px}.gh b{background-position:78% 30%}.gh b:nth-child(2){background-position:42% 30%}.gh b:nth-child(3){background-position:55% 30%}}
 .gc .w{font-size:clamp(64px,13vw,120px);line-height:1;margin:0}
 .gc p{margin:0;font-size:20px;letter-spacing:.04em}
 .gb{border:1px solid var(--ink);background:var(--ink);color:var(--cream);border-radius:99px;padding:14px 34px;transition:background .3s,color .3s}
