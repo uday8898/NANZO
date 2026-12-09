@@ -43,7 +43,7 @@
 <nav aria-label="Main">
   <a href="#top" aria-label="Nanzo" class="lg"></a>
   <span>
-    <a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="#currency">Currency</a><a href="{{ routes.root_url }}pages/our-world">Our world</a>
+    <a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="{{ routes.root_url }}pages/our-world">Our world</a>
     <button type="button" class="bagl" id="bag" aria-haspopup="dialog">Bag (<span id="bagn">0</span>)</button>
   </span>
 </nav>
@@ -133,17 +133,6 @@
   </div>
 </section>
 
-<section class="cu" id="currency">
-  <div class="rv"><div class="nt-stack" tabindex="0" aria-label="Five Nanzo currency notes"><div class="nt i6" role="img" aria-label="A Nanzo currency note"></div><div class="nt nt--b i6" aria-hidden="true"></div><div class="nt nt--b i6" aria-hidden="true"></div><div class="nt nt--b i6" aria-hidden="true"></div><div class="nt nt--b i6" aria-hidden="true"></div></div></div>
-  <div>
-    <h2 class="cu__h rv">Nanzo Currency</h2>
-    <p class="rv">Every order comes with Nanzo currency. Collect 5 and your next piece is 50% off.</p>
-    <div class="sl rv" id="sl"><i></i><i></i><i></i><i></i><i data-r="50% off"></i></div>
-    <p id="cm" class="cu__m rv"></p>
-    <div class="cb rv"><button class="cu__btn" id="o" type="button">Place an order</button><button class="cu__btn" id="r5" type="button" hidden>Use 50% off</button><button id="r7" type="button" hidden>-</button></div>
-  </div>
-</section>
-
 {%- comment -%} 7. nanzo world: text on the left, three columns of pictures drifting on the right {%- endcomment -%}
 <section class="bp" id="world-teaser">
   <div class="bp__txt">
@@ -228,19 +217,36 @@
 <section class="ch legacy"><div><h2 class="p">If Nanzo were a person, she’d be</h2><ul><li><b>The friend who plans the party</b>Enthusiastic and dependable.</li><li><b>Opinionated about taste</b>No need to follow the crowd.</li><li><b>Inclusive</b>She asks for opinions and actually uses them.</li><li><b>Fun with substance</b>She cares about how things are made.</li></ul></div><div class="arch i3"></div></section>
 
 <section class="pk legacy" id="pack">
-  <div><h2 class="p">Every piece arrives in a gift.</h2><p>Each collection has its own packaging and something small to keep. A currency note is tucked in every order.</p><p class="hint2">Tap the box.</p></div>
+  <div><h2 class="p">Every piece arrives in a gift.</h2><p>Each collection has its own packaging and something small to keep.</p><p class="hint2">Tap the box.</p></div>
   <button class="bx" id="bx" type="button" data-cur="open" aria-label="Open the box" aria-pressed="false"><span class="bd"><span class="sh2"></span></span><span class="in"><span class="cl"></span><span class="nt2 i6"></span></span><span class="lid"></span></button>
+</section>
+
+<section class="pk" id="packaging" aria-labelledby="pk-h">
+  <div class="pk__glow" aria-hidden="true"></div>
+  <i class="pk__sp s1" aria-hidden="true"></i><i class="pk__sp s2" aria-hidden="true"></i><i class="pk__sp s3" aria-hidden="true"></i><i class="pk__sp s4" aria-hidden="true"></i><i class="pk__sp s5" aria-hidden="true"></i>
+  <i class="pk__b b1" aria-hidden="true"></i><i class="pk__b b2" aria-hidden="true"></i><i class="pk__b b3" aria-hidden="true"></i><i class="pk__b b4" aria-hidden="true"></i><i class="pk__b b5" aria-hidden="true"></i><i class="pk__b b6" aria-hidden="true"></i><i class="pk__b b7" aria-hidden="true"></i><i class="pk__b b8" aria-hidden="true"></i>
+  <div class="pk__txt">
+    <p class="w pk__eye">The packaging</p>
+    <h2 class="p" id="pk-h">Zipped up, ready to wear.</h2>
+    <p class="pk__p">Every Nanzo order arrives in our signature zip bag, packed with care and made to be kept.</p>
+    <p class="pk__offer">Enjoy 5% off your first purchase &amp; 10% off your second.</p>
+  </div>
+  <div class="pk__stage">
+    <div class="pk__tilt"><div class="pk__bagwrap" style="--bag:url('{{ 'packaging-bag.webp' | asset_url }}')"><img class="pk__bag" src="{{ 'packaging-bag.webp' | asset_url }}" width="820" height="935" alt="Nanzo zip bag packaging" loading="lazy"><i class="pk__shine" aria-hidden="true"></i></div></div>
+    <i class="pk__shadow" aria-hidden="true"></i>
+  </div>
 </section>
 
 <footer id="ft">
   <div class="ft-img" aria-hidden="true"></div>
   <div style="position:relative">
     <h2 class="p">Nothing to wear? Not tonight.</h2>
-    <div class="fl"><a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="#currency">Currency</a><a href="#ready">Get ready</a><a href="{{ routes.root_url }}pages/our-world">Our world</a><a href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a>{% if shop.shipping_policy.body != blank %}<a href="/policies/shipping-policy">Shipping and returns</a>{% endif %}</div>
+    <div class="fl"><a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="#ready">Get ready</a><a href="{{ routes.root_url }}pages/our-world">Our world</a><a href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a><a href="{{ routes.root_url }}pages/policies">Policies</a></div>
+    <p class="fo-offer">Enjoy 5% off your first purchase &amp; 10% off your second.</p>
     <p class="hint">Run your hand through the shells. Someone left something.</p>
   </div>
   <div class="lg fo" role="img" aria-label="Nanzo"></div>
-  <button id="tk" type="button" data-code="{{ section.settings.discount_code }}" aria-label="Copy discount code {{ section.settings.discount_code }}"><span>10% off After Hours</span><b class="p">{{ section.settings.discount_code }}</b><small>tap to copy</small></button>
+  <button id="tk" type="button" data-code="{{ section.settings.discount_code_first }}" data-next-code="{{ section.settings.discount_code }}" aria-label="Copy discount code {{ section.settings.discount_code_first }}"><span data-t="lbl">5% off your first purchase</span><b class="p" data-t="code">{{ section.settings.discount_code_first }}</b><small data-t="hint">tap to copy</small></button>
   <canvas id="fc" aria-hidden="true"></canvas>
 </footer>
 
@@ -292,7 +298,8 @@
     { "type": "header", "content": "The drop" },
     { "type": "collection", "id": "collection", "label": "Drop collection", "info": "Leave empty to use the collection with the handle \"after-hours\". With no products it shows the design placeholders." },
     { "type": "range", "id": "products_limit", "label": "Pieces to show", "min": 2, "max": 8, "step": 1, "default": 8 },
-    { "type": "text", "id": "discount_code", "label": "Discount code on the footer ticket", "default": "AFTERHOURS10", "info": "Create this code in Shopify → Discounts, or it won't work at checkout." },
+    { "type": "text", "id": "discount_code_first", "label": "Footer ticket: code for 5% off the first purchase", "default": "NANZO5", "info": "Create this code in Shopify → Discounts (5% off, one use per customer), or it won't work at checkout." },
+    { "type": "text", "id": "discount_code", "label": "Footer ticket: code for 10% off the second purchase", "default": "NANZO10", "info": "Shown after the first ticket is copied. Create it in Shopify → Discounts too." },
     { "type": "header", "content": "About" },
     { "type": "text", "id": "founder_name", "label": "Founder name", "info": "Leave empty to hide the About section until you are ready." },
     { "type": "richtext", "id": "founder_story", "label": "Founder story" },

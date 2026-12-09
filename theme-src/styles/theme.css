@@ -199,6 +199,7 @@ body:not(.template-index) .sheet{background:transparent;border-radius:0}
 .ftr a{display:block;text-decoration:none;padding:4px 0;opacity:.9}.ftr a:hover{color:var(--pink)}
 .ftr p{opacity:.8;max-width:34ch}
 .ftr__word{width:100%;aspect-ratio:1317/254;margin:clamp(40px,7vw,90px) 0 20px}
+.ftr__offer{margin-top:14px;font-weight:500}
 .ftr__fine{opacity:.5!important;font-size:14px}
 @media (max-width:720px){.ftr__cols{grid-template-columns:1fr}}
 

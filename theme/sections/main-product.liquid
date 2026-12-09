@@ -14,6 +14,9 @@
     assign off = current.compare_at_price | minus: current.price | times: 100 | divided_by: current.compare_at_price | floor
   endif
 -%}
+{%- comment -%} copy from the shared PDP doc, used when the product has no metafield of its own {%- endcomment -%}
+{%- capture pc_raw -%}{%- render 'pdp-content', handle: product.handle -%}{%- endcapture -%}
+{%- assign pc = pc_raw | strip | split: '~~' -%}
 
 <section class="pdp" data-product>
   <div class="pdp__wrap">
@@ -55,8 +58,9 @@
       {%- endif -%}
 
       <h1 class="pdp__title">{{ product.title }}</h1>
-      {%- assign tagline = mf.tagline.value -%}
+      {%- assign tagline = mf.tagline.value | default: pc[0] -%}
       {%- assign about = product.description -%}
+      {%- if pc[1] != blank -%}{%- capture about -%}<p>{{ pc[1] }}</p>{%- endcapture -%}{%- endif -%}
       {%- if tagline == blank and product.handle == 'disco-scale-dress' -%}
         {%- assign tagline = 'for the nights you’ll want photos of' -%}
         {%- comment -%} the same line closes the stock description, so don't show it twice {%- endcomment -%}
@@ -169,6 +173,9 @@
           <div class="acc__body">
             {%- if details != blank -%}
               <ul class="dots">{%- for pair in details -%}<li><b>{{ pair[0] }}:</b> {{ pair[1] }}</li>{%- endfor -%}</ul>
+            {%- elsif pc[2] != blank -%}
+              {%- if pc[7] != blank -%}<div class="rte"><p>{{ pc[7] }}</p></div>{%- endif -%}
+              <ul class="dots">{%- assign pc_rows = pc[2] | split: '^^' -%}{%- for row in pc_rows -%}{%- assign kv = row | split: '::' -%}<li><b>{{ kv[0] }}:</b> {{ kv[1] }}</li>{%- endfor -%}</ul>
             {%- elsif demo -%}
               <ul class="dots">
                 <li><b>Colour:</b> Dusty blue with warm peach, beige and ivory Renaissance-inspired cherub prints.</li>
@@ -186,7 +193,7 @@
 
         {%- assign styling_def = 'Style it your way: heels and a clutch for a night out, or flats and a denim jacket for a daytime plan.' -%}
         {%- if demo -%}{%- assign styling_def = 'Let Celeste do the talking. Pair it with delicate gold jewellery, strappy heels and a mini shoulder bag for a dreamy evening look. Wear the pieces together for a statement outfit or style them separately for a more relaxed occasion.' -%}{%- endif -%}
-        {%- assign styling_txt = mf.styling.value | default: styling_def -%}
+        {%- assign styling_txt = mf.styling.value | default: pc[3] | default: styling_def -%}
           <details class="acc" name="pdp-acc">
             <summary>
               <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4L12 21.5l-2.4-7.1L2.500 12l7.100-2.4z"/></svg></span>
@@ -197,6 +204,7 @@
 
         {%- assign care_def = 'Hand wash cold with a mild detergent.|Do not wring or bleach.|Dry flat in the shade.|Steam or iron on low from the reverse.' -%}
         {%- if demo -%}{%- assign care_def = 'Gentle hand wash in cold water with mild detergent.|Do not bleach, soak or wring.|Avoid rubbing or scrubbing the printed mesh.|Dry flat in shade.|Steam on low heat if required, avoiding direct heat on the mesh.|Store carefully to prevent snagging.' -%}{%- endif -%}
+        {%- if pc[4] != blank -%}{%- assign care_def = pc[4] -%}{%- endif -%}
         {%- if mf.care.value != blank -%}{%- assign care_lines = mf.care.value | newline_to_br | split: '<br />' -%}{%- else -%}{%- assign care_lines = care_def | split: '|' -%}{%- endif -%}
           <details class="acc" name="pdp-acc">
             <summary>
@@ -211,10 +219,10 @@
             <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v9H2zM14 9h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/></svg></span>
             <span class="acc__label">Shipping &amp; delivery</span><span class="acc__chev" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
           </summary>
-          <div class="acc__body"><div class="rte">{%- if demo -%}<p>Each Nanzo piece is prepared with care. Orders are processed and dispatched according to the timelines mentioned at checkout. Delivery times may vary depending on your location.</p>{%- else -%}{{ section.settings.shipping_text }}{%- endif -%}</div></div>
+          <div class="acc__body"><div class="rte">{%- if pc[5] != blank -%}<p>{{ pc[5] }}</p>{%- elsif demo -%}<p>Each Nanzo piece is prepared with care. Orders are processed and dispatched according to the timelines mentioned at checkout. Delivery times may vary depending on your location.</p>{%- else -%}{{ section.settings.shipping_text }}{%- endif -%}</div></div>
         </details>
 
-        {%- assign manufacturing_txt = mf.manufacturing.value | default: 'Designed in India with the girls we dress. Made in small batches by our partner ateliers and quality checked before it ships.' -%}
+        {%- assign manufacturing_txt = mf.manufacturing.value | default: pc[6] | default: 'Designed in India with the girls we dress. Made in small batches by our partner ateliers and quality checked before it ships.' -%}
           <details class="acc" name="pdp-acc">
             <summary>
               <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>

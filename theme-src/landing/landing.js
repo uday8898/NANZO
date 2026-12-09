@@ -248,28 +248,6 @@ drawer.addEventListener('click', async (e) => {
 })
 refreshCart()
 
-/* ---------- Nanzo currency (UI only: no loyalty backend yet) ---------- */
-let wallet = Math.min(5, parseInt(store.get('nzl_wallet') || '0', 10) || 0)
-const coins = $$('#sl i')
-function paintWallet() {
-  coins.forEach((x, i) => x.classList.toggle('on', i < wallet))
-  $('#cm').textContent = wallet < 5
-    ? `Collect ${5 - wallet} more for 50% off your next piece.`
-    : '50% off your next piece is yours.'
-  $('#r5').hidden = wallet < 5
-  $('#r7').hidden = true
-  store.set('nzl_wallet', String(wallet))
-}
-const earn = () => { if (wallet < 5) { wallet++; paintWallet() } }
-$('#o').addEventListener('click', async () => {
-  const c = await cart.get().catch(() => null)
-  if (c?.item_count) openDrawer(true)
-  else { toast('Your bag is empty. Pick a piece first.'); $('#drop').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }) }
-})
-$('#r5').addEventListener('click', () => { wallet -= 5; paintWallet(); toast('50% off noted for your next piece') })
-$('#r7').addEventListener('click', () => { wallet -= 7; paintWallet(); toast('One free piece, coming up') })
-paintWallet()
-
 // lines: [{ id, quantity, meta, fly:{ rect|from, image, background, radius } }]. The product flies to the bag, then the count updates.
 let demoToldOnce = false
 async function addToBag(lines, label) {
@@ -279,9 +257,8 @@ async function addToBag(lines, label) {
   } catch (err) {
     return toast(err.message)
   }
-  earn()
   if (!live && !demoToldOnce) { demoToldOnce = true; toast(`${label} added to a preview bag. Add products to the "After Hours" collection for real orders`) }
-  else toast(`${label} added. +1 Nanzo currency`)
+  else toast(`${label} added`)
   const bagBtn = $('#bag')
   Promise.all(lines.map((l, i) => flyToBag({ ...l.fly, to: bagBtn, delay: i * 120, size: l.fly?.size || 72 }))).then(refreshCart)
 }
@@ -715,11 +692,27 @@ render()
   ft.addEventListener('pointermove', (e) => { const r = ft.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top })
   ft.addEventListener('pointerleave', () => { mx = my = -999 })
   addEventListener('resize', () => { if (started) { size(); spawn() } })
-  tk.style.zIndex = 0; cv.style.zIndex = 1; cv.style.pointerEvents = 'none'; ft.firstElementChild.style.zIndex = 2
+  tk.style.zIndex = 0; cv.style.zIndex = 1; cv.style.pointerEvents = 'none'; ft.querySelector('.ft-img').style.zIndex = 0
   tk.addEventListener('click', () => {
     const code = tk.dataset.code || ''
-    try { navigator.clipboard.writeText(code) } catch { /* clipboard unavailable */ }
+    try { navigator.clipboard.writeText(code).catch(() => {}) } catch { /* clipboard unavailable */ }
     toast(`${code} copied`)
+    // the 5% ticket comes first; once it is copied the ticket turns into the 10% one for the second order
+    const next = tk.dataset.nextCode
+    if (next && next !== code && !tk.dataset.flipped) {
+      tk.dataset.flipped = '1'
+      setTimeout(() => {
+        tk.classList.add('flip')
+        setTimeout(() => {
+          tk.dataset.code = next
+          tk.setAttribute('aria-label', `Copy discount code ${next}`)
+          tk.querySelector('[data-t=lbl]').textContent = '10% off your second purchase'
+          tk.querySelector('[data-t=code]').textContent = next
+          tk.querySelector('[data-t=hint]').textContent = 'use it on your next order'
+          tk.classList.remove('flip')
+        }, 350)
+      }, 1100)
+    }
   })
 }
 
@@ -787,3 +780,16 @@ if (fine && !reduce) {
 }
 
 initLandingCrazy()
+
+/* ---------- packaging: the bag leans toward the pointer ---------- */
+{
+  const pk = document.querySelector('#packaging'), tilt = pk && pk.querySelector('.pk__tilt')
+  if (pk && tilt && matchMedia('(hover:hover)').matches) {
+    pk.addEventListener('pointermove', (e) => {
+      const r = pk.getBoundingClientRect()
+      tilt.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 22 + 'deg')
+      tilt.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 14 + 'deg')
+    })
+    pk.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg') })
+  }
+}
