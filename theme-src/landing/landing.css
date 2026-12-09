@@ -153,6 +153,19 @@ footer{position:relative;background:var(--night);color:var(--cream);min-height:1
 footer .p{font-size:clamp(46px,8vw,120px);margin:0;max-width:11ch}
 .fl{display:flex;gap:4vw;flex-wrap:wrap;margin-top:5vh}
 .fl a{text-decoration:none;border-bottom:1px solid rgba(251,244,239,.4)}
+/* pictures for the empty panels: backstage-pass tiles, "your plans" cards, made-for-occasion panel */
+.bp .b4{background-image:var(--p1)}.bp .b6{background-image:var(--p2)}.bp .b8{background-image:var(--p3)}
+/* same shape as the other tiles, and one shared warm, slightly moody grade so every picture reads as one set */
+.bp .b4,.bp .b8{border-radius:clamp(18px,2.4vw,38px);aspect-ratio:3/4}
+.bp .bp__t{background-position:50% 30%;filter:sepia(.14) saturate(1.05) contrast(1.04) brightness(.96)}
+.yp .yp__p--l i{background:var(--p4) 50% 20%/cover}.yp .yp__p--c i{background:var(--p5) 50% 30%/cover}.yp .yp__p--r i{background:var(--p6) 50% 25%/cover}
+.mo .mo__panel{background:linear-gradient(rgba(255,233,239,.28),rgba(255,233,239,.05)),var(--p7) 50% 30%/cover}
+/* made for occasion: the heading colour flows from ink through wine and hot pink, with a white glint sweeping across */
+.mo .mo__a,.mo .mo__b{background-image:linear-gradient(100deg,#141010 0%,#141010 22%,#7a1747 38%,#e8267c 48%,#fff 53%,#e8267c 58%,#7a1747 68%,#141010 82%,#141010 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:moflow 6s ease-in-out infinite}
+.mo .mo__a,.mo .mo__b{padding:.2em .1em .22em;margin:-.2em -.1em -.22em}
+.mo .mo__b{animation-delay:-.6s}
+@keyframes moflow{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.mo .mo__s{background:linear-gradient(90deg,#141010,#7a1747,#141010) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:moflow 6s ease-in-out infinite}
 /* packaging section, above the footer */
 #packaging.pk{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:clamp(70px,9vw,130px) 8vw;background:linear-gradient(160deg,#FFE9EF,#FCB1C5 130%);color:var(--ink,#25140a)}
 .pk__glow{position:absolute;right:12vw;top:50%;width:46vw;aspect-ratio:1;translate:0 -50%;border-radius:50%;background:radial-gradient(circle,#fff9 0,#fff0 68%);animation:pkglow 5s ease-in-out infinite alternate}
