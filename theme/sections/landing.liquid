@@ -3,7 +3,7 @@
   if coll == blank
     assign coll = collections['after-hours']
   endif
-  assign limit = section.settings.products_limit | default: 8
+  assign limit = section.settings.products_limit | default: 9
   assign instagram = section.settings.instagram_url | default: settings.social_instagram | default: '#'
 -%}
 
@@ -91,7 +91,7 @@
 </section>
 
 <section class="drop" id="drop"><div class="stk">
-  <div class="dh2"><h2 class="p">After Hours</h2><div class="dhr"><p>Drop 01. Eight pieces, each with its own packaging and a little something to keep. When they’re gone, they’re gone.</p><a class="all-link" href="{{ routes.all_products_collection_url }}">Shop all pieces &rarr;</a></div></div>
+  <div class="dh2"><h2 class="p">After Hours</h2><div class="dhr"><p>Drop 01. Nine pieces, each with its own packaging and a little something to keep. When they’re gone, they’re gone.</p><a class="all-link" href="{{ routes.all_products_collection_url }}">Shop all pieces &rarr;</a></div></div>
   <div class="pg" id="pg"></div>
   <div class="fb2" id="fb2"><span class="p">Wear the whole night.</span><button class="atc" id="all" type="button">Add all to cart</button></div>
 </div></section>
@@ -304,7 +304,7 @@
   "settings": [
     { "type": "header", "content": "The drop" },
     { "type": "collection", "id": "collection", "label": "Drop collection", "info": "Leave empty to use the collection with the handle \"after-hours\". With no products it shows the design placeholders." },
-    { "type": "range", "id": "products_limit", "label": "Pieces to show", "min": 2, "max": 8, "step": 1, "default": 8 },
+    { "type": "range", "id": "products_limit", "label": "Pieces to show", "min": 2, "max": 9, "step": 1, "default": 9 },
     { "type": "text", "id": "discount_code_first", "label": "Footer ticket: code for 5% off the first purchase", "default": "NANZO5", "info": "Create this code in Shopify → Discounts (5% off, one use per customer), or it won't work at checkout." },
     { "type": "text", "id": "discount_code", "label": "Footer ticket: code for 10% off the second purchase", "default": "NANZO10", "info": "Shown after the first ticket is copied. Create it in Shopify → Discounts too." },
     { "type": "header", "content": "About" },

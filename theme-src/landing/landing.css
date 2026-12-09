@@ -381,3 +381,24 @@ footer{padding-top:var(--sp)}
 
 .scene .art{width:100%;height:100%;display:block}
 .hs{border-radius:12px}
+
+/* ---- the drop: a plain scrolling grid (nine pieces) whose cards rise and settle as you scroll ---- */
+.drop{height:auto}
+.drop .stk{position:static;height:auto;overflow:visible;padding-bottom:9vh}
+.drop .pg{grid-template-columns:repeat(3,1fr);grid-template-rows:none;gap:6vh 3vw;max-width:1040px;margin-top:6vh}
+.drop .pz{--r:-4deg;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.drop .pz:nth-child(3n+2){--r:3deg}.drop .pz:nth-child(3n){--r:5deg}
+.drop .pz .arch{flex:none;width:100%;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;transition:border-radius .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.drop .pz:hover .arch{border-radius:44px;transform:translateY(-12px) scale(1.025);box-shadow:0 26px 50px rgba(74,15,34,.32)}
+.drop .pz .arch:not([data-t="photo"])::after{content:'';position:absolute;inset:0;width:auto;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%);translate:-130% 0;transition:translate 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.drop .pz:hover .arch:not([data-t="photo"])::after{translate:130% 0}
+.drop .pz .t{margin-top:14px;letter-spacing:.12em;transition:letter-spacing .5s}
+.drop .pz:hover .t{letter-spacing:.2em}
+.drop .pz .q{opacity:.9;transform:scale(.9);transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .3s}.drop .pz:hover .q{transform:scale(1.08) rotate(90deg)}
+@keyframes pzrise{from{opacity:0;translate:0 110px;rotate:var(--r);scale:.86}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}
+@keyframes pzbob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@supports(animation-timeline:view()){
+  .drop .pz{animation:pzrise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+}
+@media(prefers-reduced-motion:reduce){.drop .pz{animation:none}.drop .pz .arch::after{display:none}}
+@media(max-width:760px){.drop .pg{grid-template-columns:1fr 1fr;gap:26px 14px}.drop .pz .arch{border-radius:999px 999px 22px 22px}}
