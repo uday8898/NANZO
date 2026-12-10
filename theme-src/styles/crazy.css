@@ -600,9 +600,9 @@ h1,h2,h3,.p{font-synthesis:none}
 
 /* ===== PDP fixes: gallery never clipped, glossy 3D shells like the reference, size chart link, accordions ===== */
 .pdp__gallery{top:calc(var(--hh,74px) + 18px);align-items:start}
-.pdp__thumbs{height:auto;min-height:0;max-height:calc(100svh - var(--hh,74px) - 150px);padding:6px 4px 6px 0}
+.pdp__thumbs{height:auto;min-height:0;max-height:calc(100svh - var(--hh,74px) - 195px);padding:6px 4px 6px 0}
 .pdp__tiltwrap{width:100%}
-.pdp__stage{aspect-ratio:4/5;max-height:calc(100svh - var(--hh,74px) - 150px);width:100%;max-width:calc((100svh - var(--hh,74px) - 150px) * .8);margin-inline:auto}
+.pdp__stage{aspect-ratio:4/5;max-height:calc(100svh - var(--hh,74px) - 195px);width:100%;max-width:calc((100svh - var(--hh,74px) - 195px) * .8);margin-inline:auto}
 .pdp__slide{overflow:hidden}
 .pdp__slide img,.pdp__slide video{transform:none!important;object-fit:cover;width:100%;height:100%}
 .pdp__thumb{overflow:hidden}
@@ -885,3 +885,8 @@ body.theme-store .pdp__tagline+.pdp__desc.rte{margin-top:20px}
 .theme-landing .atc:hover{box-shadow:0 8px 0 #25140a,0 20px 24px -8px rgba(75,46,27,.5)}
 .btn-brown,.btn-pink,.theme-landing .atc,.card__pick summary.btn-brown{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding-top:0;padding-bottom:0;min-height:46px}
 .card__pick summary.btn-brown{display:flex;width:max-content;min-width:130px}
+
+/* product gallery: thumbnails shrink to fit the photo's height instead of being cut off */
+@media (min-width:901px){
+  .pdp__thumb{flex:0 1 auto;min-height:72px}
+}
