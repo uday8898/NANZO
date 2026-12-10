@@ -24,18 +24,6 @@
     </span>
   </div>
 
-  {%- comment -%} little colour dots, if the product has a Colour option {%- endcomment -%}
-  {%- for option in product.options_with_values -%}
-    {%- assign oname = option.name | downcase -%}
-    {%- if oname == 'colour' or oname == 'color' -%}
-      <div class="card__dots" aria-label="{{ option.values.size }} colours">
-        {%- for value in option.values limit: 5 -%}
-          <i class="swatch-dot" data-name="{{ value | handleize }}" title="{{ value | escape }}" {% if value.swatch.color %}style="--sw:{{ value.swatch.color }}"{% endif %}></i>
-        {%- endfor -%}
-      </div>
-    {%- endif -%}
-  {%- endfor -%}
-
   {%- if product.available -%}
     <form class="card__add" action="{{ routes.cart_add_url }}" method="post" data-add-to-cart>
       {%- if product.variants.size == 1 -%}
@@ -53,4 +41,16 @@
       {%- endif -%}
     </form>
   {%- endif -%}
+  {%- comment -%} little colour dots, if the product has a Colour option {%- endcomment -%}
+  {%- for option in product.options_with_values -%}
+    {%- assign oname = option.name | downcase -%}
+    {%- if oname == 'colour' or oname == 'color' -%}
+      <div class="card__dots" aria-label="{{ option.values.size }} colours">
+        {%- for value in option.values limit: 5 -%}
+          <i class="swatch-dot" data-name="{{ value | handleize }}" title="{{ value | escape }}" {% if value.swatch.color %}style="--sw:{{ value.swatch.color }}"{% endif %}></i>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+
 </article>

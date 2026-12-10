@@ -1,4 +1,5 @@
 {%- comment -%} Policies page, text from the shared policies doc. Create a page in Shopify admin with handle "policies" and template "page.policies". {%- endcomment -%}
+{%- if page.handle == 'policies' -%}
 <style>
 .pol{background:var(--paper,#faf6ee);color:var(--ink,#25140a);padding:clamp(110px,14vw,170px) 20px 90px}
 .pol__in{max-width:860px;margin:0 auto}
@@ -178,6 +179,7 @@
 </section>
 </div>
 </main>
+{%- endif -%}
 
 {% schema %}
 {

@@ -1,4 +1,16 @@
 {
-  "sections": { "main": { "type": "main-page", "settings": {} } },
-  "order": ["main"]
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "policies": {
+      "type": "policies",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "policies"
+  ]
 }

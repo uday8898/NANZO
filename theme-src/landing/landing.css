@@ -403,3 +403,11 @@ footer{padding-top:var(--sp)}
 @media(prefers-reduced-motion:reduce){#ft .fpk img{animation:none}}
 #ft .fpk h3.p{font-size:clamp(24px,3.2vw,44px)!important}
 @media(max-width:760px){#ft .fpk h3.p{font-size:24px!important}}
+
+/* the zip bag lies half buried in the shells; find it and the discount pops out */
+#ft #tk{position:absolute;left:var(--tx,30%);bottom:6px;width:clamp(96px,11vw,150px);padding:0;border:0;clip-path:none;background:none;box-shadow:none;rotate:-8deg;color:var(--ink,#25140a);cursor:pointer}
+#ft #tk img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+#ft #tk .tk__card{position:absolute;left:50%;bottom:calc(100% - 12px);width:230px;translate:-50% 20px;opacity:0;pointer-events:none;padding:14px 16px;border-radius:18px;background:var(--cream,#fbf4ef);rotate:8deg;box-shadow:0 18px 30px -12px rgba(0,0,0,.6);transition:opacity .35s,translate .45s cubic-bezier(.3,1.5,.4,1)}
+#ft #tk.open{z-index:6!important}
+#ft #tk.open .tk__card{opacity:1;translate:-50% 0;pointer-events:auto}
+#ft #tk .tk__card b{display:block;font-size:28px}

@@ -46,7 +46,10 @@
             {%- endcase -%}
           </div>
         {%- else -%}
-          <div class="pdp__slide pdp__slide--ph"></div>
+          {%- capture shot -%}{%- render 'shoot-photo', handle: product.handle -%}{%- endcapture -%}
+          {%- assign shot = shot | strip -%}
+          {%- if shot != blank -%}<div class="pdp__slide"><img src="{{ shot }}" alt="{{ product.title | escape }}" width="700" height="875"></div>
+          {%- else -%}<div class="pdp__slide pdp__slide--ph"></div>{%- endif -%}
         {%- endfor -%}
       </div>
     </div>

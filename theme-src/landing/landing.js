@@ -403,18 +403,18 @@ try { GM = JSON.parse($('#nzl-garments')?.textContent || '{}') } catch { /* no s
 try { SC = JSON.parse($('#nzl-scenes')?.textContent || '{}') } catch { /* no looks: nothing to wear */ }
 // the pieces (for the tray, scoring and the shop): slot + how well each suits Birthday / Bachelorette / Vacation / Date night
 const ITEMS = {
-  burgundy:    { name: 'Burgundy sequin dress',       slot: 'dress',  s: [0.7, 1, 0.3, 1] },
-  pinkscale:   { name: 'Pink scallop set',            slot: 'dress',  s: [1, 0.8, 0.7, 0.8] },
-  silver:      { name: 'Pearl halter top',            slot: 'top',    s: [0.8, 1, 0.8, 0.8] },
-  blackcape:   { name: 'Black sheer wrap',            slot: 'outer',  s: [0.5, 0.8, 0.7, 0.9] },
-  embtop:      { name: 'Embroidered crop top',        slot: 'top',    s: [0.7, 0.5, 1, 0.7] },
-  embskirt:    { name: 'Embroidered patchwork skirt', slot: 'bottom', s: [0.7, 0.5, 1, 0.7] },
-  cape:        { name: 'Pink sheer cape',             slot: 'outer',  s: [0.7, 0.8, 0.5, 0.9] },
-  pearltop:    { name: 'Pearl quilted crop top',      slot: 'top',    s: [0.9, 0.8, 0.6, 0.9] },
-  pearlskirt:  { name: 'Pearl quilted mini skirt',    slot: 'bottom', s: [0.9, 0.8, 0.5, 0.9] },
-  cherubtop:   { name: 'Cherub top',                  slot: 'top',    s: [0.8, 0.6, 1, 0.7] },
-  cherubskirt: { name: 'Cherub maxi skirt',           slot: 'bottom', s: [0.8, 0.5, 1, 0.7] },
-  cherubmini:  { name: 'Cherub scarf mini dress',     slot: 'dress',  s: [0.9, 0.8, 1, 0.9] },
+  burgundy:    { name: 'Mirchi Dress', product: 'Mirchi Dress',       slot: 'dress',  s: [0.7, 1, 0.3, 1] },
+  pinkscale:   { name: 'Barbie Co-ord Set', product: 'Barbie Co-ord Set',            slot: 'dress',  s: [1, 0.8, 0.7, 0.8] },
+  silver:      { name: 'Diana Top', product: 'Diana Top',            slot: 'top',    s: [0.8, 1, 0.8, 0.8] },
+  blackcape:   { name: 'Noir Cape', product: 'Noir Cape',            slot: 'outer',  s: [0.5, 0.8, 0.7, 0.9] },
+  embtop:      { name: 'Shanaya Set top', product: 'Shanaya Set',        slot: 'top',    s: [0.7, 0.5, 1, 0.7] },
+  embskirt:    { name: 'Shanaya Set skirt', product: 'Shanaya Set', slot: 'bottom', s: [0.7, 0.5, 1, 0.7] },
+  cape:        { name: 'Rosy Cape', product: 'Rosy Cape',             slot: 'outer',  s: [0.7, 0.8, 0.5, 0.9] },
+  pearltop:    { name: 'Princess Set top', product: 'Princess Set',      slot: 'top',    s: [0.9, 0.8, 0.6, 0.9] },
+  pearlskirt:  { name: 'Princess Set skirt', product: 'Princess Set',    slot: 'bottom', s: [0.9, 0.8, 0.5, 0.9] },
+  cherubtop:   { name: 'Celeste Set top', product: 'Celeste Set',                  slot: 'top',    s: [0.8, 0.6, 1, 0.7] },
+  cherubskirt: { name: 'Celeste Set skirt', product: 'Celeste Set',           slot: 'bottom', s: [0.8, 0.5, 1, 0.7] },
+  cherubmini:  { name: 'Celeste Dress', product: 'Celeste Dress',     slot: 'dress',  s: [0.9, 0.8, 1, 0.9] },
 }
 Object.entries(ITEMS).forEach(([id, it]) => { it.id = id })
 const LOOKS = {
@@ -423,15 +423,15 @@ const LOOKS = {
 }
 // where each look hangs in the wardrobes of the default scene [x1,y1,x2,y2 on the 1685x934 picture]
 const HOT = [
-  ['blackcape', 'Black sheer wrap', [112, 282, 256, 550]],
-  ['silver', 'Pearl halter top', [256, 270, 368, 470]],
-  ['pinkscale', 'Pink scallop set', [368, 278, 472, 510]],
-  ['burgundy', 'Burgundy sequin dress', [472, 285, 608, 500]],
-  ['emb', 'Embroidered top and skirt', [1083, 290, 1176, 522]],
-  ['embcape', 'Pink sheer cape', [1176, 285, 1288, 575]],
-  ['pearl', 'Pearl top and skirt', [1288, 285, 1390, 524]],
-  ['cherub', 'Cherub top and maxi skirt', [1390, 285, 1480, 658]],
-  ['cherubmini', 'Cherub scarf mini dress', [1480, 275, 1592, 502]],
+  ['blackcape', 'Noir Cape', [112, 282, 256, 550]],
+  ['silver', 'Diana Top', [256, 270, 368, 470]],
+  ['pinkscale', 'Barbie Co-ord Set', [368, 278, 472, 510]],
+  ['burgundy', 'Mirchi Dress', [472, 285, 608, 500]],
+  ['emb', 'Shanaya Set', [1083, 290, 1176, 522]],
+  ['embcape', 'Rosy Cape', [1176, 285, 1288, 575]],
+  ['pearl', 'Princess Set', [1288, 285, 1390, 524]],
+  ['cherub', 'Celeste Set', [1390, 285, 1480, 658]],
+  ['cherubmini', 'Celeste Dress', [1480, 275, 1592, 502]],
 ].filter(([k]) => SC[k])
 const CELLS = [['top', 'Top / dress'], ['bottom', 'Bottom'], ['outer', 'Cape']]
 const SW = 1685, SH = 934
@@ -600,8 +600,9 @@ $('#atc').addEventListener('click', () => {
     const cell = cellFor(it)
     const rect = cell.getBoundingClientRect()
     // match each piece to a real product by name (e.g. a product titled "Cherub maxi skirt")
-    const hit = pieces.find((p) => p.variants && (p.title.toLowerCase().includes(it.name.toLowerCase()) || it.name.toLowerCase().includes(p.title.toLowerCase())))
+    const hit = pieces.find((p) => p.variants && p.title.toLowerCase() === it.product.toLowerCase())
     if (hit) {
+      if (items.findIndex((x) => x.product === it.product) !== items.indexOf(it)) return // two parts of one set go in the bag once
       const l = lineFor(hit, hit.sizes.includes('M') ? 'M' : hit.sizes[0], rect, 58)
       if (l) { l.fly.image = thumb(it) || l.fly.image; return lines.push(l) }
     }
@@ -616,7 +617,7 @@ render()
 
 /* ---------- footer: shells that react to the cursor, hiding a ticket ---------- */
 {
-  const ft = $('#ft'), cv = $('#fc'), cx = cv.getContext('2d'), tk = $('#tk') || document.createElement('button') // the coupon ticket was replaced by the packaging
+  const ft = $('#ft'), cv = $('#fc'), cx = cv.getContext('2d'), tk = $('#tk')
   let W = 0, H = 0, dpr = 1, shells = [], mx = -999, my = -999, raf = 0, visible = false
   const TINTS = ['#f4a8bf', '#ffd9e2', '#e9c9b8', '#fff1ea']
   const sprite = (col) => {
@@ -693,7 +694,9 @@ render()
   ft.addEventListener('pointerleave', () => { mx = my = -999 })
   addEventListener('resize', () => { if (started) { size(); spawn() } })
   tk.style.zIndex = 0; cv.style.zIndex = 1; cv.style.pointerEvents = 'none'; ft.querySelector('.ft-img').style.zIndex = 0
+  tk.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') tk.classList.add('open') })
   tk.addEventListener('click', () => {
+    if (!tk.classList.contains('open')) { tk.classList.add('open'); return }
     const code = tk.dataset.code || ''
     try { navigator.clipboard.writeText(code).catch(() => {}) } catch { /* clipboard unavailable */ }
     toast(`${code} copied`)
@@ -780,16 +783,3 @@ if (fine && !reduce) {
 }
 
 initLandingCrazy()
-
-/* ---------- packaging: the bag leans toward the pointer ---------- */
-{
-  const pk = document.querySelector('#packaging'), tilt = pk && pk.querySelector('.pk__tilt')
-  if (pk && tilt && matchMedia('(hover:hover)').matches) {
-    pk.addEventListener('pointermove', (e) => {
-      const r = pk.getBoundingClientRect()
-      tilt.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 22 + 'deg')
-      tilt.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 14 + 'deg')
-    })
-    pk.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg') })
-  }
-}

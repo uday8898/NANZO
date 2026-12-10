@@ -204,7 +204,7 @@ export function createRenderer({ assetUrl, store = false }) {
           const product = handle === 'celeste-set' ? { ...found, handle, title: 'Celeste Set', description: '', metafields: {} } : found
       const scope = {
         template: { name, suffix: '' }, product, collection: globals().collections.all,
-        page: { title: handle, content: '<p>Hello from nanzo ♡</p>' }, page_title: name === 'index' ? 'nanzo' : `${name} – nanzo`,
+        page: { handle, title: handle, content: '<p>Hello from nanzo ♡</p>' }, page_title: name === 'index' ? 'nanzo' : `${name} – nanzo`,
       }
       const parts = []
       for (const id of tpl.order) parts.push(await renderSection(tpl.sections[id].type, id, tpl.sections[id], scope))
