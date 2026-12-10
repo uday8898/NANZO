@@ -243,14 +243,11 @@
   <div style="position:relative">
     <h2 class="p">Nothing to wear? Not tonight.</h2>
     <div class="fl"><a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="#ready">Get ready</a><a href="{{ routes.root_url }}pages/our-world">Our world</a><a href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a><a href="{{ routes.root_url }}pages/policies">Policies</a></div>
-    <p class="hint">Run your hand through the shells. Someone left something.</p>
   </div>
-  <div class="lg fo" role="img" aria-label="Nanzo"></div>
-  <button id="tk" type="button" data-code="{{ section.settings.discount_code_first }}" data-next-code="{{ section.settings.discount_code }}" aria-label="Open the Nanzo bag for your discount">
-    <span class="tk__card"><span data-t="lbl">5% off your first purchase</span><b data-t="code">{{ section.settings.discount_code_first }}</b><small data-t="hint">tap to copy</small><small>10% off your second</small></span>
+  <button id="zipbag" type="button" aria-label="Shake the Nanzo bag">
     <img src="{{ 'packaging-bag.webp' | asset_url }}" width="820" height="935" loading="lazy" alt="">
   </button>
-  <canvas id="fc" aria-hidden="true"></canvas>
+  <div class="lg fo" role="img" aria-label="Nanzo"></div>
 </footer>
 
 <div id="wp" hidden role="dialog" aria-modal="true" aria-label="After Hours world">
