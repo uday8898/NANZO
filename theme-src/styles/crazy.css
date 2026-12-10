@@ -848,3 +848,29 @@ body.theme-landing h1.sub{line-height:1.25!important}
 .drawer__bar{margin-top:12px!important}
 .pdp__tagline+.pdp__desc{margin-top:22px}
 body.theme-store .pdp__tagline+.pdp__desc.rte{margin-top:20px}
+
+/* After Hours: the shell has its own spot above the grid; every card starts hidden behind it and slides out in turn */
+.drop .pg{--sh:clamp(130px,34vw,220px);padding-top:calc(var(--sh) + 12px)}
+.drop .pg .pg-shell{top:0;left:50%;width:var(--sh);margin:0 0 0 calc(var(--sh)/-2);z-index:30}
+.drop .pg .pz{z-index:1}
+.drop .pg .pz.pzs{transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.drop .pg .pz.pzs:not(.pzo){transform:translate(var(--cx,0px),var(--cy,0px)) scale(.3)!important;opacity:1;visibility:hidden}
+
+/* backstage pass: twelve different shoot photos, one shape, one warm grade */
+.bp .bp__t.b1{background-image:var(--t1)}.bp .bp__t.b2{background-image:var(--t2)}.bp .bp__t.b3{background-image:var(--t3)}.bp .bp__t.b4{background-image:var(--t4)}.bp .bp__t.b5{background-image:var(--t5)}.bp .bp__t.b6{background-image:var(--t6)}.bp .bp__t.b7{background-image:var(--t7)}.bp .bp__t.b8{background-image:var(--t8)}.bp .bp__t.b9{background-image:var(--t9)}.bp .bp__t.b10{background-image:var(--t10)}.bp .bp__t.b11{background-image:var(--t11)}.bp .bp__t.b12{background-image:var(--t12)}
+.bp .bp__cols .bp__t{aspect-ratio:3/4;border-radius:clamp(18px,2.4vw,38px);background-position:50% 30%;filter:sepia(.14) saturate(1.05) contrast(1.04) brightness(.96)}
+
+/* hero: our own campaign shot, model kept in frame on narrow screens */
+@media (max-width:760px){.hero{background-position:60% 20%}}
+
+/* hero slideshow: three campaign shots cross-fade with a slow zoom-and-drift */
+.hero .hs{position:absolute;inset:0;overflow:hidden;z-index:0}
+.hero .hs i{position:absolute;inset:0;background:center 22%/cover no-repeat;opacity:0;animation:hsfade 18s linear infinite,hszoom 18s ease-out infinite;will-change:opacity,transform}
+.hero .hs i:nth-child(1){background-image:var(--img-gate3);--px:-2%}
+.hero .hs i:nth-child(2){background-image:var(--img-gate1);--px:2%;animation-delay:6s}
+.hero .hs i:nth-child(3){background-image:var(--img-gate2);--px:-2%;animation-delay:12s}
+.hero::before{z-index:1}
+@keyframes hsfade{0%{opacity:0}7%,33.33%{opacity:1}40.33%,100%{opacity:0}}
+@keyframes hszoom{0%{transform:scale(1.14) translateX(var(--px))}40.33%,100%{transform:scale(1) translateX(0)}}
+@media (max-width:760px){.hero .hs i:nth-child(1){background-position:60% 20%}.hero .hs i:nth-child(2){background-position:72% 20%}.hero .hs i:nth-child(3){background-position:42% 40%}}
+@media (prefers-reduced-motion:reduce){.hero .hs{display:none}}

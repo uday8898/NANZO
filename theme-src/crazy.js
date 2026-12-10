@@ -213,8 +213,9 @@ function homeSections() {
     document.fonts?.ready.then(() => { if (!started) measure() })
     onView(big, () => {
       started = true
-      cells.forEach((c, i) => setTimeout(() => c.classList.add('pzo'), 1100 + i * 900))
-      setTimeout(() => pg.classList.add('is-open'), 1100 + Math.min(3, cells.length - 1) * 900)
+      measure() // positions may have moved since page load
+      // the shell stays put; cards slide out from behind it, one at a time
+      cells.forEach((c, i) => setTimeout(() => c.classList.add('pzo'), 400 + i * 420))
     }, 0.6)
   }
   // 8. USP: the three blocks build up

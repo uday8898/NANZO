@@ -4,7 +4,7 @@
     assign coll = collections['after-hours']
   endif
   assign limit = section.settings.products_limit | default: 9
-  assign instagram = section.settings.instagram_url | default: settings.social_instagram | default: '#'
+  assign instagram = section.settings.instagram_url | default: settings.social_instagram | default: 'https://www.instagram.com/__.nanzo.__'
 -%}
 
 <style>
@@ -12,9 +12,18 @@
     --m:url('{{ 'landing-logo.png' | asset_url }}');
     --s:url('{{ 'landing-shell.png' | asset_url }}');
     --img-sky:url('{{ 'landing-sky.webp' | asset_url }}');
-    --p1:url('{{ 'ow-g9.webp' | asset_url }}');
-    --p2:url('{{ 'ow-g12.webp' | asset_url }}');
-    --p3:url('{{ 'ow-g116.webp' | asset_url }}');
+    --t1:url('{{ 'ow-g9.webp' | asset_url }}');
+    --t2:url('{{ 'ow-g19.webp' | asset_url }}');
+    --t3:url('{{ 'ow-g33.webp' | asset_url }}');
+    --t4:url('{{ 'ow-g127.webp' | asset_url }}');
+    --t5:url('{{ 'ow-g151.webp' | asset_url }}');
+    --t6:url('{{ 'ow-g117.webp' | asset_url }}');
+    --t7:url('{{ 'ow-g83.webp' | asset_url }}');
+    --t8:url('{{ 'ow-g157.webp' | asset_url }}');
+    --t9:url('{{ 'ow-g113.webp' | asset_url }}');
+    --t10:url('{{ 'ow-g175.webp' | asset_url }}');
+    --t11:url('{{ 'ow-g77.webp' | asset_url }}');
+    --t12:url('{{ 'ow-g189.webp' | asset_url }}');
     --p4:url('{{ 'ow-g95.webp' | asset_url }}');
     --p5:url('{{ 'ow-g118.webp' | asset_url }}');
     --p6:url('{{ 'ow-g150.webp' | asset_url }}');
@@ -56,6 +65,7 @@
 </nav>
 
 <header class="hero" id="top">
+  {%- if section.settings.hero_photo == blank -%}<div class="hs" aria-hidden="true"><i></i><i></i><i></i></div>{%- endif -%}
   <div class="fresco" aria-hidden="true"><i class="spark"></i></div>
   <div class="moon"></div>
   {%- comment -%} 3D hero: a swinging shell and three floating arch cards that follow the pointer (the fresco above is hidden by CSS) {%- endcomment -%}
@@ -148,7 +158,7 @@
     <a class="bp__cta rv" href="{{ routes.root_url }}pages/our-world">Enter Nanzo World</a>
   </div>
   <div class="bp__cols" aria-hidden="true">
-    {%- assign cols = 'b1 b4 b7 b2,b5 b3 b8 b6,b2 b7 b1 b5' | split: ',' -%}
+    {%- assign cols = 'b1 b4 b7 b10,b2 b5 b8 b11,b3 b6 b9 b12' | split: ',' -%}
     {%- for col in cols -%}
       <div class="bp__col{% if forloop.index == 2 %} bp__col--rev{% endif %}">
         {%- for rep in (1..2) -%}{%- assign tiles = col | split: ' ' -%}{%- for k in tiles -%}<i class="bp__t {{ k }}"></i>{%- endfor -%}{%- endfor -%}
@@ -228,22 +238,6 @@
   <button class="bx" id="bx" type="button" data-cur="open" aria-label="Open the box" aria-pressed="false"><span class="bd"><span class="sh2"></span></span><span class="in"><span class="cl"></span><span class="nt2 i6"></span></span><span class="lid"></span></button>
 </section>
 
-<section class="pk" id="packaging" aria-labelledby="pk-h">
-  <div class="pk__glow" aria-hidden="true"></div>
-  <i class="pk__sp s1" aria-hidden="true"></i><i class="pk__sp s2" aria-hidden="true"></i><i class="pk__sp s3" aria-hidden="true"></i><i class="pk__sp s4" aria-hidden="true"></i><i class="pk__sp s5" aria-hidden="true"></i>
-  <i class="pk__b b1" aria-hidden="true"></i><i class="pk__b b2" aria-hidden="true"></i><i class="pk__b b3" aria-hidden="true"></i><i class="pk__b b4" aria-hidden="true"></i><i class="pk__b b5" aria-hidden="true"></i><i class="pk__b b6" aria-hidden="true"></i><i class="pk__b b7" aria-hidden="true"></i><i class="pk__b b8" aria-hidden="true"></i>
-  <div class="pk__txt">
-    <p class="w pk__eye">The packaging</p>
-    <h2 class="p" id="pk-h">Zipped up, ready to wear.</h2>
-    <p class="pk__p">Every Nanzo order arrives in our signature zip bag, packed with care and made to be kept.</p>
-    <p class="pk__offer">Enjoy 5% off your first purchase &amp; 10% off your second.</p>
-  </div>
-  <div class="pk__stage">
-    <div class="pk__tilt"><div class="pk__bagwrap" style="--bag:url('{{ 'packaging-bag.webp' | asset_url }}')"><img class="pk__bag" src="{{ 'packaging-bag.webp' | asset_url }}" width="820" height="935" alt="Nanzo zip bag packaging" loading="lazy"><i class="pk__shine" aria-hidden="true"></i></div></div>
-    <i class="pk__shadow" aria-hidden="true"></i>
-  </div>
-</section>
-
 <footer id="ft">
   <div class="ft-img" aria-hidden="true"></div>
   <div style="position:relative">
@@ -252,16 +246,19 @@
     <p class="fo-offer">Enjoy 5% off your first purchase &amp; 10% off your second.</p>
     <p class="hint">Run your hand through the shells. Someone left something.</p>
   </div>
+  <div class="fpk" id="packaging">
+    <img src="{{ 'packaging-bag.webp' | asset_url }}" width="820" height="935" loading="lazy" alt="The Nanzo zip bag">
+    <div><h3 class="p">Zipped up, ready to wear.</h3><p>Every Nanzo order arrives in our signature zip bag, packed with care and made to be kept.</p></div>
+  </div>
   <div class="lg fo" role="img" aria-label="Nanzo"></div>
-  <button id="tk" type="button" data-code="{{ section.settings.discount_code_first }}" data-next-code="{{ section.settings.discount_code }}" aria-label="Copy discount code {{ section.settings.discount_code_first }}"><span data-t="lbl">5% off your first purchase</span><b class="p" data-t="code">{{ section.settings.discount_code_first }}</b><small data-t="hint">tap to copy</small></button>
   <canvas id="fc" aria-hidden="true"></canvas>
 </footer>
 
 <div id="wp" hidden role="dialog" aria-modal="true" aria-label="After Hours world">
   <button class="wx" id="wx" type="button">Back to Nanzo</button>
   <header><p class="w">Movement one</p><h1 class="p">After Hours</h1><p>Drop 01, from the first sketch to the box on your doorstep.</p></header>
-  <section><h2 class="p">Ideation</h2><div class="st4"><div><div class="arch" data-t="sketch" style="--g:linear-gradient(#D9E8E1,#FFFAF0)"></div><h3 class="p">Sketched</h3><p>Prints and silhouettes we’re in love with.</p></div><div><div class="arch" data-t="fitting" style="--g:linear-gradient(#FCB1C5,#FFE9EF)"></div><h3 class="p">Tried on</h3><p>On real girls, in real rooms.</p></div><div><div class="arch" data-t="notes" style="--g:linear-gradient(#D8CC7A,#FFFAF0)"></div><h3 class="p">Talked about</h3><p>Honest opinions, written down and used.</p></div><div><div class="arch" data-t="final" style="--g:linear-gradient(#8E8A43,#D8CC7A)"></div><h3 class="p">Reworked</h3><p>Changed until it was right.</p></div></div></section>
-  <section class="wb"><h2 class="p">Packaging</h2><div class="st4 three"><div class="arch" data-t="outer box" style="--g:linear-gradient(#FCB1C5,#FFFAF0)"></div><div class="arch" data-t="tissue and tag" style="--g:linear-gradient(#D9E8E1,#FFE9EF)"></div><div class="arch" data-t="collectible" style="--g:linear-gradient(#D8CC7A,#FFFAF0)"></div></div></section>
+  <section><h2 class="p">Ideation</h2><div class="st4"><div><div class="arch" data-t="sketch" style="--g:url('{{ 'ow-g65.webp' | asset_url }}') center/cover"></div><h3 class="p">Sketched</h3><p>Prints and silhouettes we’re in love with.</p></div><div><div class="arch" data-t="fitting" style="--g:url('{{ 'ow-g77.webp' | asset_url }}') center/cover"></div><h3 class="p">Tried on</h3><p>On real girls, in real rooms.</p></div><div><div class="arch" data-t="notes" style="--g:url('{{ 'ow-g87.webp' | asset_url }}') center/cover"></div><h3 class="p">Talked about</h3><p>Honest opinions, written down and used.</p></div><div><div class="arch" data-t="final" style="--g:linear-gradient(#8E8A43,#D8CC7A)"></div><h3 class="p">Reworked</h3><p>Changed until it was right.</p></div></div></section>
+  <section class="wb"><h2 class="p">Packaging</h2><div class="st4 three"><div class="arch" data-t="outer box" style="--g:url('{{ 'ow-g71.webp' | asset_url }}') center/cover"></div><div class="arch" data-t="tissue and tag" style="--g:url('{{ 'ow-g63.webp' | asset_url }}') center/cover"></div><div class="arch" data-t="collectible" style="--g:url('{{ 'ow-g3.webp' | asset_url }}') center/cover"></div></div></section>
   <section class="wb"><h2 class="p">Raw shoot</h2><div class="ra"><div class="i0"></div><div class="i4"></div><div class="i5"></div><div class="i1"></div><div class="i2"></div><div class="i3"></div></div></section>
   <footer class="wf"><h2 class="p">Wear the whole night.</h2><button class="atc" id="wd2" type="button">Back to the drop</button></footer>
 </div>
@@ -287,7 +284,7 @@
     "id": {{ p.id | json }},
     "title": {{ p.title | json }},
     "url": {{ p.url | json }},
-    "image": {% if p.featured_image %}{{ p.featured_image | image_url: width: 900 | json }}{% else %}null{% endif %},
+    "image": {% if p.featured_image %}{{ p.featured_image | image_url: width: 900 | json }}{% else %}{% capture shot %}{% render 'shoot-photo', handle: p.handle %}{% endcapture %}{{ shot | strip | json }}{% endif %},
     "price": {{ p.price | json }},
     "compare": {{ p.compare_at_price | json }},
     "options": {{ p.options | json }},

@@ -78,7 +78,7 @@ export function initCart() {
     if (btn) { btn.disabled = true; btn.textContent = 'adding…' }
     if (errBox) errBox.textContent = ''
     try {
-      const res = await fetch('/cart/add.js', { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+      const res = await fetch('/cart/add.js', { method: 'POST', body: new FormData(f, e.submitter), headers: { Accept: 'application/json' } })
       if (!res.ok) throw new Error((await res.json()).description || 'Could not add that one')
       sfx.cart()
       const data = await getCart()

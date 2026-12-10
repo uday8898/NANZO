@@ -253,3 +253,13 @@ body:not(.template-index) .sheet{background:transparent;border-radius:0}
 
 /* floating sound pill for pages without a header (coming soon) */
 .sound-btn--float{position:fixed;top:16px;right:16px;z-index:60}
+
+footer a.ftr__ig{display:inline-flex;align-items:center;gap:10px;line-height:1}footer a.ftr__ig svg{display:block;flex:none;width:24px;height:24px}footer a.ftr__ig span{display:block;line-height:24px}
+
+.card__add{margin-top:10px}
+.card__pick summary{list-style:none;display:block;text-align:center;cursor:pointer}
+.card__pick summary::-webkit-details-marker{display:none}
+.card__sizes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-top:8px}
+.card__sizes button{min-width:40px;padding:7px 12px;border:1px solid currentColor;border-radius:99px;background:#fff;color:#25140a;font:inherit;font-size:13px;cursor:pointer}
+.card__sizes button:hover{background:#25140a;color:#fbf4ef}
+.card__sizes button:disabled{opacity:.35;text-decoration:line-through;cursor:default}

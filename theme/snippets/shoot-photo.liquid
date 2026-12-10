@@ -1,0 +1,10 @@
+{%- comment -%} Shoot photo of the same outfit, by product handle. Outputs nothing when we have none. {%- endcomment -%}
+{%- assign h = handle | downcase -%}
+{%- if h contains 'celeste' and h contains 'dress' -%}
+{%- elsif h contains 'celeste' -%}{{ 'ow-g113.webp' | asset_url }}
+{%- elsif h contains 'shanaya' or h contains 'rosy' -%}{{ 'ow-g151.webp' | asset_url }}
+{%- elsif h contains 'noir' -%}{{ 'ow-g175.webp' | asset_url }}
+{%- elsif h contains 'mirchi' -%}{{ 'ow-g117.webp' | asset_url }}
+{%- elsif h contains 'princess' -%}{{ 'ow-g141.webp' | asset_url }}
+{%- elsif h contains 'diana' -%}{{ 'ow-g189.webp' | asset_url }}
+{%- endif -%}

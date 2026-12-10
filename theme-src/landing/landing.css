@@ -154,9 +154,6 @@ footer .p{font-size:clamp(46px,8vw,120px);margin:0;max-width:11ch}
 .fl{display:flex;gap:4vw;flex-wrap:wrap;margin-top:5vh}
 .fl a{text-decoration:none;border-bottom:1px solid rgba(251,244,239,.4)}
 /* pictures for the empty panels: backstage-pass tiles, "your plans" cards, made-for-occasion panel */
-.bp .b4{background-image:var(--p1)}.bp .b6{background-image:var(--p2)}.bp .b8{background-image:var(--p3)}
-/* same shape as the other tiles, and one shared warm, slightly moody grade so every picture reads as one set */
-.bp .b4,.bp .b8{border-radius:clamp(18px,2.4vw,38px);aspect-ratio:3/4}
 .bp .bp__t{background-position:50% 30%;filter:sepia(.14) saturate(1.05) contrast(1.04) brightness(.96)}
 .yp .yp__p--l i{background:var(--p4) 50% 20%/cover}.yp .yp__p--c i{background:var(--p5) 50% 30%/cover}.yp .yp__p--r i{background:var(--p6) 50% 25%/cover}
 .mo .mo__panel{background:linear-gradient(rgba(255,233,239,.28),rgba(255,233,239,.05)),var(--p7) 50% 30%/cover}
@@ -386,8 +383,6 @@ footer{padding-top:var(--sp)}
 .drop{height:auto}
 .drop .stk{position:static;height:auto;overflow:visible;padding-bottom:9vh}
 .drop .pg{grid-template-columns:repeat(3,1fr);grid-template-rows:none;gap:6vh 3vw;max-width:1040px;margin-top:6vh}
-.drop .pz{--r:-4deg;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.drop .pz:nth-child(3n+2){--r:3deg}.drop .pz:nth-child(3n){--r:5deg}
 .drop .pz .arch{flex:none;width:100%;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;transition:border-radius .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
 .drop .pz:hover .arch{border-radius:44px;transform:translateY(-12px) scale(1.025);box-shadow:0 26px 50px rgba(74,15,34,.32)}
 .drop .pz .arch:not([data-t="photo"])::after{content:'';position:absolute;inset:0;width:auto;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%);translate:-130% 0;transition:translate 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
@@ -395,10 +390,16 @@ footer{padding-top:var(--sp)}
 .drop .pz .t{margin-top:14px;letter-spacing:.12em;transition:letter-spacing .5s}
 .drop .pz:hover .t{letter-spacing:.2em}
 .drop .pz .q{opacity:.9;transform:scale(.9);transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .3s}.drop .pz:hover .q{transform:scale(1.08) rotate(90deg)}
-@keyframes pzrise{from{opacity:0;translate:0 110px;rotate:var(--r);scale:.86}to{opacity:1;translate:0 0;rotate:0deg;scale:1}}
-@keyframes pzbob{0%,100%{translate:0 0}50%{translate:0 -6px}}
-@supports(animation-timeline:view()){
-  .drop .pz{animation:pzrise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
-}
-@media(prefers-reduced-motion:reduce){.drop .pz{animation:none}.drop .pz .arch::after{display:none}}
+@media(prefers-reduced-motion:reduce){.drop .pz .arch::after{display:none}}
 @media(max-width:760px){.drop .pg{grid-template-columns:1fr 1fr;gap:26px 14px}.drop .pz .arch{border-radius:999px 999px 22px 22px}}
+
+/* the packaging sits under the footer shells: brush them away to see it */
+#ft .fpk{position:relative;z-index:0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,34ch);gap:4vw;align-items:center;margin:5vh 0 3vh;color:var(--cream)}
+#ft .fpk img{width:100%;height:auto;rotate:-4deg;filter:drop-shadow(0 22px 24px rgba(0,0,0,.45));animation:fpk 5.5s ease-in-out infinite}
+#ft .fpk h3{margin:0 0 10px;font-size:clamp(24px,3.2vw,44px);line-height:1.25;font-weight:400}
+#ft .fpk p{margin:0;font-size:clamp(14px,1.4vw,18px);line-height:1.6}
+@keyframes fpk{50%{translate:0 -12px;rotate:3deg}}
+@media(max-width:760px){#ft .fpk{grid-template-columns:42% 1fr;gap:16px}}
+@media(prefers-reduced-motion:reduce){#ft .fpk img{animation:none}}
+#ft .fpk h3.p{font-size:clamp(24px,3.2vw,44px)!important}
+@media(max-width:760px){#ft .fpk h3.p{font-size:24px!important}}

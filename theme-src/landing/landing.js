@@ -616,7 +616,7 @@ render()
 
 /* ---------- footer: shells that react to the cursor, hiding a ticket ---------- */
 {
-  const ft = $('#ft'), cv = $('#fc'), cx = cv.getContext('2d'), tk = $('#tk')
+  const ft = $('#ft'), cv = $('#fc'), cx = cv.getContext('2d'), tk = $('#tk') || document.createElement('button') // the coupon ticket was replaced by the packaging
   let W = 0, H = 0, dpr = 1, shells = [], mx = -999, my = -999, raf = 0, visible = false
   const TINTS = ['#f4a8bf', '#ffd9e2', '#e9c9b8', '#fff1ea']
   const sprite = (col) => {

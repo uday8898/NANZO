@@ -7,7 +7,10 @@
         <img class="card__img card__img--alt" src="{{ product.images[1] | image_url: width: 800 }}" alt="" loading="lazy" width="400" height="500">
       {%- endif -%}
     {%- else -%}
-      <span class="card__ph lg" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
+      {%- capture shot -%}{%- render 'shoot-photo', handle: product.handle -%}{%- endcapture -%}
+      {%- assign shot = shot | strip -%}
+      {%- if shot != blank -%}<img class="card__img" src="{{ shot }}" alt="{{ product.title | escape }}" loading="lazy" width="400" height="500">
+      {%- else -%}<span class="card__ph lg" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>{%- endif -%}
     {%- endif -%}
     {%- unless product.available -%}<span class="tag">sold out</span>{%- endunless -%}
     {%- if product.compare_at_price > product.price and product.available -%}<span class="tag tag--sale">sale</span>{%- endif -%}
@@ -33,10 +36,21 @@
     {%- endif -%}
   {%- endfor -%}
 
-  {%- if product.available and product.variants.size == 1 -%}
+  {%- if product.available -%}
     <form class="card__add" action="{{ routes.cart_add_url }}" method="post" data-add-to-cart>
-      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-      <button class="btn-brown btn-sm" type="submit">Add to cart</button>
+      {%- if product.variants.size == 1 -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button class="btn-brown btn-sm" type="submit">Add to cart</button>
+      {%- else -%}
+        <details class="card__pick" name="card-pick">
+          <summary class="btn-brown btn-sm">Add to cart</summary>
+          <div class="card__sizes" role="group" aria-label="Choose a size">
+            {%- for v in product.variants -%}
+              <button type="submit" name="id" value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title | remove: 'Blush / ' }}</button>
+            {%- endfor -%}
+          </div>
+        </details>
+      {%- endif -%}
     </form>
   {%- endif -%}
 </article>

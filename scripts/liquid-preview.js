@@ -17,10 +17,10 @@ const defaults = (list = []) =>
   Object.fromEntries(list.filter((s) => s.id).map((s) => [s.id, s.default ?? (s.type === 'checkbox' ? false : '')]))
 
 const money = (c) => '₹' + (Number(c || 0) / 100).toLocaleString('en-IN')
-const COLOURS = ['Blush', 'White', 'Cocoa', 'Olive']
+const COLOURS = ['Blush']
 const SIZE_LIST = ['XS', 'S', 'M', 'L', 'XL']
 const mkProduct = (i, title, price) => {
-  const handle = title.toLowerCase().replace(/W+/g, '-')
+  const handle = title.toLowerCase().replace(/\W+/g, '-')
   const variants = []
   COLOURS.forEach((c, ci) => SIZE_LIST.forEach((sz, si) => variants.push({
     id: 1000 * (i + 1) + ci * 10 + si, title: c + ' / ' + sz, price, compare_at_price: i % 2 === 0 ? price + 80000 : 0,
@@ -52,11 +52,12 @@ const mkProduct = (i, title, price) => {
     },
   }
 }
+const shot = (p, n) => ({ ...p, featured_image: { src: '/theme/assets/ow-g' + n + '.webp' }, images: [{ src: '/theme/assets/ow-g' + n + '.webp' }] })
 export const PRODUCTS = [
-  mkProduct(0, 'Disco Scale Dress', 249000), mkProduct(1, 'Seashell Cardigan', 349900),
-  mkProduct(2, 'Cloud Pleated Skirt', 249900), mkProduct(3, 'Mermaid Mesh Top', 199900),
-  mkProduct(4, 'Coquette Bow Hoodie', 399900), mkProduct(5, 'Sea Glass Cargo', 299900),
-  mkProduct(6, 'Butter Knit Vest', 179900), mkProduct(7, 'Pink Tide Mini Dress', 329900),
+  shot(mkProduct(0, 'Celeste Set', 349900), 113), shot(mkProduct(1, 'Shanaya Set', 349900), 153),
+  shot(mkProduct(2, 'Rosy Cape', 249900), 151), shot(mkProduct(3, 'Noir Cape', 199900), 175),
+  shot(mkProduct(4, 'Mirchi Dress', 399900), 117), shot(mkProduct(5, 'Princess Set', 299900), 141),
+  shot(mkProduct(6, 'Diana Top', 179900), 189),
 ]
 
 let CART = []
