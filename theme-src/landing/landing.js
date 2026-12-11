@@ -397,24 +397,24 @@ if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureDoc).observ
    The match bar scores the look for the occasion. Earlier versions (layered cut-outs, painted hotspots) live in
    game-layered.js and game-original.js, unused. */
 const scene = $('#sc')
-const OCC = ['Birthday', 'Bachelorette', 'Vacation', 'Date night']
+const OCC = ['Birthday', 'Bachelorette', 'Vacation', 'Date night', 'Party']
 let GM = {}, SC = {}
 try { GM = JSON.parse($('#nzl-garments')?.textContent || '{}') } catch { /* no sprites: tray falls back to names */ }
 try { SC = JSON.parse($('#nzl-scenes')?.textContent || '{}') } catch { /* no looks: nothing to wear */ }
-// the pieces (for the tray, scoring and the shop): slot + how well each suits Birthday / Bachelorette / Vacation / Date night
+// the pieces (for the tray, scoring and the shop): slot + how well each suits Birthday / Bachelorette / Vacation / Date night / Party
 const ITEMS = {
-  burgundy:    { name: 'Mirchi Dress', product: 'Mirchi Dress',       slot: 'dress',  s: [0.7, 1, 0.3, 1] },
-  pinkscale:   { name: 'Barbie Co-ord Set', product: 'Barbie Co-ord Set',            slot: 'dress',  s: [1, 0.8, 0.7, 0.8] },
-  silver:      { name: 'Diana Top', product: 'Diana Top',            slot: 'top',    s: [0.8, 1, 0.8, 0.8] },
-  blackcape:   { name: 'Noir Cape', product: 'Noir Cape',            slot: 'outer',  s: [0.5, 0.8, 0.7, 0.9] },
-  embtop:      { name: 'Shanaya Set top', product: 'Shanaya Set',        slot: 'top',    s: [0.7, 0.5, 1, 0.7] },
-  embskirt:    { name: 'Shanaya Set skirt', product: 'Shanaya Set', slot: 'bottom', s: [0.7, 0.5, 1, 0.7] },
-  cape:        { name: 'Rosy Cape', product: 'Rosy Cape',             slot: 'outer',  s: [0.7, 0.8, 0.5, 0.9] },
-  pearltop:    { name: 'Princess Set top', product: 'Princess Set',      slot: 'top',    s: [0.9, 0.8, 0.6, 0.9] },
-  pearlskirt:  { name: 'Princess Set skirt', product: 'Princess Set',    slot: 'bottom', s: [0.9, 0.8, 0.5, 0.9] },
-  cherubtop:   { name: 'Celeste Set top', product: 'Celeste Set',                  slot: 'top',    s: [0.8, 0.6, 1, 0.7] },
-  cherubskirt: { name: 'Celeste Set skirt', product: 'Celeste Set',           slot: 'bottom', s: [0.8, 0.5, 1, 0.7] },
-  cherubmini:  { name: 'Celeste Dress', product: 'Celeste Dress',     slot: 'dress',  s: [0.9, 0.8, 1, 0.9] },
+  burgundy:    { name: 'Mirchi Dress', product: 'Mirchi Dress',       slot: 'dress',  s: [0.7, 1, 0.3, 1, 1] },
+  pinkscale:   { name: 'Barbie Co-ord Set', product: 'Barbie Co-ord Set',            slot: 'dress',  s: [1, 0.8, 0.7, 0.8, 0.9] },
+  silver:      { name: 'Diana Top', product: 'Diana Top',            slot: 'top',    s: [0.8, 1, 0.8, 0.8, 1] },
+  blackcape:   { name: 'Noir Cape', product: 'Noir Cape',            slot: 'outer',  s: [0.5, 0.8, 0.7, 0.9, 0.9] },
+  embtop:      { name: 'Shanaya Set top', product: 'Shanaya Set',        slot: 'top',    s: [0.7, 0.5, 1, 0.7, 0.7] },
+  embskirt:    { name: 'Shanaya Set skirt', product: 'Shanaya Set', slot: 'bottom', s: [0.7, 0.5, 1, 0.7, 0.7] },
+  cape:        { name: 'Rosy Cape', product: 'Rosy Cape',             slot: 'outer',  s: [0.7, 0.8, 0.5, 0.9, 0.8] },
+  pearltop:    { name: 'Princess Set top', product: 'Princess Set',      slot: 'top',    s: [0.9, 0.8, 0.6, 0.9, 0.9] },
+  pearlskirt:  { name: 'Princess Set skirt', product: 'Princess Set',    slot: 'bottom', s: [0.9, 0.8, 0.5, 0.9, 0.9] },
+  cherubtop:   { name: 'Celeste Set top', product: 'Celeste Set',                  slot: 'top',    s: [0.8, 0.6, 1, 0.7, 0.7] },
+  cherubskirt: { name: 'Celeste Set skirt', product: 'Celeste Set',           slot: 'bottom', s: [0.8, 0.5, 1, 0.7, 0.7] },
+  cherubmini:  { name: 'Celeste Dress', product: 'Celeste Dress',     slot: 'dress',  s: [0.9, 0.8, 1, 0.9, 0.8] },
 }
 Object.entries(ITEMS).forEach(([id, it]) => { it.id = id })
 const LOOKS = {
@@ -619,21 +619,28 @@ render()
 {
   const ft = $('#ft'), cv = $('#fc'), cx = cv.getContext('2d'), bag = $('#zipbag'), card = $('#zbcard'), zb = bag.parentElement
   let W = 0, H = 0, dpr = 1, shells = [], mx = -999, my = -999, raf = 0, visible = false
-  const TINTS = ['#f4a8bf', '#ffd9e2', '#e9c9b8', '#fff1ea']
-  const sprite = (col) => {
-    const o = document.createElement('canvas'); o.width = o.height = 128
-    const c = o.getContext('2d'); c.scale(2, 2)
-    const g = c.createRadialGradient(32, 44, 4, 32, 32, 34)
-    g.addColorStop(0, '#fff'); g.addColorStop(1, col)
-    c.fillStyle = g; c.strokeStyle = 'rgba(120,40,70,.45)'; c.lineWidth = 1.5
-    c.beginPath(); c.moveTo(32, 56)
-    for (let i = 0; i <= 7; i++) { const a = Math.PI + (i * Math.PI) / 7, b = a + Math.PI / 14; c.quadraticCurveTo(32 + Math.cos(a) * 34, 56 + Math.sin(a) * 58, 32 + Math.cos(b + Math.PI / 14) * 26, 56 + Math.sin(b + Math.PI / 14) * 44) }
-    c.closePath(); c.fill(); c.stroke()
-    for (let i = 1; i < 7; i++) { const a = Math.PI + (i * Math.PI) / 7; c.beginPath(); c.moveTo(32, 56); c.lineTo(32 + Math.cos(a) * 28, 56 + Math.sin(a) * 44); c.stroke() }
-    c.fillStyle = 'rgba(120,40,70,.5)'; c.fillRect(27, 54, 10, 6)
-    return o
-  }
-  const sprites = TINTS.map(sprite)
+  // the logo's own shell (the --s mask), painted in the brand's colours: [light, main, edge]
+  const TINTS = [ // soft, dusty shades that sit back into the warm footer photo
+    ['#efd3d6', '#cf9ea9', '#9a6c78'], ['#f6e6df', '#dcbfb2', '#a88a7e'], ['#e6c2c4', '#bd858f', '#875863'], ['#eee0c2', '#cdb585', '#97825a'],
+    ['#d9e0d3', '#a9b7a0', '#76856f'], ['#d8dde2', '#a6b1bd', '#727d89'], ['#e2d6de', '#b7a2b2', '#836f7f'], ['#efd5c4', '#cc9f86', '#976e59'],
+  ]
+  const sprites = TINTS.map(() => document.createElement('canvas'))
+  const mark = new Image()
+  mark.onload = () => TINTS.forEach(([light, main, edge], i) => {
+    const o = sprites[i], w = 128, h = Math.round((w * mark.height) / mark.width)
+    o.width = w + 4; o.height = h + 5
+    const paint = (fill) => {
+      const l = document.createElement('canvas'); l.width = w; l.height = h
+      const c = l.getContext('2d'); c.drawImage(mark, 0, 0, w, h)
+      c.globalCompositeOperation = 'source-in'; c.fillStyle = fill(c); c.fillRect(0, 0, w, h)
+      return l
+    }
+    const c = o.getContext('2d')
+    c.drawImage(paint(() => edge), 4, 5) // a darker copy underneath keeps neighbouring shells apart
+    c.drawImage(paint((x) => { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, light); g.addColorStop(0.65, main); return g }), 0, 0)
+  })
+  const src = /url\(["']?(.*?)["']?\)/.exec(getComputedStyle(ft).getPropertyValue('--s'))
+  if (src) mark.src = src[1]
 
   function size() {
     W = ft.clientWidth; H = ft.clientHeight
@@ -644,7 +651,7 @@ render()
   }
   function spawn() {
     const n = Math.min(110, Math.round(W / 12))
-    shells = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: -Math.random() * H * 1.2, vx: 0, vy: 0, r: 22 + Math.random() * 13, a: Math.random() * 6.28, va: 0, i: i % 4 }))
+    shells = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: -Math.random() * H * 1.2, vx: 0, vy: 0, r: 22 + Math.random() * 13, a: Math.random() * 6.28, va: 0, i: i % TINTS.length }))
   }
   function step() {
     cx.clearRect(0, 0, W, H)
@@ -679,7 +686,7 @@ render()
         }
       }
     }
-    for (const s of shells) { cx.save(); cx.translate(s.x, s.y); cx.rotate(s.a); cx.drawImage(sprites[s.i], -s.r, -s.r * 1.1, s.r * 2, s.r * 2.2); cx.restore() }
+    for (const s of shells) { cx.save(); cx.translate(s.x, s.y); cx.rotate(s.a); cx.drawImage(sprites[s.i], -s.r * 1.15, -s.r, s.r * 2.3, s.r * 2); cx.restore() }
     raf = visible && !document.hidden ? requestAnimationFrame(step) : 0
   }
   const wake = () => { if (visible && !document.hidden && !raf) raf = requestAnimationFrame(step) }

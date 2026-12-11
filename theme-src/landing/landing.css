@@ -156,7 +156,7 @@ footer .p{font-size:clamp(46px,8vw,120px);margin:0;max-width:11ch}
 /* pictures for the empty panels: backstage-pass tiles, "your plans" cards, made-for-occasion panel */
 .bp .bp__t{background-position:50% 30%;filter:sepia(.14) saturate(1.05) contrast(1.04) brightness(.96)}
 .yp .yp__p--l i{background:var(--p4) 50% 20%/cover}.yp .yp__p--c i{background:var(--p5) 50% 30%/cover}.yp .yp__p--r i{background:var(--p6) 50% 25%/cover}
-.mo .mo__panel{background:linear-gradient(rgba(255,233,239,.28),rgba(255,233,239,.05)),var(--p7) 50% 30%/cover}
+.mo .mo__panel{background:linear-gradient(rgba(255,233,239,.12),rgba(255,233,239,0)),var(--p7) 50% 65%/cover}
 /* made for occasion: the heading colour flows from ink through wine and hot pink, with a white glint sweeping across */
 .mo .mo__a,.mo .mo__b{background-image:linear-gradient(100deg,#141010 0%,#141010 22%,#7a1747 38%,#e8267c 48%,#fff 53%,#e8267c 58%,#7a1747 68%,#141010 82%,#141010 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:moflow 6s ease-in-out infinite}
 .mo .mo__a,.mo .mo__b{padding:.2em .1em .22em;margin:-.2em -.1em -.22em}
@@ -421,3 +421,10 @@ footer{padding-top:var(--sp)}
 #ft#ft > div.zb{position:absolute;z-index:auto;left:clamp(145px,var(--tx,40%),calc(100% - 145px));bottom:38px;margin:0 0 0 -145px;width:290px}
 #ft #zipbag{z-index:0;animation:none;width:clamp(76px,8vw,112px);rotate:-8deg}
 #ft .zb__card{position:relative;z-index:6}
+
+/* bag drawer: pink shell badge on the Checkout button */
+#cdc{position:relative;display:flex;align-items:center;justify-content:center}
+#cdc::after{content:'';position:absolute;right:14px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#f9a8c0;box-shadow:0 0 0 2px #e9769b,0 3px 8px rgba(0,0,0,.28);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#cdc::before{content:'';position:absolute;z-index:1;right:20px;top:50%;width:18px;height:18px;margin-top:-9px;background:#fff3f7;-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#cdc:hover::after,#cdc:hover::before{transform:scale(1.14) rotate(-8deg)}
+#cd #cdc{display:flex;align-items:center;justify-content:center;line-height:1;padding:.2em 56px 0;min-height:46px;box-sizing:border-box;text-align:center}

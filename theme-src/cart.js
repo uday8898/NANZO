@@ -1,8 +1,6 @@
 import { sfx } from './sound.js'
 import { flyToBag } from './fly.js'
 
-const FREE_SHIP = 300000 // paise: keep equal to the announcement bar ("Free shipping over ₹3000") and the Shopify shipping rate
-
 let drawer
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
@@ -20,12 +18,6 @@ async function getCart() {
 function render(cart) {
   $$('[data-cart-count]').forEach((n) => (n.textContent = cart.item_count))
   $$('[data-cart-total]').forEach((n) => (n.textContent = fmt(cart.total_price, cart.currency)))
-
-  const left = Math.max(0, FREE_SHIP - cart.total_price)
-  const bar = $('[data-ship-bar]')
-  if (bar) bar.style.width = `${Math.min(100, (cart.total_price / FREE_SHIP) * 100)}%`
-  const txt = $('[data-ship-text]')
-  if (txt) txt.textContent = cart.item_count === 0 ? '' : left ? `you're ${fmt(left, cart.currency)} away from free shipping ♡` : 'free shipping unlocked ♡'
 
   const list = $('[data-cart-items]')
   if (!list) return

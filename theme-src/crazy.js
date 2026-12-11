@@ -216,6 +216,8 @@ function homeSections() {
       measure() // positions may have moved since page load
       // the shell stays put; cards slide out from behind it, one at a time
       cells.forEach((c, i) => setTimeout(() => c.classList.add('pzo'), 400 + i * 420))
+      // once the last card has landed, the shell bows out and its space closes up
+      setTimeout(() => pg.classList.add('pg--done'), 400 + Math.max(0, cells.length - 1) * 420 + 1200)
     }, 0.6)
   }
   // 8. USP: the three blocks build up
@@ -260,10 +262,6 @@ function v3Sections() {
   // 2. quote: first line + four pictures, then the second line + the other four; pictures drift as you scroll
   const nq = document.querySelector('.nq')
   if (nq) {
-    try {
-      const imgs = JSON.parse(document.getElementById('nzl-products')?.textContent || '[]').map((p) => p.image).filter(Boolean)
-      nq.querySelectorAll('.nq__t').forEach((el, i) => { if (imgs[i]) el.style.backgroundImage = `url(${imgs[i]})` })
-    } catch { /* keep the bundled pictures */ }
     let raf = 0
     const paint = () => {
       raf = 0
