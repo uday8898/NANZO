@@ -243,11 +243,19 @@
   <div style="position:relative">
     <h2 class="p">Nothing to wear? Not tonight.</h2>
     <div class="fl"><a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="#ready">Get ready</a><a href="{{ routes.root_url }}pages/our-world">Our world</a><a href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a><a href="{{ routes.root_url }}pages/policies">Policies</a></div>
+    <p class="hint">Run your hand through the shells. Someone left something.</p>
   </div>
-  <button id="zipbag" type="button" aria-label="Shake the Nanzo bag">
-    <img src="{{ 'packaging-bag.webp' | asset_url }}" width="820" height="935" loading="lazy" alt="">
-  </button>
+  <div class="zb">
+    <div class="zb__card" id="zbcard" hidden>
+      <p><b>5% off</b> your first purchase <button type="button" data-code="{{ section.settings.discount_code_first }}">{{ section.settings.discount_code_first }}</button></p>
+      <p><b>10% off</b> your second <button type="button" data-code="{{ section.settings.discount_code }}">{{ section.settings.discount_code }}</button></p>
+    </div>
+    <button id="zipbag" type="button" aria-label="Open the Nanzo bag for your discount codes" aria-expanded="false" aria-controls="zbcard">
+      <img src="{{ 'packaging-bag.webp' | asset_url }}" width="820" height="935" loading="lazy" alt="">
+    </button>
+  </div>
   <div class="lg fo" role="img" aria-label="Nanzo"></div>
+  <canvas id="fc" aria-hidden="true"></canvas>
 </footer>
 
 <div id="wp" hidden role="dialog" aria-modal="true" aria-label="After Hours world">

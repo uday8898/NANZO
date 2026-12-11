@@ -406,9 +406,18 @@ footer{padding-top:var(--sp)}
 
 
 /* the zip bag in the footer: floats gently, jumps and wiggles on click */
-#ft #zipbag{position:relative;z-index:2;align-self:center;width:clamp(130px,17vw,240px);margin:4vh 0;padding:0;border:0;background:none;cursor:pointer;animation:bagfloat 5s ease-in-out infinite}
+#ft #zipbag{position:relative;z-index:2;align-self:center;width:clamp(90px,10vw,140px);margin:0;padding:0;border:0;background:none;cursor:pointer;animation:bagfloat 5s ease-in-out infinite}
 #ft #zipbag img{display:block;width:100%;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
 #ft #zipbag.go img{animation:baghop 1.1s cubic-bezier(.3,.7,.4,1)}
 @keyframes bagfloat{50%{translate:0 -10px;rotate:2deg}}
 @keyframes baghop{12%{transform:scale(1.08,.9)}34%{transform:translateY(-70px) rotate(-12deg)}52%{transform:translateY(0) scale(1.06,.94) rotate(9deg)}68%{transform:translateY(-18px) rotate(-6deg)}84%{transform:rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){#ft #zipbag,#ft #zipbag.go img{animation:none}}
+#ft .zb{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;align-self:center;margin:4vh 0}
+#ft .zb__card{background:var(--cream);color:var(--ink);border-radius:16px;padding:14px 20px;text-align:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.5)}
+#ft .zb__card[hidden]{display:none}
+#ft .zb__card p{margin:6px 0}
+#ft .zb__card button{font:inherit;font-weight:600;letter-spacing:.08em;margin-left:8px;padding:4px 12px;border:1px dashed currentColor;border-radius:8px;background:none;color:inherit;cursor:pointer}
+/* the bag lies buried in the shells; the codes card opens above them */
+#ft#ft > div.zb{position:absolute;z-index:auto;left:clamp(145px,var(--tx,40%),calc(100% - 145px));bottom:38px;margin:0 0 0 -145px;width:290px}
+#ft #zipbag{z-index:0;animation:none;width:clamp(76px,8vw,112px);rotate:-8deg}
+#ft .zb__card{position:relative;z-index:6}

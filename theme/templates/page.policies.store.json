@@ -1,4 +1,13 @@
 {
-  "sections": { "main": { "type": "policies", "settings": {} } },
-  "order": ["main"]
+  "sections": {
+    "main": {
+      "type": "policies",
+      "settings": {
+        "email": "nandini@nanzo.co.in"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
 }

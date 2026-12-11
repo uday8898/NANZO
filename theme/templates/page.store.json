@@ -6,7 +6,9 @@
     },
     "policies": {
       "type": "policies",
-      "settings": {}
+      "settings": {
+        "email": "nandini@nanzo.co.in"
+      }
     }
   },
   "order": [
