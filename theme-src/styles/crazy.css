@@ -899,3 +899,9 @@ body.theme-store .pdp__tagline+.pdp__desc.rte{margin-top:20px}
 /* hero cover video (replaces the photo slideshow) */
 .hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.hero .hv{display:none}}
+
+/* show the shoot photos whole: these frames take the photos' own 2:3 shape */
+.yp .yp__p i{aspect-ratio:2/3;background-position:center}
+.yp__row{max-width:max(320px,min(1200px,130svh));margin-inline:auto}
+body .gs__ph{aspect-ratio:2/3!important;background-position:center}
+@media (max-width:760px){.yp__row{padding-inline:14px;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.yp__p figcaption{font-size:24px!important;white-space:nowrap}}
