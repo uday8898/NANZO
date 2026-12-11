@@ -65,7 +65,7 @@
 </nav>
 
 <header class="hero" id="top">
-  {%- if section.settings.hero_photo == blank -%}<div class="hs" aria-hidden="true"><i></i><i></i><i></i></div>{%- endif -%}
+  {%- if section.settings.hero_photo == blank -%}<video class="hv" src="{{ 'hero-video.mp4' | asset_url }}" poster="{{ 'hero-bg.webp' | asset_url }}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>{%- endif -%}
   <div class="fresco" aria-hidden="true"><i class="spark"></i></div>
   <div class="moon"></div>
   {%- comment -%} 3D hero: a swinging shell and three floating arch cards that follow the pointer (the fresco above is hidden by CSS) {%- endcomment -%}

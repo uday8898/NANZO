@@ -890,3 +890,12 @@ body.theme-store .pdp__tagline+.pdp__desc.rte{margin-top:20px}
 @media (min-width:901px){
   .pdp__thumb{flex:0 1 auto;min-height:72px}
 }
+
+/* filter chips sit above the floating pearl decorations */
+.coll__types{position:relative;z-index:1}
+.coll__types .chip{background-color:var(--paper)}
+.coll__types .chip.is-on{background-color:var(--brown)}
+
+/* hero cover video (replaces the photo slideshow) */
+.hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hero .hv{display:none}}
