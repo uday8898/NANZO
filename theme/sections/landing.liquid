@@ -96,8 +96,8 @@
 {%- comment -%} 2. "nothing to wear" quote: the first line arrives with four pictures, the second with the other four {%- endcomment -%}
 <section class="nq" id="quote">
   <div class="nq__stick">
-    <i class="nq__t nt1" style="--sp:-24"></i><i class="nq__t nt2" style="--sp:24"></i><i class="nq__t nt3" style="--sp:24"></i><i class="nq__t nt4" style="--sp:-24"></i>
-    <i class="nq__t nt5" style="--sp:24"></i><i class="nq__t nt6" style="--sp:-24"></i>
+    <a class="nq__t nt1" style="--sp:-24" href="{{ all_products['diana-top'].url | default: routes.all_products_collection_url }}" aria-label="Shop the Diana Top"></a><a class="nq__t nt2" style="--sp:24" href="{{ all_products['shanaya-set'].url | default: routes.all_products_collection_url }}" aria-label="Shop the Shanaya Set"></a><a class="nq__t nt3" style="--sp:24" href="{{ all_products['mirchi-dress'].url | default: routes.all_products_collection_url }}" aria-label="Shop the Mirchi Dress"></a><a class="nq__t nt4" style="--sp:-24" href="{{ all_products['princess-set'].url | default: routes.all_products_collection_url }}" aria-label="Shop the Princess Set"></a>
+    <a class="nq__t nt5" style="--sp:24" href="{{ all_products['celeste-set'].url | default: routes.all_products_collection_url }}" aria-label="Shop the Celeste Set"></a><a class="nq__t nt6" style="--sp:-24" href="{{ all_products['noir-cape'].url | default: routes.all_products_collection_url }}" aria-label="Shop the Noir Cape"></a>
     <div class="nq__txt">
       <span class="nq__m" aria-hidden="true">“</span>
       <p class="nq__a">Nothing to wear? Yeah, we’ve been there.</p>
@@ -251,6 +251,7 @@
     <h2 class="p">Nothing to wear? Not tonight.</h2>
     <div class="fl"><a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="#ready">Get ready</a><a href="{{ routes.root_url }}pages/our-world">Our world</a><a href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a><a href="{{ routes.root_url }}pages/policies">Policies</a></div>
     <p class="hint">Run your hand through the shells. Someone left something.</p>
+    <p class="hint hint--go"><b>Psst.</b> A little bag is hiding in the shells. Swipe through them, find it and tap it to reveal your discount codes.</p>
   </div>
   <div class="zb">
     <div class="zb__card" id="zbcard" hidden>
