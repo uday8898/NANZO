@@ -264,7 +264,7 @@ footer a.ftr__ig{display:inline-flex;align-items:center;gap:10px;line-height:1}f
 .card__sizes button:hover{background:#25140a;color:#fbf4ef}
 .card__sizes button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
 
-footer.ftr{background:linear-gradient(rgba(36,22,14,.82),rgba(36,22,14,.9)),var(--ftbg) center/cover,var(--cocoa)}
-footer.ftr .ftr__head{margin:0 0 clamp(30px,5vw,56px);max-width:11ch;font-family:var(--display);font-weight:400;font-size:clamp(44px,7vw,100px);line-height:1.15;color:var(--cream)}
+footer.ftr{background:linear-gradient(rgba(36,22,14,.62),rgba(36,22,14,.78)),var(--ftbg) center/cover,var(--cocoa)}
+footer.ftr .ftr__head{margin:0 0 clamp(30px,5vw,56px);max-width:12ch;font-family:var(--display);font-weight:400;font-size:clamp(44px,7vw,100px);line-height:1.9;word-spacing:.2em;color:var(--cream)}
 
 .pdp__thumb--ph{display:none!important}
