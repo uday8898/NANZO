@@ -1,35 +1,6 @@
-<footer class="ftr" style="--ftbg:url('{{ 'footer-bg.webp' | asset_url }}')">
-  <div class="ftr__inner">
-    <h2 class="ftr__head">Nothing to wear? Not tonight.</h2>
-    <div class="ftr__cols">
-      <div>
-        <h3>{{ section.settings.heading }}</h3>
-        <p>{{ section.settings.text }}</p>
-        <p class="ftr__offer">Enjoy 5% off your first purchase &amp; 10% off your second.</p>
-      </div>
-      <nav aria-label="Footer">
-        <h3>help</h3>
-        <a href="{{ routes.all_products_collection_url }}">shop all</a>
-        <a href="{{ routes.collections_url }}/after-hours">after hours</a>
-        <a href="{{ routes.root_url }}pages/our-world">our world</a>
-        <a href="{{ routes.root_url }}pages/policies">policies</a>
-        <a href="{{ routes.root_url }}pages/policies#returns">returns and exchanges</a>
-        <a href="{{ routes.root_url }}pages/policies#shipping">shipping</a>
-      </nav>
-      <div>
-        <h3>contact us</h3>
-        <a href="mailto:nandini@nanzo.co.in">nandini@nanzo.co.in</a>
-        <h3>follow</h3>
-        {%- assign ig = settings.social_instagram | default: 'https://www.instagram.com/__.nanzo.__' -%}
-        <a class="ftr__ig" href="{{ ig }}" target="_blank" rel="noopener" aria-label="Nanzo on Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>instagram</span></a>
-        {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">tiktok</a>{%- endif -%}
-        {%- if settings.social_pinterest != blank -%}<a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener">pinterest</a>{%- endif -%}
-      </div>
-    </div>
-    <i class="ftr__word lg" style="--src:url('{{ 'logo-horizontal.png' | asset_url }}');--c:var(--pink)" role="img" aria-label="{{ shop.name }}"></i>
-    <p class="ftr__fine">© {{ 'now' | date: '%Y' }} {{ shop.name }} · made with ♡</p>
-  </div>
-</footer>
+<style>:root{--s:url('{{ 'landing-shell.png' | asset_url }}');--img-ft:url('{{ 'footer-bg.webp' | asset_url }}')}#ft .lg.fo{--m:url('{{ 'logo-horizontal.png' | asset_url }}')}</style>
+{%- assign ig = settings.social_instagram | default: 'https://www.instagram.com/__.nanzo.__' -%}
+{% render 'shell-footer', code_first: 'NANZO5', code_second: 'NANZO10', ig: ig %}
 
 {% schema %}
 {

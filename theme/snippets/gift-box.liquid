@@ -1,0 +1,61 @@
+{%- comment -%} Floating gift box on every page: explains the hidden-bag coupon game in the footer (#ft). {%- endcomment -%}
+<div class="gbx" id="gbx">
+  <div class="gbx__card" id="gbxcard" role="dialog" aria-label="The coupon game" hidden>
+    <button type="button" class="gbx__x" aria-label="Close">&times;</button>
+    <p class="gbx__t">Psst, there’s a treat for you</p>
+    <ol>
+      <li><b>Dive</b> into the shells at the very bottom</li>
+      <li><b>Swipe</b> them around to find the little bag</li>
+      <li><b>Tap</b> it for 5% off your first order and 10% off your second</li>
+    </ol>
+    <button type="button" class="gbx__go">Take me to the shells &darr;</button>
+  </div>
+  <button type="button" class="gbx__btn" aria-expanded="false" aria-controls="gbxcard" aria-label="Open the gift: play the coupon game">
+    <span class="gbx__tag">a gift for you</span>
+    <svg viewBox="0 0 64 70" width="62" height="68" aria-hidden="true">
+      <g class="gbx__pop" fill="#fcb1c5"><circle cx="14" cy="24" r="3"/><circle cx="32" cy="16" r="4" fill="#d8cc7a"/><circle cx="50" cy="24" r="3"/></g>
+      <rect x="10" y="34" width="44" height="32" rx="5" fill="#f59cbb"/><rect x="28" y="34" width="8" height="32" fill="#fff6ec"/>
+      <g class="gbx__lid"><rect x="6" y="25" width="52" height="12" rx="4" fill="#fcb1c5"/><rect x="28" y="25" width="8" height="12" fill="#fff6ec"/>
+        <path d="M32 25C22 8 8 16 18 23q5 3 14 2zm0 0C42 8 56 16 46 23q-5 3-14 2z" fill="#fff6ec" stroke="#4b2e1b" stroke-width="1.5"/></g>
+    </svg>
+  </button>
+</div>
+<style>
+  .gbx{position:fixed;left:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:45;font:400 15px/1.45 'Jost',sans-serif}
+  body.theme-landing:not(.go) .gbx{display:none}
+  .gbx__btn{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 8px 10px rgba(75,46,27,.35))}
+  .gbx__btn svg{display:block;overflow:visible;transform-origin:50% 100%;animation:gbxshake 4s ease-in-out infinite}
+  .gbx__lid,.gbx__pop{transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .4s;transform-origin:32px 36px}
+  .gbx__pop{opacity:0;transform:translateY(16px)}
+  .gbx.is-open .gbx__lid{transform:translate(-6px,-18px) rotate(-18deg)}
+  .gbx.is-open .gbx__pop{opacity:1;transform:translateY(-6px)}
+  .gbx.is-open svg{animation:none}
+  .gbx__tag{position:absolute;left:56px;top:50%;white-space:nowrap;background:#fffaf0;color:#4b2e1b;border-radius:99px;padding:4px 12px;font-size:13px;box-shadow:0 4px 12px rgba(75,46,27,.2);animation:gbxtag 8s ease forwards}
+  .gbx__card{position:absolute;left:0;bottom:calc(100% + 22px);width:min(290px,calc(100vw - 28px));box-sizing:border-box;background:#fffaf0;color:#4b2e1b;border:2px dashed #f59cbb;border-radius:22px;padding:18px 18px 16px;box-shadow:0 18px 40px rgba(75,46,27,.3);animation:gbxin .45s cubic-bezier(.3,1.5,.5,1);text-align:left}
+  .gbx__card[hidden]{display:none}
+  .gbx__t{margin:0 24px 10px 0;font:400 22px/1.4 'Blore',serif}
+  .gbx__card ol{margin:0 0 14px;padding-left:20px}
+  .gbx__card li{margin:4px 0}
+  .gbx__x{position:absolute;right:10px;top:8px;border:0;background:none;color:inherit;font-size:24px;cursor:pointer}
+  .gbx__go{width:100%;border:0;border-radius:99px;padding:11px;background:#4b2e1b;color:#fffaf0;font:500 15px 'Jost',sans-serif;cursor:pointer}
+  @keyframes gbxshake{0%,70%,100%{transform:none}74%{transform:rotate(-12deg)}78%{transform:rotate(10deg)}82%{transform:translateY(-9px) rotate(-6deg)}86%{transform:scale(1.08,.92)}}
+  @keyframes gbxtag{0%,10%{opacity:0;translate:-8px -50%}16%,80%{opacity:1;translate:0 -50%}100%{opacity:0;translate:0 -50%;visibility:hidden}}
+  @keyframes gbxin{from{opacity:0;transform:translateY(20px) scale(.8)}}
+  @media(prefers-reduced-motion:reduce){.gbx__btn svg,.gbx__card{animation:none}}
+</style>
+<script>
+  (function(){
+    var g=document.getElementById('gbx'),b=g.querySelector('.gbx__btn'),c=document.getElementById('gbxcard');
+    function set(o){c.hidden=!o;g.classList.toggle('is-open',o);b.setAttribute('aria-expanded',o)}
+    b.addEventListener('click',function(){set(c.hidden)});
+    g.querySelector('.gbx__x').addEventListener('click',function(){set(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+    document.addEventListener('click',function(e){if(!g.contains(e.target))set(false)});
+    g.querySelector('.gbx__go').addEventListener('click',function(){
+      set(false);var f=document.getElementById('ft');if(!f)return;
+      /* the page above can still grow while we travel, so aim twice */
+      f.scrollIntoView({behavior:'smooth',block:'end'});setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'end'})},1100)});
+    /* out of the way once the game itself is on screen */
+    addEventListener('load',function(){var f=document.getElementById('ft');if(f&&'IntersectionObserver'in window)new IntersectionObserver(function(e){g.style.display=e[0].isIntersecting?'none':'';},{threshold:.5}).observe(f)});
+  })();
+</script>

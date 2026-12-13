@@ -853,7 +853,7 @@ body.theme-store .pdp__tagline+.pdp__desc.rte{margin-top:20px}
 .drop .pg{--sh:clamp(130px,34vw,220px);padding-top:calc(var(--sh) + 12px)}
 .drop .pg .pg-shell{top:0;left:50%;width:var(--sh);margin:0 0 0 calc(var(--sh)/-2);z-index:30}
 .drop .pg .pz{z-index:1}
-.drop .pg .pz.pzs{transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.drop .pg .pz.pzs{transition:transform .65s cubic-bezier(.22,1,.36,1)}
 .drop .pg .pz.pzs:not(.pzo){transform:translate(var(--cx,0px),var(--cy,0px)) scale(.3)!important;opacity:1;visibility:hidden}
 
 /* backstage pass: twelve different shoot photos, one shape, one warm grade */
@@ -925,7 +925,7 @@ body .gs__ph{aspect-ratio:2/3!important;background-position:center}
 .nq .nq__b{font-size:clamp(16px,min(1.9vw,3vh),28px)!important}
 
 /* After Hours: the shell leaves once every card is out */
-.drop .pg{transition:padding-top .9s cubic-bezier(.6,0,.2,1) .35s}
+.drop .pg{transition:padding-top .5s cubic-bezier(.6,0,.2,1) .1s}
 .drop .pg .pg-shell{transition:opacity .6s,transform .7s cubic-bezier(.5,-.4,.7,.4),visibility 0s .7s}
 .drop .pg.pg--done{padding-top:0}
 .drop .pg.pg--done .pg-shell{opacity:0!important;transform:translateY(-30px) scale(.2) rotate(-25deg)!important;visibility:hidden;animation:none!important}
@@ -960,3 +960,19 @@ body #reviews .jm-button.jm-button--primary,body .jm-button.jm-button--primary{b
 #reviews .jm-review-widget-minimal-header,#reviews .jm-review-widget__header .jm-stack{align-items:center!important;text-align:center!important}#reviews .jm-cluster:has(>.jm-stack){justify-content:center!important}
 body #reviews .jm-review-widget__header .jm-cluster{justify-content:center!important}
 body #reviews .jm-review-widget__header .jm-cluster>.jm-stack:first-child{flex:1 1 100%!important;max-width:100%!important}body #reviews .jm-review-widget-minimal-header__title{max-width:none!important}
+.fd__ph{background-position:50% 35%!important}
+/* tighter join between "Wear the whole night" and "Get ready with" */
+body .drop .stk{padding-bottom:0!important}
+body #fb2{padding-bottom:16px!important}
+body #ready{padding-top:32px!important}
+#fb2 #all{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:46px}
+@media(max-width:760px){body .fd .fd__ph{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1.12!important}}
+/* founder portrait is 2:3: the frame matches it so nothing is cropped */
+body .fd .fd__in .fd__ph{aspect-ratio:2/3!important;height:auto!important;min-height:0!important;max-height:none!important;align-self:start!important;background-size:cover!important;background-position:center!important}
+body .fd .fd__in .fd__ph{border-radius:clamp(40px,7vw,110px)!important}
+/* tighter spacing around Customer Reviews */
+body .pdp__reviews{margin-top:0}
+body #reviews .jm-review-widget{padding-top:8px!important;padding-bottom:16px!important}
+body #reviews .jm-review-widget__header,body #reviews .jm-review-widget__header .jm-cluster,body #reviews .jm-review-widget__header-and-body{gap:8px!important}
+body #reviews .jm-no-reviews-state{margin-top:0!important}
+body #reviews .jm-no-reviews-state__action-buttons{margin-top:10px!important}

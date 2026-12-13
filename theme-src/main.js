@@ -1,5 +1,6 @@
 import './styles/theme.css'
 import './styles/store.css'
+import './styles/footer-shells.css'
 import './styles/crazy.css'
 import { initSmooth } from './smooth.js'
 import { initSound } from './sound.js'
@@ -9,6 +10,7 @@ import { initCart } from './cart.js'
 import { initProduct } from './product.js'
 import { initRibbon } from './ribbon.js'
 import { initCrazy } from './crazy.js'
+import { initShellFooter } from './footer-shells.js'
 
 function boot() {
   initSmooth()
@@ -25,3 +27,4 @@ function boot() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot)
 else boot()
+initShellFooter()

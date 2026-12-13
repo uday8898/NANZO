@@ -1,0 +1,22 @@
+{%- comment -%} The one footer for every page. Behaviour: theme-src/footer-shells.js {%- endcomment -%}
+<footer id="ft">
+  <div class="ft-img" aria-hidden="true"></div>
+  <div style="position:relative">
+    <h2 class="p">Nothing to wear? Not tonight.</h2>
+    <div class="fl"><a href="{{ routes.root_url }}#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="{{ routes.root_url }}#ready">Get ready</a><a href="{{ routes.root_url }}pages/our-world">Our world</a><a href="{{ ig }}" target="_blank" rel="noopener">Instagram</a><a href="{{ routes.root_url }}pages/policies">Policies</a></div>
+    <p class="ft-mail">Contact us: <a href="mailto:nandini@nanzo.co.in">nandini@nanzo.co.in</a></p>
+    <p class="hint">Run your hand through the shells. Someone left something.</p>
+    <p class="hint hint--go"><b>Psst.</b> A little bag is hiding in the shells. Swipe through them, find it and tap it to reveal your discount codes.</p>
+  </div>
+  <div class="zb">
+    <div class="zb__card" id="zbcard" hidden>
+      <p><b>5% off</b> your first purchase <button type="button" data-code="{{ code_first }}">{{ code_first }}</button></p>
+      <p><b>10% off</b> your second <button type="button" data-code="{{ code_second }}">{{ code_second }}</button></p>
+    </div>
+    <button id="zipbag" type="button" aria-label="Open the Nanzo bag for your discount codes" aria-expanded="false" aria-controls="zbcard">
+      <img src="{{ 'packaging-bag.webp' | asset_url }}" width="820" height="935" loading="lazy" alt="">
+    </button>
+  </div>
+  <div class="lg fo" role="img" aria-label="Nanzo"></div>
+  <canvas id="fc" aria-hidden="true"></canvas>
+</footer>

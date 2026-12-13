@@ -215,9 +215,9 @@ function homeSections() {
       started = true
       measure() // positions may have moved since page load
       // the shell stays put; cards slide out from behind it, one at a time
-      cells.forEach((c, i) => setTimeout(() => c.classList.add('pzo'), 400 + i * 420))
+      cells.forEach((c, i) => setTimeout(() => c.classList.add('pzo'), 100 + i * 110))
       // once the last card has landed, the shell bows out and its space closes up
-      setTimeout(() => pg.classList.add('pg--done'), 400 + Math.max(0, cells.length - 1) * 420 + 1200)
+      setTimeout(() => pg.classList.add('pg--done'), 100 + Math.max(0, cells.length - 1) * 110 + 650)
     }, 0.6)
   }
   // 8. USP: the three blocks build up

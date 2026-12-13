@@ -67,7 +67,7 @@
   <a href="#top" aria-label="Nanzo" class="lg"></a>
   <span>
     <a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="{{ routes.root_url }}pages/our-world">Our world</a>
-    <button type="button" class="bagl" id="bag" aria-haspopup="dialog">Bag (<span id="bagn">0</span>)</button>
+    <button type="button" class="bagl" id="bag" aria-haspopup="dialog">Bag (<span id="bagn">0</span>)</button>{% render 'mobile-menu' %}
   </span>
 </nav>
 
@@ -90,6 +90,7 @@
   </div>
 </header>
 <div class="mq2" aria-hidden="true"><div>{% for i in (1..14) %}<span>After Hours</span><b>✦</b><span>Drop 001</span><b>✦</b>{% endfor %}</div></div>
+<p style="margin:0;padding:10px 4vw;text-align:center;background:#4b2e1b;color:#fffaf0;font:400 15px/1.4 var(--sans)">Tried, tested and loved by 1,099+ girlies all over India</p>
 
 <div class="mq p legacy" aria-hidden="true"><div id="mq"></div></div>
 
@@ -110,7 +111,7 @@
 <section class="drop" id="drop"><div class="stk">
   <div class="dh2"><h2 class="p">After Hours</h2><div class="dhr"><p>Drop 01. Nine pieces, each with its own packaging and a little something to keep. When they’re gone, they’re gone.</p><a class="all-link" href="{{ routes.all_products_collection_url }}">Shop all pieces &rarr;</a></div></div>
   <div class="pg" id="pg"></div>
-  <div class="fb2" id="fb2"><span class="p">Wear the whole night.</span><button class="atc" id="all" type="button">Add all to cart</button></div>
+  <div class="fb2" id="fb2"><span class="p">Wear the whole night.</span><a class="atc" id="all" href="{{ routes.all_products_collection_url }}">Shop all</a></div>
 </div></section>
 
 <section class="gr" id="ready">
@@ -141,7 +142,7 @@
 <section class="fd" id="about">
   <h2 class="fd__h rv">Meet the founder</h2>
   <div class="fd__in">
-    <div class="fd__ph rv"{% if section.settings.founder_photo != blank %} style="background-image:url('{{ section.settings.founder_photo | image_url: width: 1200 }}')"{% endif %}></div>
+    <div class="fd__ph rv" role="img" aria-label="{{ section.settings.founder_name | default: 'Nandini' | escape }}, founder of Nanzo" style="background-image:url('{% if section.settings.founder_photo != blank %}{{ section.settings.founder_photo | image_url: width: 1200 }}{% else %}{{ 'founder.webp' | asset_url }}{% endif %}')"></div>
     <div class="fd__txt">
       <p class="fd__hi w rv">Hi, I’m {{ section.settings.founder_name | default: 'Nandini' }}.</p>
       {%- if section.settings.founder_story != blank -%}
@@ -245,27 +246,7 @@
   <button class="bx" id="bx" type="button" data-cur="open" aria-label="Open the box" aria-pressed="false"><span class="bd"><span class="sh2"></span></span><span class="in"><span class="cl"></span><span class="nt2 i6"></span></span><span class="lid"></span></button>
 </section>
 
-<footer id="ft">
-  <div class="ft-img" aria-hidden="true"></div>
-  <div style="position:relative">
-    <h2 class="p">Nothing to wear? Not tonight.</h2>
-    <div class="fl"><a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="#ready">Get ready</a><a href="{{ routes.root_url }}pages/our-world">Our world</a><a href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a><a href="{{ routes.root_url }}pages/policies">Policies</a></div>
-    <p class="ft-mail">Contact us: <a href="mailto:nandini@nanzo.co.in">nandini@nanzo.co.in</a></p>
-    <p class="hint">Run your hand through the shells. Someone left something.</p>
-    <p class="hint hint--go"><b>Psst.</b> A little bag is hiding in the shells. Swipe through them, find it and tap it to reveal your discount codes.</p>
-  </div>
-  <div class="zb">
-    <div class="zb__card" id="zbcard" hidden>
-      <p><b>5% off</b> your first purchase <button type="button" data-code="{{ section.settings.discount_code_first }}">{{ section.settings.discount_code_first }}</button></p>
-      <p><b>10% off</b> your second <button type="button" data-code="{{ section.settings.discount_code }}">{{ section.settings.discount_code }}</button></p>
-    </div>
-    <button id="zipbag" type="button" aria-label="Open the Nanzo bag for your discount codes" aria-expanded="false" aria-controls="zbcard">
-      <img src="{{ 'packaging-bag.webp' | asset_url }}" width="820" height="935" loading="lazy" alt="">
-    </button>
-  </div>
-  <div class="lg fo" role="img" aria-label="Nanzo"></div>
-  <canvas id="fc" aria-hidden="true"></canvas>
-</footer>
+{% render 'shell-footer', code_first: section.settings.discount_code_first, code_second: section.settings.discount_code, ig: instagram %}
 
 <div id="wp" hidden role="dialog" aria-modal="true" aria-label="After Hours world">
   <button class="wx" id="wx" type="button">Back to Nanzo</button>

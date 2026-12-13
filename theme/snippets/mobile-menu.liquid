@@ -1,0 +1,32 @@
+{%- comment -%} Hamburger menu, phones only. {% render 'mobile-menu' %} inside a header. {%- endcomment -%}
+<details class="mm">
+  <summary aria-label="Menu"><i></i></summary>
+  <div class="mm__panel">
+    <a href="{{ routes.root_url }}">Home</a>
+    <a href="{{ routes.all_products_collection_url }}">Shop all</a>
+    <a href="{% if template.name == 'index' %}#drop{% else %}{{ routes.collections_url }}/after-hours{% endif %}">After Hours</a>
+    <a href="{{ routes.root_url }}pages/our-world">Our world</a>
+  </div>
+</details>
+<style>
+  .mm{display:none}
+  @media (max-width:760px){
+    .mm{display:block;margin-left:14px}
+    .mm summary{list-style:none;cursor:pointer;width:40px;height:40px;display:grid;place-items:center}
+    .mm summary::-webkit-details-marker{display:none}
+    .mm i,.mm i::before,.mm i::after{display:block;width:22px;height:2px;border-radius:2px;background:currentColor}
+    .mm i{position:relative}.mm i::before,.mm i::after{content:'';position:absolute;left:0}
+    .mm i::before{top:-7px}.mm i::after{top:7px}
+    .mm[open] i{background:transparent}
+    .mm[open] i::before{top:0;background:var(--mm-ink,#4b2e1b);transform:rotate(45deg)}
+    .mm[open] i::after{top:0;background:var(--mm-ink,#4b2e1b);transform:rotate(-45deg)}
+    .mm[open] summary{background:#fffaf0;border-radius:50%}
+    .mm__panel{position:absolute;left:0;right:0;top:100%;z-index:80;background:#fffaf0;box-shadow:0 18px 30px rgba(75,46,27,.18);padding:6px 6vw 14px;text-align:left}
+    .mm .mm__panel a{display:block!important;margin:0!important;padding:14px 0!important;font-size:19px!important;color:#4b2e1b!important;text-decoration:none;border:0;border-bottom:1px solid rgba(75,46,27,.12)}
+    .mm .mm__panel a:last-child{border-bottom:0}
+    .shdr__inner{position:relative}
+  }
+</style>
+<script>
+  if(!window.nzMm){window.nzMm=1;document.addEventListener('click',function(e){document.querySelectorAll('.mm[open]').forEach(function(m){if(!m.contains(e.target)||e.target.closest('a'))m.removeAttribute('open')})})}
+</script>

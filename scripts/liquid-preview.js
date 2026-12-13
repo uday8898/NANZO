@@ -165,7 +165,8 @@ export function createRenderer({ assetUrl, store = false }) {
       const src = read('sections', `${type}.liquid`)
       const schema = schemaOf(src)
       const blockDefs = Object.fromEntries((schema.blocks || []).map((b) => [b.type, defaults(b.settings)]))
-      const blocks = (over.block_order || Object.keys(over.blocks || {})).map((bid) => {
+      // app blocks (shopify://apps/...) only exist on Shopify, so the local preview leaves them out
+      const blocks = (over.block_order || Object.keys(over.blocks || {})).filter((bid) => !String(over.blocks[bid].type).startsWith('shopify://')).map((bid) => {
         const b = over.blocks[bid]
         return { id: bid, type: b.type, settings: { ...blockDefs[b.type], ...b.settings }, shopify_attributes: '' }
       })
@@ -209,7 +210,9 @@ export function createRenderer({ assetUrl, store = false }) {
       const parts = []
       for (const id of tpl.order) parts.push(await renderSection(tpl.sections[id].type, id, tpl.sections[id], scope))
       const layout = tpl.layout || (name === 'password' ? 'password' : 'theme')
-      return engine.parseAndRender(read('layout', `${layout}.liquid`), { ...globals(), ...scope, content_for_layout: parts.join('\n') })
+      const all = { ...globals(), ...scope, content_for_layout: parts.join('\n') }
+      // Shopify lets rendered snippets see product and template; liquidjs needs them passed as globals
+      return engine.parseAndRender(read('layout', `${layout}.liquid`), all, { globals: all })
     }
 
   return { renderPage }
