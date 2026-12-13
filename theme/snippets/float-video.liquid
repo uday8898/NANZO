@@ -1,0 +1,41 @@
+{%- comment -%}
+  Floating review video, product pages only. Each product has its own:
+  product in admin → Metafields → Review video. Without one, a placeholder shows.
+{%- endcomment -%}
+{%- if settings.float_video_on and product and template.name == 'product' -%}
+  {%- assign fv = product.metafields.custom.review_video.value -%}
+  <aside class="nzfv" data-fv data-fv-k="{{ product.handle }}" aria-label="Review video" hidden>
+    <button type="button" class="nzfv__x" data-fv-x aria-label="Close video">✕</button>
+    {%- if fv != blank -%}
+      {{ fv | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', class: 'nzfv__v' }}
+      <button type="button" class="nzfv__s" data-fv-s aria-label="Turn sound on">🔇</button>
+    {%- else -%}
+      <div class="nzfv__ph"><span>▶</span>Review video<br>coming soon</div>
+    {%- endif -%}
+    {%- if settings.float_video_caption != blank -%}<p class="nzfv__c">{{ settings.float_video_caption | escape }}</p>{%- endif -%}
+  </aside>
+  <style>
+    .nzfv{position:fixed;right:14px;bottom:14px;z-index:60;width:clamp(120px,16vw,190px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#4b2e1b;border:2px solid #fff7ee;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+    .nzfv[hidden]{display:none}
+    .nzfv__v{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+    .nzfv__ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;color:#fff7ee;text-align:center;font-size:14px}
+    .nzfv__ph span{width:44px;height:44px;border-radius:50%;background:#f9a8c0;color:#4b2e1b;display:grid;place-items:center}
+    .nzfv__x,.nzfv__s{position:absolute;z-index:1;width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:13px;line-height:1}
+    .nzfv__x{top:6px;right:6px}.nzfv__s{left:6px;bottom:6px}
+    .nzfv__c{position:absolute;left:0;right:0;bottom:0;margin:0;padding:20px 8px 8px 42px;color:#fff;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+  </style>
+  <script>
+    (function(){
+      var el=document.querySelector('[data-fv]'); if(!el) return;
+      var s; try{s=window.sessionStorage}catch(e){}
+      var ck='nzfv_closed_'+el.getAttribute('data-fv-k');
+      if(s&&s.getItem(ck)) return;
+      el.hidden=false;
+      var v=el.querySelector('video'), sb=el.querySelector('[data-fv-s]');
+      if(v){v.muted=true; var p=v.play(); p&&p.catch(function(){});
+        var toggle=function(){v.muted=!v.muted; sb.textContent=v.muted?'🔇':'🔊'; sb.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off'); v.play()};
+        sb.addEventListener('click',toggle); v.addEventListener('click',toggle)}
+      el.querySelector('[data-fv-x]').addEventListener('click',function(){s&&s.setItem(ck,'1'); v&&v.pause(); el.hidden=true});
+    })();
+  </script>
+{%- endif -%}

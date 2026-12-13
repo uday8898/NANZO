@@ -951,3 +951,12 @@ body footer.ftr .ftr__head{line-height:2!important}
 body footer.ftr .ftr__head{line-height:2.5!important;margin-bottom:clamp(40px,6vw,70px)}
 body #ft#ft h2,body #ft#ft h2.p{line-height:2.5!important}
 @media(max-width:760px){body #ft#ft h2,body #ft#ft h2.p{line-height:2.6!important}}
+#ft .ft-mail{margin:16px 0 0;color:var(--cream)}#ft .ft-mail a{color:inherit;text-decoration:underline;text-underline-offset:4px}footer.ftr a[href^="mailto:"]{display:block;margin-bottom:22px;text-transform:none}
+.pdp__reviews{max-width:1100px;margin:clamp(40px,6vw,80px) auto 0;padding:0 20px}
+/* Judge.me reviews in the theme's look */
+#reviews .jm-review-widget{max-width:900px;margin:0 auto;font-family:var(--body,'Jost',sans-serif);color:#4b2e1b}
+#reviews .jm-review-widget-minimal-header__title{width:100%;text-align:center;font-family:var(--display,serif)!important;font-weight:400!important;font-size:clamp(34px,5vw,56px)!important;line-height:1.4!important;color:#4b2e1b!important}
+body #reviews .jm-button.jm-button--primary,body .jm-button.jm-button--primary{border:0!important;border-radius:99px!important;padding:13px 32px!important;color:#fff7ee!important;background:linear-gradient(#6a4529,#4b2e1b 55%,#3a2213)!important;box-shadow:0 4px 0 #24140a!important}
+#reviews .jm-review-widget-minimal-header,#reviews .jm-review-widget__header .jm-stack{align-items:center!important;text-align:center!important}#reviews .jm-cluster:has(>.jm-stack){justify-content:center!important}
+body #reviews .jm-review-widget__header .jm-cluster{justify-content:center!important}
+body #reviews .jm-review-widget__header .jm-cluster>.jm-stack:first-child{flex:1 1 100%!important;max-width:100%!important}body #reviews .jm-review-widget-minimal-header__title{max-width:none!important}

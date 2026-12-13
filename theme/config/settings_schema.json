@@ -30,5 +30,12 @@
       { "type": "url", "id": "social_tiktok", "label": "TikTok" },
       { "type": "url", "id": "social_pinterest", "label": "Pinterest" }
     ]
+  },
+  {
+    "name": "Floating review video",
+    "settings": [
+      { "type": "checkbox", "id": "float_video_on", "label": "Show the floating video on product pages", "default": true, "info": "Upload each video on the product itself: Metafields, Review video." },
+      { "type": "text", "id": "float_video_caption", "label": "Caption", "default": "Real girlies, real fits" }
+    ]
   }
 ]

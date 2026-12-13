@@ -61,6 +61,7 @@
       {%- endif -%}
 
       <h1 class="pdp__title">{{ product.title }}</h1>
+      <div class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">{{ product.metafields.judgeme.badge }}</div>
       {%- assign tagline = mf.tagline.value | default: pc[0] -%}
       {%- assign about = product.description -%}
       {%- if pc[1] != blank -%}{%- capture about -%}<p>{{ pc[1] }}</p>{%- endcapture -%}{%- endif -%}
@@ -312,6 +313,7 @@
       </div>
     {%- endif -%}
   </dialog>
+
 
   <script type="application/json" data-product-json>{{ product | json }}</script>
 </section>

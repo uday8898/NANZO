@@ -43,7 +43,7 @@ if (checkOnly) process.exit(0)
 
 if (themeId) {
   console.log(`4/4 updating existing theme ${themeId} (${NAME}) on ${STORE} …`)
-  run('npx', ['--yes', '@shopify/cli@latest', 'theme', 'push', '--path', '.launch', '--store', STORE, '--theme', String(themeId), '--no-color'])
+  run('npx', ['--yes', '@shopify/cli@latest', 'theme', 'push', '--path', '.launch', '--store', STORE, '--theme', String(themeId), '--ignore', 'config/settings_data.json', '--no-color'])
 } else {
   console.log(`4/4 creating unpublished theme "${NAME}" on ${STORE} … (then save its id in scripts/launch-theme.json)`)
   run('npx', ['--yes', '@shopify/cli@latest', 'theme', 'push', '--path', '.launch', '--store', STORE, '--unpublished', '--theme', NAME, '--no-color'])
