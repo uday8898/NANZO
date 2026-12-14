@@ -21,7 +21,7 @@
   </button>
 </div>
 <style>
-  .gbx{position:fixed;left:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:45;font:400 15px/1.45 'Jost',sans-serif}
+  .gbx{position:fixed;left:14px;bottom:var(--gbx-b,calc(78px + env(safe-area-inset-bottom,0px)));z-index:45;font:400 15px/1.45 'Jost',sans-serif}
   body.theme-landing:not(.go) .gbx{display:none}
   .gbx__btn{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 8px 10px rgba(75,46,27,.35))}
   .gbx__btn svg{display:block;overflow:visible;transform-origin:50% 100%;animation:gbxshake 4s ease-in-out infinite}
@@ -55,6 +55,9 @@
       set(false);var f=document.getElementById('ft');if(!f)return;
       /* the page above can still grow while we travel, so aim twice */
       f.scrollIntoView({behavior:'smooth',block:'end'});setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'end'})},1100)});
+    /* product pages: sit above the fixed buy bar, whatever its height */
+    var bar=document.querySelector('[data-buybar]');
+    if(bar){var lift=function(){g.style.setProperty('--gbx-b',(bar.offsetHeight+14)+'px')};lift();if('ResizeObserver'in window)new ResizeObserver(lift).observe(bar)}
     /* out of the way once the game itself is on screen */
     addEventListener('load',function(){var f=document.getElementById('ft');if(f&&'IntersectionObserver'in window)new IntersectionObserver(function(e){g.style.display=e[0].isIntersecting?'none':'';},{threshold:.5}).observe(f)});
   })();

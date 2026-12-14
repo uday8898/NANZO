@@ -3,7 +3,7 @@
   if coll == blank
     assign coll = collections['after-hours']
   endif
-  assign limit = section.settings.products_limit | default: 9
+  assign limit = section.settings.products_limit | default: 24
   assign instagram = section.settings.instagram_url | default: settings.social_instagram | default: 'https://www.instagram.com/__.nanzo.__'
 -%}
 
@@ -208,7 +208,7 @@
   <p class="mo__s">Because some plans deserve a little more effort.</p>
 </section>
 
-{%- comment -%} 10. what the nanzo girlies have to say (add "Review" blocks in the theme editor; these are the defaults) {%- endcomment -%}
+{%- comment -%} 10. what the nanzo girlies have to say: customer messages supplied by the client; "Review" blocks in the theme editor replace them {%- endcomment -%}
 <section class="gs" id="say">
   <h2 class="w rv">What the Nanzo girlies<br>have to say</h2>
   <button class="gs__nav gs__nav--p" type="button" aria-label="Previous review">‹</button>
@@ -216,13 +216,13 @@
   <div class="gs__track" id="gst">
     {%- if section.blocks.size > 0 -%}
       {%- for b in section.blocks -%}
-        <figure class="gs__i" {{ b.shopify_attributes }}><div class="gs__ph g{{ forloop.index0 | modulo: 4 }}"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>{{ b.settings.text }}</blockquote><figcaption>{{ b.settings.name }}{% if b.settings.city != blank %}, {{ b.settings.city }}{% endif %}</figcaption></div></figure>
+        <figure class="gs__i" {{ b.shopify_attributes }}><div class="gs__ph g{{ forloop.index0 | modulo: 4 }}"{% if b.settings.photo != blank %} style="background-image:url('{{ b.settings.photo | image_url: width: 700 }}')"{% endif %}></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>{{ b.settings.text }}</blockquote><figcaption>{{ b.settings.name }}{% if b.settings.city != blank %}, {{ b.settings.city }}{% endif %}</figcaption></div></figure>
       {%- endfor -%}
     {%- else -%}
-      <figure class="gs__i"><div class="gs__ph g0"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>Wore it to my best friend’s birthday and got asked where it was from all night.</blockquote><figcaption>Aanya, Mumbai</figcaption></div></figure>
-      <figure class="gs__i"><div class="gs__ph g1"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>The packaging made me squeal. The little collectible inside? Keeping it forever.</blockquote><figcaption>Riya, Bengaluru</figcaption></div></figure>
-      <figure class="gs__i"><div class="gs__ph g2"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>Finally a brand that gets the “nothing to wear” panic. Found my bachelorette outfit in one scroll.</blockquote><figcaption>Simran, Delhi</figcaption></div></figure>
-      <figure class="gs__i"><div class="gs__ph g3"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>Soft, dreamy and actually comfortable for a full night out.</blockquote><figcaption>Meher, Pune</figcaption></div></figure>
+      <figure class="gs__i"><div class="gs__ph g0" style="background-image:url('{{ 'review-shanice.webp' | asset_url }}')" role="img" aria-label="Shanice wearing Nanzo"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>The princess set is so so so cute, I am in LOVE w the back and the colour</blockquote><figcaption>Shanice</figcaption></div></figure>
+      <figure class="gs__i"><div class="gs__ph g1" style="background-image:url('{{ 'review-aashna.webp' | asset_url }}')" role="img" aria-label="Aashna wearing Nanzo"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>Celeste set fits like a dream!!!! Can’t wait to get more pieces from NANZO</blockquote><figcaption>Aashna</figcaption></div></figure>
+      <figure class="gs__i"><div class="gs__ph g2" style="background-image:url('{{ 'review-shreya.webp' | asset_url }}')" role="img" aria-label="Shreya wearing Nanzo"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>So so obsessed with the Diana top, the detailing is gorgeoussss</blockquote><figcaption>Shreya</figcaption></div></figure>
+      <figure class="gs__i"><div class="gs__ph g3" style="background-image:url('{{ 'review-perry.webp' | asset_url }}')" role="img" aria-label="Perry wearing Nanzo"></div><div class="gs__q"><span aria-hidden="true">“</span><blockquote>Love the rosy cape so much!!!! I bought the noir cape as well, it feels like I’m out of a movie straight up</blockquote><figcaption>Perry</figcaption></div></figure>
     {%- endif -%}
   </div>
 </section>
@@ -295,7 +295,7 @@
   "settings": [
     { "type": "header", "content": "The drop" },
     { "type": "collection", "id": "collection", "label": "Drop collection", "info": "Leave empty to use the collection with the handle \"after-hours\". With no products it shows the design placeholders." },
-    { "type": "range", "id": "products_limit", "label": "Pieces to show", "min": 2, "max": 9, "step": 1, "default": 9 },
+    { "type": "range", "id": "products_limit", "label": "Pieces to show", "min": 2, "max": 24, "step": 1, "default": 24 },
     { "type": "text", "id": "discount_code_first", "label": "Footer ticket: code for 5% off the first purchase", "default": "NANZO5", "info": "Create this code in Shopify → Discounts (5% off, one use per customer), or it won't work at checkout." },
     { "type": "text", "id": "discount_code", "label": "Footer ticket: code for 10% off the second purchase", "default": "NANZO10", "info": "Shown after the first ticket is copied. Create it in Shopify → Discounts too." },
     { "type": "header", "content": "About" },
@@ -316,8 +316,9 @@
   ],
   "blocks": [
     { "type": "review", "name": "Review", "settings": [
-      { "type": "text", "id": "name", "label": "Name", "default": "Aanya" },
-      { "type": "text", "id": "city", "label": "City", "default": "Mumbai" },
+      { "type": "image_picker", "id": "photo", "label": "Customer photo" },
+      { "type": "text", "id": "name", "label": "Name", "default": "Name" },
+      { "type": "text", "id": "city", "label": "City" },
       { "type": "textarea", "id": "text", "label": "Review", "default": "Loved it." },
       { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 }
     ] }

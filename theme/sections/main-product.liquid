@@ -175,10 +175,16 @@
             <span class="acc__label">Details</span><span class="acc__chev" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
           </summary>
           <div class="acc__body">
-            {%- if details != blank -%}
+            {%- comment -%} the paragraph is the product description from Shopify admin; skipped when that already shows under the title {%- endcomment -%}
+            {%- if pc[1] != blank -%}
+              {%- if product.description != blank -%}<div class="rte">{{ product.description }}</div>{%- elsif pc[7] != blank -%}<div class="rte"><p>{{ pc[7] }}</p></div>{%- endif -%}
+            {%- endif -%}
+            {%- if details != blank and mf.details.type == 'multi_line_text_field' -%}
+              {%- assign d_rows = details | newline_to_br | split: '<br />' -%}
+              <ul class="dots">{%- for row in d_rows -%}{%- assign l = row | strip -%}{%- if l != blank -%}{%- if l contains ':' -%}{%- assign kv = l | split: ':' -%}{%- assign k = kv[0] | append: ':' -%}<li><b>{{ k }}</b> {{ l | remove_first: k | strip }}</li>{%- else -%}<li>{{ l }}</li>{%- endif -%}{%- endif -%}{%- endfor -%}</ul>
+            {%- elsif details != blank -%}
               <ul class="dots">{%- for pair in details -%}<li><b>{{ pair[0] }}:</b> {{ pair[1] }}</li>{%- endfor -%}</ul>
             {%- elsif pc[2] != blank -%}
-              {%- if pc[7] != blank -%}<div class="rte"><p>{{ pc[7] }}</p></div>{%- endif -%}
               <ul class="dots">{%- assign pc_rows = pc[2] | split: '^^' -%}{%- for row in pc_rows -%}{%- assign kv = row | split: '::' -%}<li><b>{{ kv[0] }}:</b> {{ kv[1] }}</li>{%- endfor -%}</ul>
             {%- elsif demo -%}
               <ul class="dots">
@@ -223,7 +229,7 @@
             <span class="acc__ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v9H2zM14 9h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/></svg></span>
             <span class="acc__label">Shipping &amp; delivery</span><span class="acc__chev" style="--src:url('{{ 'shell.png' | asset_url }}')"></span>
           </summary>
-          <div class="acc__body"><div class="rte">{%- if pc[5] != blank -%}<p>{{ pc[5] }}</p>{%- elsif demo -%}<p>Each Nanzo piece is prepared with care. Orders are processed and dispatched according to the timelines mentioned at checkout. Delivery times may vary depending on your location.</p>{%- else -%}{{ section.settings.shipping_text }}{%- endif -%}</div></div>
+          <div class="acc__body"><div class="rte">{%- if mf.shipping.value != blank -%}<p>{{ mf.shipping.value | newline_to_br }}</p>{%- else -%}{{ section.settings.shipping_text }}{%- endif -%}</div></div>
         </details>
 
         {%- assign manufacturing_txt = mf.manufacturing.value | default: pc[6] | default: 'Designed in India with the girls we dress. Made in small batches by our partner ateliers and quality checked before it ships.' -%}
@@ -323,7 +329,7 @@
   "name": "Product page",
   "settings": [
     { "type": "page", "id": "size_chart_page", "label": "Size chart page", "info": "Create a Page with your size table (Online Store → Pages) and pick it here. The size chart link only shows when this is set." },
-    { "type": "richtext", "id": "shipping_text", "label": "Shipping & delivery text", "default": "<p>Orders ship within 2–3 working days with tracking sent to your email and phone.</p><p>Edit this text to match your shipping and returns policy.</p>" }
+    { "type": "richtext", "id": "shipping_text", "label": "Shipping & delivery text", "default": "<p>Each Nanzo piece is prepared with care. Orders are processed and dispatched in 2-3 days of placing orders. Delivery times may vary depending on your location.</p>" }
   ]
 }
 {% endschema %}
