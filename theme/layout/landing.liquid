@@ -8,10 +8,16 @@
     <link rel="canonical" href="{{ canonical_url }}">
     <link rel="icon" type="image/png" href="{{ 'shell.png' | asset_url }}">
 
-    <title>{{ shop.name }} – After Hours</title>
+    <title>NANZO – After Hours</title>
     <meta name="description" content="{{ page_description | default: 'The first drop. Clothes for the part of the day that starts when everything else stops.' | escape }}">
-    <meta property="og:title" content="{{ shop.name }} – After Hours">
+    <meta property="og:title" content="NANZO – After Hours">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:description" content="{{ page_description | default: 'The first drop. Clothes for the part of the day that starts when everything else stops.' | escape }}">
+    <meta property="og:image" content="https:{{ 'og-share.jpg' | asset_url }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
