@@ -67,7 +67,7 @@
   <a href="#top" aria-label="Nanzo" class="lg"></a>
   <span>
     <a href="#drop">After Hours</a><a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="{{ routes.root_url }}pages/our-world">Our world</a>
-    <button type="button" class="bagl" id="bag" aria-haspopup="dialog">Bag (<span id="bagn">0</span>)</button>{% render 'mobile-menu' %}
+    {% render 'search-overlay', variant: 'nav' %}<button type="button" class="bagl" id="bag" aria-haspopup="dialog">Bag (<span id="bagn">0</span>)</button>{% render 'mobile-menu' %}
   </span>
 </nav>
 

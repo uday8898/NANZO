@@ -1,0 +1,150 @@
+{%- comment -%}
+  Search: {% render 'search-overlay', variant: 'nav' %} (landing nav, plain icon) or variant: 'pill' (store header, round button).
+  Renders the trigger button + a full-width search panel with live product suggestions (Shopify predictive search).
+{%- endcomment -%}
+<button class="srch-btn srch-btn--{{ variant | default: 'pill' }}" type="button" data-search-open aria-label="Search" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.6"/><path d="m15.6 15.6 4.9 4.9"/></svg>
+</button>
+
+<div class="srch" data-search hidden role="dialog" aria-modal="true" aria-label="Search Nanzo">
+  <div class="srch__veil" data-search-close></div>
+  <div class="srch__panel">
+    <form class="srch__form" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="product">
+      <svg class="srch__ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.6"/><path d="m15.6 15.6 4.9 4.9"/></svg>
+      <input class="srch__in" type="search" name="q" placeholder="Search capes, sets, tops…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search" data-search-input>
+      <button class="srch__go" type="submit">Search</button>
+      <button class="srch__x" type="button" data-search-close aria-label="Close search">&times;</button>
+    </form>
+
+    <div class="srch__body" data-lenis-prevent>
+      <div class="srch__quick" data-search-quick>
+        <p class="srch__lbl">Popular right now</p>
+        <div class="srch__chips">
+          <a class="srch__chip" href="{{ routes.search_url }}?type=product&q=cape">Cape</a>
+          <a class="srch__chip" href="{{ routes.search_url }}?type=product&q=set">Set</a>
+          <a class="srch__chip" href="{{ routes.search_url }}?type=product&q=top">Top</a>
+          <a class="srch__chip" href="{{ routes.search_url }}?type=product&q=skirt">Skirt</a>
+          <a class="srch__chip" href="{{ routes.search_url }}?type=product&q=dress">Dress</a>
+          <a class="srch__chip" href="{{ routes.collections_url }}/after-hours">After Hours</a>
+        </div>
+      </div>
+      <div class="srch__res" data-search-results hidden>
+        <p class="srch__lbl" data-search-label></p>
+        <div class="srch__grid" data-search-grid></div>
+        <a class="srch__all" href="#" data-search-all hidden>See all results &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .srch-btn{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;margin:0;border-radius:50%;cursor:pointer;color:inherit;background:transparent;border:0;transition:transform .2s,opacity .2s,background .2s}
+  .srch-btn--pill{color:#483432;background:#fffaf0;border:2px solid #483432;box-shadow:0 3px 0 #483432}
+  .srch-btn--pill:hover{transform:translateY(-1px);background:#ffd3df}
+  .srch-btn--nav{width:38px;height:38px;margin:0 0 0 18px}
+  nav>span:has(.srch-btn--nav){display:flex;align-items:center}
+  .srch-btn--nav:hover{opacity:.7}
+
+  .srch[hidden]{display:none}
+  .srch{position:fixed;inset:0;z-index:2000;font-family:'Jost',system-ui,sans-serif;color:#4b2e1b}
+  .srch__veil{position:absolute;inset:0;background:rgba(36,8,18,.46);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+  .srch__panel{position:relative;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:#fffaf0;border-radius:0 0 28px 28px;box-shadow:0 24px 60px rgba(36,8,18,.28);padding:calc(20px + env(safe-area-inset-top,0px)) clamp(16px,5vw,64px) 26px;transform:translateY(-24px);opacity:0;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s}
+  .srch.is-open .srch__veil{opacity:1}
+  .srch.is-open .srch__panel{transform:none;opacity:1}
+  .srch__form{position:relative;display:flex;align-items:center;gap:10px;max-width:880px;width:100%;margin:0 auto;background:#fff;border:2px solid #4b2e1b;border-radius:99px;padding:6px 6px 6px 20px;box-shadow:0 4px 0 #4b2e1b;transition:box-shadow .2s,border-color .2s}
+  .srch__form:focus-within{border-color:#f4739a;box-shadow:0 4px 0 #f4739a}
+  .srch__ico{flex:none;opacity:.55}
+  .srch__in{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 clamp(18px,2.2vw,24px)/1.2 'Jost',system-ui,sans-serif;color:#4b2e1b;padding:12px 4px;-webkit-appearance:none;appearance:none}
+  .srch__in::placeholder{color:#4b2e1b;opacity:.4}
+  .srch__in::-webkit-search-cancel-button{display:none}
+  .srch__go{flex:none;border:0;cursor:pointer;border-radius:99px;background:#fcb1c4;color:#4b2e1b;font:600 15px 'Jost',system-ui,sans-serif;letter-spacing:.04em;padding:13px 24px;transition:background .2s,transform .2s}
+  .srch__go:hover{background:#f4739a;color:#fff}
+  .srch__x{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:transparent;cursor:pointer;color:#4b2e1b;font-size:30px;line-height:1;display:grid;place-items:center;padding:0 0 3px}
+  .srch__x:hover{background:#ffecf0}
+  .srch__body{overflow:auto;overscroll-behavior:contain;max-width:1100px;width:100%;margin:22px auto 0;padding:2px 2px 6px}
+  .srch__lbl{margin:0 0 14px;font:600 12px 'Jost',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#4b2e1b;opacity:.55}
+  .srch__chips{display:flex;flex-wrap:wrap;gap:10px}
+  .srch__chip{display:inline-block;text-decoration:none;color:#4b2e1b;background:#ffecf0;border:1.5px solid rgba(75,46,27,.2);border-radius:99px;padding:10px 20px;font:500 16px 'Jost',system-ui,sans-serif;transition:background .2s,transform .2s,border-color .2s}
+  .srch__chip:hover{background:#fcb1c4;border-color:#4b2e1b;transform:translateY(-2px)}
+  .srch__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
+  .srch__card{display:block;text-decoration:none;color:#4b2e1b;animation:srchIn .4s both}
+  .srch__img{display:block;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#ffecf0 center/cover no-repeat;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+  .srch__card:hover .srch__img{transform:translateY(-4px);box-shadow:0 14px 26px rgba(75,46,27,.18)}
+  .srch__nm{display:block;margin-top:10px;font:600 17px/1.2 var(--serif,'Cormorant Garamond',serif);letter-spacing:.01em}
+  .srch__pr{display:block;margin-top:3px;font:500 14px 'Jost',system-ui,sans-serif;opacity:.7}
+  .srch__pr s{opacity:.6;margin-left:6px}
+  .srch__sold{display:inline-block;margin-left:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#f4739a}
+  .srch__all{display:inline-block;margin-top:20px;color:#4b2e1b;font:600 16px 'Jost',system-ui,sans-serif;text-decoration:none;border-bottom:2px solid #fcb1c4;padding-bottom:2px}
+  .srch__all:hover{border-color:#f4739a}
+  .srch__empty{margin:6px 0 0;font:500 18px/1.4 'Jost',system-ui,sans-serif}
+  @keyframes srchIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (max-width:640px){
+    .srch__panel{border-radius:0 0 22px 22px;padding-bottom:20px}
+    .srch__form{padding-left:14px}
+    .srch__go{display:none}
+    .srch__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .srch__nm{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){.srch__veil,.srch__panel,.srch__card,.srch__img{transition:none;animation:none}}
+</style>
+
+<script>
+  (function(){
+    if(window.nzSearch)return;window.nzSearch=1;
+    var root=document.querySelector('[data-search]');if(!root)return;
+    document.body.appendChild(root); /* lives on <body> so a blurred/fixed nav can't trap it */
+    var input=root.querySelector('[data-search-input]'),quick=root.querySelector('[data-search-quick]'),
+        res=root.querySelector('[data-search-results]'),grid=root.querySelector('[data-search-grid]'),
+        label=root.querySelector('[data-search-label]'),all=root.querySelector('[data-search-all]'),
+        searchUrl='{{ routes.search_url }}'||'/search',cur='{{ cart.currency.iso_code }}'||'INR',
+        timer,seq=0,lastFocus=null,fmt;
+    try{fmt=new Intl.NumberFormat('en-IN',{style:'currency',currency:cur,maximumFractionDigits:0})}catch(e){fmt=null}
+    var money=function(v){var n=parseFloat(v);return fmt?fmt.format(n):'Rs. '+Math.round(n)};
+    var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+    function open(){
+      lastFocus=document.activeElement;root.hidden=false;
+      document.documentElement.style.overflow='hidden';
+      requestAnimationFrame(function(){root.classList.add('is-open');setTimeout(function(){input.focus()},60)});
+    }
+    function close(){
+      root.classList.remove('is-open');document.documentElement.style.overflow='';
+      setTimeout(function(){root.hidden=true},300);
+      if(lastFocus&&lastFocus.focus)lastFocus.focus();
+    }
+    function reset(){quick.hidden=false;res.hidden=true;grid.innerHTML='';all.hidden=true}
+    function show(q,products){
+      quick.hidden=true;res.hidden=false;
+      if(!products.length){
+        label.textContent='';grid.innerHTML='<p class="srch__empty">Nothing found for &ldquo;'+esc(q)+'&rdquo;. Try &ldquo;cape&rdquo; or &ldquo;set&rdquo;.</p>';all.hidden=true;return;
+      }
+      label.textContent=products.length+(products.length===1?' piece':' pieces')+' for “'+q+'”';
+      grid.innerHTML=products.map(function(p,i){
+        var img=(p.featured_image&&p.featured_image.url)||p.image||'';
+        if(img)img=img+(img.indexOf('?')>-1?'&':'?')+'width=420';
+        var was=p.compare_at_price_max&&parseFloat(p.compare_at_price_max)>parseFloat(p.price)?'<s>'+money(p.compare_at_price_max)+'</s>':'';
+        return '<a class="srch__card" style="animation-delay:'+(i*45)+'ms" href="'+esc(p.url)+'"><span class="srch__img"'+(img?' style="background-image:url(\''+esc(img)+'\')"':'')+'></span><span class="srch__nm">'+esc(p.title)+'</span><span class="srch__pr">'+money(p.price)+was+(p.available===false?'<em class="srch__sold">sold out</em>':'')+'</span></a>';
+      }).join('');
+      all.href=searchUrl+'?type=product&q='+encodeURIComponent(q);all.hidden=false;
+    }
+    function run(){
+      var q=input.value.trim();
+      if(q.length<2){seq++;reset();return}
+      var my=++seq;
+      fetch(searchUrl.replace(/\/$/,'')+'/suggest.json?q='+encodeURIComponent(q)+'&resources[type]=product&resources[limit]=8&resources[options][unavailable_products]=last')
+        .then(function(r){return r.json()})
+        .then(function(j){if(my!==seq)return;show(q,(j.resources&&j.resources.results&&j.resources.results.products)||[])})
+        .catch(function(){if(my===seq){quick.hidden=false;res.hidden=true}});
+    }
+    input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,180)});
+    document.addEventListener('click',function(e){
+      if(e.target.closest('[data-search-open]')){e.preventDefault();open()}
+      else if(e.target.closest('[data-search-close]'))close();
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&!root.hidden)close();
+      else if(e.key==='/'&&root.hidden&&!/^(input|textarea|select)$/i.test((e.target.tagName||''))&&!e.target.isContentEditable){e.preventDefault();open()}
+    });
+  })();
+</script>

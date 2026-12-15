@@ -1,0 +1,49 @@
+{%- paginate search.results by 24 -%}
+<section class="coll">
+  <div class="coll__wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span>Search</span></nav>
+
+    <header class="coll__head">
+      <h1 class="coll__title">{% if search.performed and search.terms != blank %}&ldquo;{{ search.terms | escape }}&rdquo;{% else %}Search{% endif %}</h1>
+      {%- if search.performed and search.terms != blank -%}
+        <p class="coll__tag">{{ search.results_count }} {% if search.results_count == 1 %}piece{% else %}pieces{% endif %} found</p>
+      {%- endif -%}
+    </header>
+
+    <form class="srchpage" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="product">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search capes, sets, tops…" aria-label="Search">
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="coll__grid">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- endif -%}
+      {%- else -%}
+        {%- if search.performed -%}
+          <div class="coll__empty"><i class="lg" style="--src:url('{{ 'shell.png' | asset_url }}')"></i><p>Nothing matched that. Try &ldquo;cape&rdquo;, &ldquo;set&rdquo; or &ldquo;top&rdquo;, or <a href="{{ routes.all_products_collection_url }}">browse everything</a>.</p></div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="pager" aria-label="Pagination">
+        {%- if paginate.previous -%}<a class="pager__a" href="{{ paginate.previous.url }}">&larr; Previous</a>{%- endif -%}
+        <span class="pager__now">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+        {%- if paginate.next -%}<a class="pager__a" href="{{ paginate.next.url }}">Next &rarr;</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+{%- endpaginate -%}
+<style>
+  .srchpage{display:flex;gap:10px;max-width:640px;margin:0 0 clamp(22px,3vw,40px);background:#fff;border:2px solid #4b2e1b;border-radius:99px;padding:5px 5px 5px 20px;box-shadow:0 4px 0 #4b2e1b}
+  .srchpage:focus-within{border-color:#f4739a;box-shadow:0 4px 0 #f4739a}
+  .srchpage input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 19px 'Jost',system-ui,sans-serif;color:#4b2e1b}
+  .srchpage button{border:0;cursor:pointer;border-radius:99px;background:#fcb1c4;color:#4b2e1b;font:600 15px 'Jost',system-ui,sans-serif;padding:12px 22px}
+  .srchpage button:hover{background:#f4739a;color:#fff}
+</style>
+
+{% schema %}
+{ "name": "Search results", "settings": [] }
+{% endschema %}

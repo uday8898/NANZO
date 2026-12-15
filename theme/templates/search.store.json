@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-search", "settings": {} },
+    "ribbon": { "type": "ribbon", "settings": {} }
+  },
+  "order": ["main", "ribbon"]
+}
