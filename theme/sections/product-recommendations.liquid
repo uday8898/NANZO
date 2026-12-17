@@ -1,0 +1,48 @@
+{%- comment -%} "You may also like": Shopify's own related-product picks, loaded after the page (hidden when there are none). {%- endcomment -%}
+<section class="recs" data-recs data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="recs__wrap">
+      <h2 class="recs__title">{{ section.settings.heading | escape }}</h2>
+      <div class="recs__grid">
+        {%- for p in recommendations.products -%}{% render 'product-card', product: p %}{%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+<style>
+  .recs.is-on{padding:clamp(34px,6vw,84px) 0 clamp(26px,4vw,56px)}
+  .recs__wrap{max-width:1500px;margin:0 auto;padding:0 24px}
+  .recs__title{margin:0 0 clamp(18px,2.6vw,36px);font:600 clamp(34px,5vw,76px)/.95 var(--serif,'Cormorant Garamond',serif);text-transform:uppercase;letter-spacing:.005em;color:#4b2e1b}
+  .recs__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,44px) clamp(14px,2vw,32px)}
+  @media (max-width:900px){.recs__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:760px){.recs__wrap{padding:0 16px}}
+</style>
+<script>
+  (function(){
+    var s=document.querySelector('[data-recs]');if(!s||s.dataset.done)return;
+    if(s.querySelector('.recs__grid')){return}
+    s.dataset.done='1';
+    var load=function(){
+      fetch(s.dataset.url).then(function(r){return r.text()}).then(function(t){
+        var d=new DOMParser().parseFromString(t,'text/html').querySelector('[data-recs]');
+        if(!d||!d.querySelector('.recs__grid'))return;
+        d.querySelectorAll('[data-reveal]').forEach(function(e){e.removeAttribute('data-reveal')});
+        s.innerHTML=d.innerHTML;s.classList.add("is-on");
+      }).catch(function(){});
+    };
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'600px'});io.observe(s);
+    }else load();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Recommended products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "range", "id": "limit", "label": "How many products", "min": 2, "max": 8, "step": 2, "default": 4 }
+  ]
+}
+{% endschema %}

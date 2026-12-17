@@ -9,7 +9,8 @@
       "block_order": ["judgeme"],
       "settings": {}
     },
+    "recs": { "type": "product-recommendations", "settings": {} },
     "ribbon": { "type": "ribbon", "settings": {} }
   },
-  "order": ["main", "reviews", "ribbon"]
+  "order": ["main", "reviews", "recs", "ribbon"]
 }

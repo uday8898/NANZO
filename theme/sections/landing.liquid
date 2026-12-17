@@ -50,6 +50,29 @@
   }
 </style>
 
+{%- comment -%} PHONES ONLY: section order = hero, collection, "nothing to wear", game, reviews, the rest, "made for occasion" last. Desktop keeps the original order. {%- endcomment -%}
+<style>
+  @media (max-width:760px){
+    .shopify-section:has(#quote){display:flex;flex-direction:column}
+    .shopify-section:has(#quote) #drop{order:1}
+    .shopify-section:has(#quote) #quote{order:2}
+    .shopify-section:has(#quote) #ready{order:3}
+    .shopify-section:has(#quote) #say{order:4}
+    .shopify-section:has(#quote) #about,.shopify-section:has(#quote) #world-teaser,.shopify-section:has(#quote) #usp{order:5}
+    .shopify-section:has(#quote) #occasion{order:6}
+    .shopify-section:has(#quote) footer{order:7}
+    /* no big shell on phones: the products are simply there */
+    .drop .pg{padding-top:0!important}
+    .drop .pg .pg-shell{display:none!important}
+    .drop .pg .pz.pzs:not(.pzo){transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+    .drop .pg .pz.pzs .arch{scale:1!important;opacity:1!important}
+    .drop .pg .pz.pzs .t,.drop .pg .pz.pzs small,.drop .pg .pz.pzs .q{opacity:1!important;transform:none!important}
+    /* no shell cursor trail on phones */
+    .tr,#cur{display:none!important}
+    body.cc,body.cc *{cursor:auto!important}
+  }
+</style>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <div id="gate">
