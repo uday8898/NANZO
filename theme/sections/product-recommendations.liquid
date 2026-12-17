@@ -31,9 +31,7 @@
         s.innerHTML=d.innerHTML;s.classList.add("is-on");
       }).catch(function(){});
     };
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'600px'});io.observe(s);
-    }else load();
+    if(document.readyState==='complete')setTimeout(load,300);else addEventListener('load',function(){setTimeout(load,300)});
   })();
 </script>
 
