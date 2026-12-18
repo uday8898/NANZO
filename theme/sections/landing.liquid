@@ -52,6 +52,9 @@
 
 {%- comment -%} PHONES ONLY: section order = hero, collection, "nothing to wear", game, reviews, the rest, "made for occasion" last. Desktop keeps the original order. {%- endcomment -%}
 <style>
+  .hero .hpics{display:none}
+  @keyframes hpfade{0%{opacity:0}6%{opacity:1}33%{opacity:1}40%{opacity:0}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.hero .hpics i{animation:none!important}.hero .hpics i:nth-child(n+2){display:none}}
   @media (max-width:760px){
     .shopify-section:has(#quote){display:flex;flex-direction:column}
     .shopify-section:has(#quote) #drop{order:1}
@@ -67,6 +70,21 @@
     .drop .pg .pz.pzs:not(.pzo){transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
     .drop .pg .pz.pzs .arch{scale:1!important;opacity:1!important}
     .drop .pg .pz.pzs .t,.drop .pg .pz.pzs small,.drop .pg .pz.pzs .q{opacity:1!important;transform:none!important}
+    /* PHONES: a short, calm entrance. No sliding doors, no photo slideshow, no floating card. */
+    #gate{transition:visibility 0s .5s}
+    .gh{transition:opacity .45s ease!important}
+    .gh b{animation:none!important;opacity:0}
+    .gh b:nth-child(1){opacity:1}
+    #gate.out .gl,#gate.out .gr2{transform:none!important;opacity:0}
+    #gate .gc{animation:none!important;transition:opacity .35s ease!important}
+    #gate.out .gc{transform:none!important}
+    /* hero photos instead of the video */
+    .hero .hv{display:none!important}
+    .hero .hpics{display:block;position:absolute;inset:0;z-index:0;pointer-events:none}
+    .hero .hpics i{position:absolute;inset:0;background:center 22%/cover no-repeat;opacity:0;animation:hpfade 21s ease-in-out infinite}
+    .hero .hpics i:nth-child(1){opacity:1;animation-delay:-2s}
+    .hero .hpics i:nth-child(2){animation-delay:5s}
+    .hero .hpics i:nth-child(3){animation-delay:12s}
     /* no shell cursor trail on phones */
     .tr,#cur{display:none!important}
     body.cc,body.cc *{cursor:auto!important}
@@ -96,6 +114,9 @@
 
 <header class="hero" id="top">
   {%- if section.settings.hero_photo == blank -%}<video class="hv" src="{{ 'hero-video.mp4' | asset_url }}" poster="{{ 'hero-bg.webp' | asset_url }}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>{%- endif -%}
+  {%- comment -%} PHONES: the video is dropped (never downloaded) and three photos fade slowly instead {%- endcomment -%}
+  <div class="hpics" aria-hidden="true"><i style="background-image:url('{{ 'hero-bg.webp' | asset_url }}')"></i><i style="background-image:url('{{ 'landing-gate1.webp' | asset_url }}')"></i><i style="background-image:url('{{ 'footer-bg.webp' | asset_url }}')"></i></div>
+  <script>if(matchMedia('(max-width:760px)').matches){var v=document.querySelector('.hero .hv');if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}}</script>
   <div class="fresco" aria-hidden="true"><i class="spark"></i></div>
   <div class="moon"></div>
   {%- comment -%} 3D hero: a swinging shell and three floating arch cards that follow the pointer (the fresco above is hidden by CSS) {%- endcomment -%}
